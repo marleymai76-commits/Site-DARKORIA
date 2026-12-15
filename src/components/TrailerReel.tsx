@@ -100,15 +100,16 @@ export function TrailerReel() {
   };
 
   return (
-    <div className="overflow-hidden rounded-sm border border-[#c9a255]/20 bg-[#0a090e]">
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#060508]">
+    <div className="flex flex-col overflow-hidden rounded-sm border border-[#c9a255]/20 bg-zinc-950">
+      {/* Clean unobstructed image on top */}
+      <div className="relative aspect-video w-full overflow-hidden bg-[#060508]">
         <AnimatePresence mode="wait">
           <motion.div
             key={index}
-            initial={{ opacity: 0, scale: 1.04 }}
+            initial={{ opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="absolute inset-0"
           >
             <SafeImage
@@ -119,25 +120,24 @@ export function TrailerReel() {
             />
           </motion.div>
         </AnimatePresence>
+      </div>
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060508] via-[#060508]/35 to-transparent" />
-
-        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 md:p-10">
-          <p className="text-xs font-medium tracking-[0.18em] text-[#e2c583] uppercase">
-            {current.chapter} <span aria-hidden="true">·</span> {current.timecode}{' '}
-            <span aria-hidden="true">·</span> Trailer Oficial (Conceito)
-          </p>
-          <h3 className="mt-2 font-display text-xl font-semibold text-[#f5efe4] sm:text-3xl">
-            {current.title}
-          </h3>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#d9d2c5] sm:text-base">
-            {current.caption}
-          </p>
-        </div>
+      {/* Text block below image */}
+      <div className="border-t border-[#c9a255]/15 bg-zinc-950 p-5 sm:p-7 md:p-8">
+        <p className="text-xs font-medium tracking-[0.18em] text-[#e2c583] uppercase">
+          {current.chapter} <span aria-hidden="true">·</span> {current.timecode}{' '}
+          <span aria-hidden="true">·</span> Trailer Oficial (Conceito)
+        </p>
+        <h3 className="mt-2 font-display text-xl font-semibold text-[#f5efe4] sm:text-3xl">
+          {current.title}
+        </h3>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#d9d2c5] sm:text-base">
+          {current.caption}
+        </p>
       </div>
 
       {/* Controls bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#c9a255]/15 bg-[#0c0b10] px-4 py-3 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#ebe6dc]/10 bg-[#0c0b10] px-4 py-3 sm:px-6">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"

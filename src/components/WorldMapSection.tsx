@@ -60,16 +60,15 @@ export function WorldMapSection({ onOpenDragon, standalone = false }: WorldMapSe
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-          {/* Painted Dark Fantasy World Map with Interactive Pins */}
-          <div className="lg:col-span-7 overflow-hidden rounded-sm border border-[#c9a255]/25 bg-[#09080d]">
-            <div className="relative aspect-[16/10] w-full overflow-hidden">
+          {/* Painted Dark Fantasy World Map with Clean Artwork */}
+          <div className="flex flex-col overflow-hidden rounded-sm border border-[#c9a255]/25 bg-zinc-950 lg:col-span-7">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#060508]">
               <SafeImage
                 src={WORLD_ATLAS_ART}
                 alt="Mapa ilustrado do continente de Darkoria com as cinco regiões ancestrais"
                 fallbackTitle="Mapa de Darkoria"
                 className="h-full w-full object-cover"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060508]/65 via-transparent to-[#060508]/25" />
 
               {REGIONS.map((region) => {
                 const isSelected = region.id === selectedId;
@@ -82,10 +81,11 @@ export function WorldMapSection({ onOpenDragon, standalone = false }: WorldMapSe
                       left: `${region.mapCenter.x}%`,
                       top: `${region.mapCenter.y}%`,
                     }}
-                    className={`group absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 cursor-pointer focus-visible:outline-none ${
+                    className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer focus-visible:outline-none ${
                       isSelected ? 'z-20' : 'z-10'
                     }`}
                     aria-label={`Selecionar ${region.name}`}
+                    title={`${region.name} — ${region.element}`}
                   >
                     <span
                       className={`flex h-9 w-9 items-center justify-center rounded-full border-2 transition-transform duration-200 ${
@@ -93,10 +93,10 @@ export function WorldMapSection({ onOpenDragon, standalone = false }: WorldMapSe
                       }`}
                       style={{
                         borderColor: region.accentHex,
-                        backgroundColor: isSelected ? region.accentHex : 'rgba(6,5,8,0.82)',
+                        backgroundColor: isSelected ? region.accentHex : 'rgba(6,5,8,0.85)',
                         boxShadow: isSelected
-                          ? `0 0 24px ${region.accentHex}99`
-                          : '0 4px 14px rgba(0,0,0,0.65)',
+                          ? `0 0 22px ${region.accentHex}99`
+                          : '0 4px 12px rgba(0,0,0,0.65)',
                       }}
                     >
                       <MapPin
@@ -104,25 +104,16 @@ export function WorldMapSection({ onOpenDragon, standalone = false }: WorldMapSe
                         style={{ color: isSelected ? '#08070b' : region.accentHex }}
                       />
                     </span>
-                    <span
-                      className={`rounded-sm border px-2 py-0.5 font-display text-[11px] font-semibold tracking-[0.12em] whitespace-nowrap transition-colors ${
-                        isSelected
-                          ? 'border-[#c9a255] bg-[#09080d]/95 text-[#f5efe4]'
-                          : 'border-[#ebe6dc]/25 bg-[#09080d]/85 text-[#dfd7c9] group-hover:border-[#c9a255]/70'
-                      }`}
-                    >
-                      {region.dragonName}
-                    </span>
                   </button>
                 );
               })}
+            </div>
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-4 py-2.5 text-[11px] tracking-[0.14em] text-[#cfc6b6] uppercase">
-                <span>Atlas Ancestral</span>
-                <span>
-                  {activeRegion.name} · {activeRegion.element}
-                </span>
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#c9a255]/15 bg-zinc-950 px-5 py-3 text-[11px] tracking-[0.14em] text-[#cfc6b6] uppercase">
+              <span>Atlas Ancestral de Darkoria</span>
+              <span className="text-[#e2c583]">
+                {activeRegion.name} · {activeRegion.element}
+              </span>
             </div>
           </div>
 

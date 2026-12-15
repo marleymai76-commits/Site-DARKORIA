@@ -134,18 +134,19 @@ export default function App() {
 
         {view.kind === 'home' && (
           <>
-            {/* 1. CINEMATIC HERO */}
-            <section className="relative flex min-h-[88vh] items-end overflow-hidden border-b border-[#c9a255]/18 bg-[#060508]">
-              <SafeImage
-                src={HERO_KEY_ART}
-                alt="Dragão ancestral sobre penhasco de obsidiana observando Darkoria"
-                fallbackTitle="DARKORIA"
-                loading="eager"
-                className="absolute inset-0 h-full w-full object-cover object-center animate-ken-burns"
-              />
-              <div className="hero-vignette pointer-events-none absolute inset-0" />
+            {/* 1. CINEMATIC HERO — Clean unobstructed artwork above dark title block */}
+            <section className="flex flex-col border-b border-[#c9a255]/18 bg-[#060508]">
+              <div className="aspect-video max-h-[68vh] w-full overflow-hidden border-b border-[#c9a255]/15 bg-[#060508]">
+                <SafeImage
+                  src={HERO_KEY_ART}
+                  alt="Dragão ancestral sobre penhasco de obsidiana observando Darkoria"
+                  fallbackTitle="DARKORIA"
+                  loading="eager"
+                  className="h-full w-full object-cover object-center animate-ken-burns"
+                />
+              </div>
 
-              <div className="relative mx-auto w-full max-w-7xl px-4 pt-32 pb-16 sm:px-6 sm:pb-24 lg:px-8">
+              <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -177,7 +178,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigate({ kind: 'whitepaper' })}
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-[#e2c583]/45 bg-[#060508]/55 px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#f3e4be] uppercase backdrop-blur-sm transition-colors hover:border-[#e2c583] hover:bg-[#c9a255]/15 cursor-pointer whitespace-nowrap"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-[#e2c583]/45 bg-[#0d0c12] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#f3e4be] uppercase transition-colors hover:border-[#e2c583] hover:bg-[#c9a255]/15 cursor-pointer whitespace-nowrap"
                     >
                       <BookOpen className="h-4 w-4" />
                       Ler Whitepaper
@@ -231,31 +232,30 @@ export default function App() {
                   </p>
                 </motion.div>
 
-                {/* Full-width cinematic mural of the Ancient War */}
+                {/* Full-width cinematic mural of the Ancient War — clean art + caption below */}
                 <motion.div
                   initial={{ opacity: 0, y: 22 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.6 }}
-                  className="relative mt-10 overflow-hidden rounded-sm border border-[#c9a255]/25 bg-[#0a090e]"
+                  className="mt-10 flex flex-col overflow-hidden rounded-sm border border-[#c9a255]/25 bg-zinc-950"
                 >
-                  <div className="relative aspect-[16/8] w-full overflow-hidden">
+                  <div className="aspect-video w-full overflow-hidden bg-[#060508]">
                     <SafeImage
                       src={ANCIENT_WAR_ART}
                       alt="A Guerra Ancestral: os cinco dragões unindo seus poderes para selar Azrak"
                       fallbackTitle="A Guerra Ancestral"
                       className="h-full w-full object-cover"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060508] via-[#060508]/25 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-                      <p className="text-xs font-medium tracking-[0.18em] text-[#e2c583] uppercase">
-                        Há dez mil anos
-                      </p>
-                      <p className="mt-1.5 max-w-2xl font-display text-lg font-semibold text-[#f5efe4] sm:text-2xl">
-                        O sacrifício dos cinco guardiões partiu o céu e selou a dimensão
-                        proibida.
-                      </p>
-                    </div>
+                  </div>
+                  <div className="border-t border-[#c9a255]/15 bg-zinc-950 p-5 sm:p-8">
+                    <p className="text-xs font-medium tracking-[0.18em] text-[#e2c583] uppercase">
+                      Há dez mil anos
+                    </p>
+                    <p className="mt-1.5 max-w-2xl font-display text-lg font-semibold text-[#f5efe4] sm:text-2xl">
+                      O sacrifício dos cinco guardiões partiu o céu e selou a dimensão
+                      proibida.
+                    </p>
                   </div>
                 </motion.div>
 
@@ -364,33 +364,15 @@ export default function App() {
                       onClick={() => openDragon(dragon.id)}
                       className="group relative flex flex-col justify-between overflow-hidden rounded-sm border border-[#ebe6dc]/14 bg-[#0d0c12] text-left transition-colors hover:border-[#c9a255]/65 cursor-pointer"
                     >
-                      {/* Individual atmospheric artwork backdrop */}
-                      <div className="relative h-40 w-full overflow-hidden bg-[#060508]">
+                      {/* Clean unobstructed artwork above card body */}
+                      <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#ebe6dc]/10 bg-[#060508]">
                         <SafeImage
                           src={dragon.image}
                           alt={`Ovo ${dragon.eggTitle} de ${dragon.name}`}
                           fallbackTitle={dragon.eggTitle}
                           accentHex={dragon.accentHex}
-                          className="h-full w-full object-cover opacity-55 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-75"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0c12] via-[#0d0c12]/45 to-transparent" />
-
-                        {/* Glowing elemental relic egg */}
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <div
-                            className="flex h-20 w-15 items-center justify-center rounded-[50%_50%_50%_50%/60%_60%_40%_40%] border transition-transform duration-300 group-hover:scale-105"
-                            style={{
-                              borderColor: `${dragon.accentHex}`,
-                              background: `radial-gradient(circle at 35% 28%, ${dragon.accentHex}66 0%, #141118 65%, #060508 100%)`,
-                              boxShadow: `0 0 28px ${dragon.accentHex}55`,
-                            }}
-                          >
-                            <span
-                              className="h-2.5 w-2.5 rotate-45"
-                              style={{ backgroundColor: '#f3e4be' }}
-                            />
-                          </div>
-                        </div>
                       </div>
 
                       <div className="flex flex-1 flex-col justify-between p-5">
@@ -460,7 +442,7 @@ export default function App() {
                         onClick={() => openDragon(dragon.id)}
                         className={`group overflow-hidden rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] text-left transition-colors hover:border-[#c9a255]/65 cursor-pointer ${spanClass}`}
                       >
-                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#060508]">
+                        <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#ebe6dc]/10 bg-[#060508]">
                           <SafeImage
                             src={dragon.image}
                             alt={`${dragon.name} — ${dragon.element}`}
@@ -468,7 +450,6 @@ export default function App() {
                             accentHex={dragon.accentHex}
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                           />
-                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c0b10] via-[#0c0b10]/20 to-transparent" />
                         </div>
 
                         <div className="p-6">
@@ -528,7 +509,7 @@ export default function App() {
                       onClick={() => openHero(hero.id)}
                       className="group flex flex-col overflow-hidden rounded-sm border border-[#ebe6dc]/12 bg-[#0d0c12] text-left transition-colors hover:border-[#c9a255]/65 cursor-pointer"
                     >
-                      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#060508]">
+                      <div className="aspect-[3/4] w-full overflow-hidden bg-[#060508]">
                         <SafeImage
                           src={hero.image}
                           alt={`${hero.name} — ${hero.title}`}
@@ -536,8 +517,9 @@ export default function App() {
                           accentHex={hero.accentHex}
                           className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                         />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0c12] via-transparent to-transparent" />
-                        <div className="absolute inset-x-0 bottom-0 p-5">
+                      </div>
+                      <div className="flex flex-1 flex-col justify-between border-t border-[#ebe6dc]/10 bg-zinc-950 p-6">
+                        <div>
                           <p
                             className="text-xs font-medium tracking-[0.16em] uppercase"
                             style={{ color: hero.accentHex }}
@@ -547,11 +529,7 @@ export default function App() {
                           <h3 className="mt-1 font-display text-2xl font-semibold tracking-[0.1em] text-[#f5efe4]">
                             {hero.name}
                           </h3>
-                        </div>
-                      </div>
-                      <div className="flex flex-1 flex-col justify-between border-t border-[#ebe6dc]/10 p-6">
-                        <div>
-                          <p className="text-xs text-[#9e9688]">{hero.origin}</p>
+                          <p className="mt-1 text-xs text-[#9e9688]">{hero.origin}</p>
                           <p className="mt-1 font-display text-base font-semibold text-[#e2c583]">
                             {hero.title}
                           </p>
@@ -611,15 +589,15 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Cinematic Azrak Boss Spotlight */}
+                {/* Azrak Boss Spotlight — clean artwork above dark block */}
                 <motion.div
                   initial={{ opacity: 0, y: 22 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.55 }}
-                  className="relative mt-10 overflow-hidden rounded-sm border border-[#8b5fbf]/45 bg-[#0c0912]"
+                  className="mt-10 flex flex-col overflow-hidden rounded-sm border border-[#8b5fbf]/45 bg-zinc-950"
                 >
-                  <div className="relative aspect-[16/7] min-h-[260px] w-full overflow-hidden">
+                  <div className="aspect-video w-full overflow-hidden bg-[#060508]">
                     <SafeImage
                       src={AZRAK_BOSS_ART}
                       alt="Azrak, o Devorador de Almas emergindo da Fenda das Sombras"
@@ -627,20 +605,19 @@ export default function App() {
                       accentHex="#8b5fbf"
                       className="h-full w-full object-cover object-center"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060508]/92 via-[#060508]/55 to-transparent" />
-                    <div className="absolute inset-0 flex items-end sm:items-center">
-                      <div className="max-w-xl p-6 sm:p-10">
-                        <p className="text-xs font-semibold tracking-[0.2em] text-[#a77ed6] uppercase">
-                          Chefe Supremo <span aria-hidden="true">·</span> Dimensão Proibida
-                        </p>
-                        <h3 className="mt-2 font-display text-2xl font-semibold text-[#f5efe4] sm:text-4xl">
-                          AZRAK, o Devorador de Almas
-                        </h3>
-                        <p className="mt-3 text-sm leading-relaxed text-[#d4ccdc] sm:text-base">
-                          Preso há dez mil anos pelo sacrifício dos cinco dragões. Agora o selo
-                          racha, e suas emanações corrompem cada canto de Darkoria.
-                        </p>
-                      </div>
+                  </div>
+                  <div className="border-t border-[#8b5fbf]/30 bg-zinc-950 p-6 sm:p-10">
+                    <div className="max-w-2xl">
+                      <p className="text-xs font-semibold tracking-[0.2em] text-[#a77ed6] uppercase">
+                        Chefe Supremo <span aria-hidden="true">·</span> Dimensão Proibida
+                      </p>
+                      <h3 className="mt-2 font-display text-2xl font-semibold text-[#f5efe4] sm:text-4xl">
+                        AZRAK, o Devorador de Almas
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#d4ccdc] sm:text-base">
+                        Preso há dez mil anos pelo sacrifício dos cinco dragões. Agora o selo
+                        racha, e suas emanações corrompem cada canto de Darkoria.
+                      </p>
                     </div>
                   </div>
                 </motion.div>
@@ -795,16 +772,9 @@ export default function App() {
               </div>
             </section>
 
-            {/* 11. JOGUE DARKORIA — CHAMADA FINAL CINEMATOGRÁFICA */}
-            <section className="relative overflow-hidden border-t border-[#c9a255]/25 py-28">
-              <SafeImage
-                src={ANCIENT_WAR_ART}
-                alt="Chamada final para jogar DARKORIA"
-                fallbackTitle="DARKORIA"
-                className="absolute inset-0 h-full w-full object-cover opacity-28"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060508] via-[#060508]/75 to-[#060508]" />
-              <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+            {/* 11. JOGUE DARKORIA — CHAMADA FINAL LIMPA */}
+            <section className="border-t border-[#c9a255]/25 bg-[#09080d] py-28">
+              <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
                 <p className="text-xs font-medium tracking-[0.22em] text-[#e2c583] uppercase">
                   O Chamado Está Feito
                 </p>

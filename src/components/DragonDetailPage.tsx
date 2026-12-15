@@ -21,52 +21,54 @@ export function DragonDetailPage({
 
   return (
     <article className="pb-24">
-      {/* Top cinematic dragon banner */}
-      <div className="relative min-h-[62vh] overflow-hidden border-b border-[#c9a255]/18 bg-[#060508]">
-        <SafeImage
-          src={dragon.image}
-          alt={`${dragon.name} — ${dragon.title}`}
-          fallbackTitle={dragon.name}
-          accentHex={dragon.accentHex}
-          loading="eager"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(6,5,8,0.68) 0%, rgba(6,5,8,0.28) 40%, rgba(6,5,8,0.92) 86%, #060508 100%)',
-          }}
-        />
-
-        <div className="relative mx-auto flex min-h-[62vh] max-w-7xl flex-col justify-between px-4 py-10 sm:px-6 lg:px-8">
+      {/* Clean top dragon showcase — zero text overlaid on artwork */}
+      <div className="border-b border-[#c9a255]/18 bg-[#060508]">
+        <div className="mx-auto max-w-7xl px-4 pt-8 pb-5 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex min-h-[42px] w-fit items-center gap-2 rounded-sm border border-[#ebe6dc]/25 bg-[#060508]/60 px-4 py-2 text-xs font-medium tracking-[0.12em] text-[#ebe6dc] uppercase backdrop-blur-sm transition-colors hover:border-[#c9a255] hover:text-[#f3e4be] cursor-pointer"
+            className="inline-flex min-h-[42px] w-fit items-center gap-2 rounded-sm border border-[#ebe6dc]/25 bg-[#0c0b10] px-4 py-2 text-xs font-medium tracking-[0.12em] text-[#ebe6dc] uppercase transition-colors hover:border-[#c9a255] hover:text-[#f3e4be] cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
             Voltar à página inicial
           </button>
+        </div>
 
-          <div className="max-w-3xl pt-24">
-            <p
-              className="text-xs font-semibold tracking-[0.22em] uppercase"
-              style={{ color: dragon.accentHex }}
-            >
-              Dragão Ancestral <span aria-hidden="true">·</span> Elemento {dragon.element}
-            </p>
-            <h1 className="mt-3 font-display text-4xl font-semibold tracking-[0.12em] text-[#f5efe4] sm:text-6xl">
-              {dragon.name}
-            </h1>
-            <p className="mt-2 font-display text-lg text-[#e2c583] sm:text-2xl">
-              {dragon.title}
-            </p>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#d6cfc2]">
-              {dragon.shortSummary}
-            </p>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col overflow-hidden rounded-sm border border-[#c9a255]/20 bg-zinc-950">
+            <div className="aspect-video max-h-[68vh] w-full overflow-hidden bg-[#060508]">
+              <SafeImage
+                src={dragon.image}
+                alt={`${dragon.name} — ${dragon.title}`}
+                fallbackTitle={dragon.name}
+                accentHex={dragon.accentHex}
+                loading="eager"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+
+            <div className="border-t border-[#c9a255]/15 bg-zinc-950 p-6 sm:p-8 lg:p-10">
+              <div className="max-w-3xl">
+                <p
+                  className="text-xs font-semibold tracking-[0.22em] uppercase"
+                  style={{ color: dragon.accentHex }}
+                >
+                  Dragão Ancestral <span aria-hidden="true">·</span> Elemento {dragon.element}
+                </p>
+                <h1 className="mt-3 font-display text-4xl font-semibold tracking-[0.12em] text-[#f5efe4] sm:text-6xl">
+                  {dragon.name}
+                </h1>
+                <p className="mt-2 font-display text-lg text-[#e2c583] sm:text-2xl">
+                  {dragon.title}
+                </p>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#d6cfc2]">
+                  {dragon.shortSummary}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
+        <div className="h-8" />
       </div>
 
       {/* Main editorial content */}

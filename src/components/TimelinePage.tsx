@@ -221,15 +221,14 @@ export function TimelinePage({ onBack, onNavigate }: TimelinePageProps) {
         <div className="lg:col-span-7">
           <div className="overflow-hidden rounded-sm border border-[#c9a255]/22 bg-[#0c0b10] lg:sticky lg:top-24">
             {activeEra.image && (
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#060508]">
+              <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#c9a255]/15 bg-[#060508]">
                 <SafeImage
                   src={activeEra.image}
                   alt={activeEra.title}
                   fallbackTitle={activeEra.title}
                   accentHex={activeEra.accentHex}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-top"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c0b10] via-[#0c0b10]/25 to-transparent" />
               </div>
             )}
 
