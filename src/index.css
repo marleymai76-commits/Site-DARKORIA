@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #060508;
+  --color-charcoal: #0c0b10;
+  --color-surface: #131118;
+  --color-gold: #c9a255;
+  --color-gold-light: #e2c583;
+  --color-ignar: #c43e2b;
+  --color-glacius: #5ea8d4;
+  --color-noxar: #8b5fbf;
+  --color-sylvara: #4d9b6f;
+  --color-aetherion: #dfc07e;
+}
+
+@layer base {
+  html {
+    background-color: #060508;
+    color: #ebe6dc;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #060508;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.hairline-gold {
+  border-color: rgba(201, 162, 85, 0.18);
+}
+
+.hairline-subtle {
+  border-color: rgba(235, 230, 220, 0.08);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(180deg, #f3e4be 0%, #c9a255 58%, #987332 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-vignette {
+  background:
+    radial-gradient(ellipse 85% 65% at 60% 35%, rgba(6, 5, 8, 0.08) 0%, rgba(6, 5, 8, 0.72) 72%, #060508 100%),
+    linear-gradient(180deg, rgba(6, 5, 8, 0.65) 0%, rgba(6, 5, 8, 0.15) 38%, rgba(6, 5, 8, 0.78) 82%, #060508 100%);
+}
+
+@keyframes subtleZoom {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.055) translate3d(-0.6%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: subtleZoom 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns {
+    animation: none;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

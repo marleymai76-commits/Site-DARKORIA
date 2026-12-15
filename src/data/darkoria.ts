@@ -1,0 +1,1140 @@
+export const GAME_URL = 'https://darkoria-rpg.netlify.app/';
+
+export const HERO_KEY_ART = '/src/assets/images/hero_darkoria_dragon_1797327957640.jpg';
+export const ANCIENT_WAR_ART = '/src/assets/images/scene_ancient_war_1797328457751.jpg';
+export const AZRAK_BOSS_ART = '/src/assets/images/boss_azrak_devourer_1797328457425.jpg';
+export const WORLD_ATLAS_ART = '/src/assets/images/world_darkoria_atlas_1797328457408.jpg';
+
+export type DragonId = 'ignar' | 'glacius' | 'noxar' | 'sylvara' | 'aetherion';
+export type HeroId = 'kael' | 'morvan' | 'lunara';
+export type PageView =
+  | { kind: 'home' }
+  | { kind: 'dragon'; id: DragonId }
+  | { kind: 'hero'; id: HeroId }
+  | { kind: 'map' }
+  | { kind: 'timeline' }
+  | { kind: 'hub'; tab: 'noticias' | 'comunidade' | 'versoes' }
+  | { kind: 'whitepaper' };
+
+export interface DragonAbility {
+  name: string;
+  type: string;
+  description: string;
+}
+
+export interface DragonEvolutionStage {
+  stage: string;
+  name: string;
+  description: string;
+}
+
+export interface DragonData {
+  id: DragonId;
+  name: string;
+  title: string;
+  element: string;
+  accentHex: string;
+  surfaceTint: string;
+  image: string;
+  shortSummary: string;
+  originStory: string;
+  personality: string;
+  powers: string[];
+  specialAbilities: DragonAbility[];
+  eggRegion: string;
+  eggTitle: string;
+  eggLocationDetail: string;
+  eggLore: string;
+  incubationProcess: string;
+  hatchingEvent: string;
+  evolution: DragonEvolutionStage[];
+}
+
+export interface HeroEquipment {
+  slot: string;
+  name: string;
+  note: string;
+}
+
+export interface HeroData {
+  id: HeroId;
+  name: string;
+  title: string;
+  archetype: string;
+  accentHex: string;
+  image: string;
+  origin: string;
+  shortSummary: string;
+  story: string;
+  personality: string;
+  abilities: { name: string; role: string; description: string }[];
+  equipment: HeroEquipment[];
+  dragonRelation: string;
+  canonNote: string;
+  monogram: string;
+  weaponGlyph: 'sword' | 'staff' | 'bow';
+}
+
+export interface MapSubLocation {
+  name: string;
+  description: string;
+  danger: 'Moderado' | 'Elevado' | 'Crítico' | 'Lendário';
+}
+
+export interface RegionData {
+  id: DragonId;
+  name: string;
+  dragonName: string;
+  element: string;
+  accentHex: string;
+  climate: string;
+  narrative: string;
+  corruptedStatus: string;
+  creatures: string[];
+  mapCenter: { x: number; y: number };
+  polygonPoints: string;
+  locations: MapSubLocation[];
+}
+
+export interface BestiaryEntry {
+  id: string;
+  name: string;
+  classification: 'Chefe Supremo' | 'Guardião Corrompido' | 'Criatura Ancestral';
+  region: string;
+  element: string;
+  accentHex: string;
+  threatLevel: string;
+  image?: string;
+  description: string;
+  loreOrigin: string;
+}
+
+export interface StoryChapter {
+  number: string;
+  title: string;
+  era: string;
+  summary: string;
+  paragraphs: string[];
+  dialogue: { speaker: string; line: string };
+}
+
+export interface EvolutionStageGlobal {
+  index: number;
+  phase: string;
+  title: string;
+  requirement: string;
+  description: string;
+  visualTransformation: string;
+}
+
+export interface WhitepaperSection {
+  id: string;
+  number: string;
+  title: string;
+  status: 'História Oficial' | 'Base do Jogo' | 'Visão de Futuro';
+  lead: string;
+  paragraphs: string[];
+  bullets?: string[];
+  table?: { headers: string[]; rows: string[][] };
+}
+
+export const DRAGONS: DragonData[] = [
+  {
+    id: 'ignar',
+    name: 'IGNAR',
+    title: 'O Soberano das Cinzas e da Forja Primordial',
+    element: 'Fogo',
+    accentHex: '#c43e2b',
+    surfaceTint: 'rgba(196, 62, 43, 0.08)',
+    image: '/src/assets/images/dragon_ignar_fire_1797327957817.jpg',
+    shortSummary:
+      'Nascido do núcleo fundido do continente, Ignar guarda o calor que impede Darkoria de sucumbir ao vazio eterno.',
+    originStory:
+      'Antes que a primeira muralha fosse erguida em Darkoria, o solo era apenas magma e escuridão. Das fendas profundas da Cratera do Dragão emergiu Ignar, forjando cadeias montanhosas com cada batida de asa. Sua couraça de obsidiana rachada oculta veias de fogo vivo que jamais se apagam. Durante a Guerra contra Azrak, foi Ignar quem abriu a primeira brecha na carapaça de sombras do Devorador de Almas, pagando com quase toda a sua chama para travar o avanço da dimensão proibida.',
+    personality:
+      'Austero, impetuoso e profundamente protetor dos fortes de espírito. Ignar despreza a covardia e a hesitação, mas reconhece de imediato a coragem silenciosa daqueles que enfrentam o medo sem recuar.',
+    powers: [
+      'Domínio absoluto do magma e das tempestades de cinzas',
+      'Forja ancestral capaz de temperar armas contra a corrupção de Azrak',
+      'Escamas de obsidiana resistentes a maldições térmicas e lâminas comuns',
+      'Sopro incandescente que purifica solo corrompido pelo Abismo',
+    ],
+    specialAbilities: [
+      {
+        name: 'Fúria da Cratera',
+        type: 'Ofensiva Suprema',
+        description:
+          'Ignar concentra calor primordial no tórax e libera uma onda circular de fogo líquido que rompe selos sombrios e incendeia inimigos em larga área.',
+      },
+      {
+        name: 'Manto de Obsidiana',
+        type: 'Defesa Elemental',
+        description:
+          'Endurece suas placas vulcânicas por breves instantes, refletindo dano corpo a corpo em forma de estilhaços incandescentes.',
+      },
+      {
+        name: 'Julgamento de Brasas',
+        type: 'Controle de Campo',
+        description:
+          'Invoca pilares de fogo nos pontos onde o inimigo pisa, fragmentando formações e expondo vulnerabilidades.',
+      },
+    ],
+    eggRegion: 'Região de Ignar — Cratera do Dragão',
+    eggTitle: 'Brasa Imortal',
+    eggLocationDetail:
+      'Oculto no leito adormecido da Cratera do Dragão, sob camadas de basalto vítreo e guardiões corrompidos pela fumaça.',
+    eggLore:
+      'Conhecido nas crônicas como a Brasa Imortal, o ovo de Ignar não esfria mesmo quando submerso em neve glacial. Sua casca escura é atravessada por fissuras douradas que pulsam como o coração de uma forja sempre que o selo de Azrak se enfraquece.',
+    incubationProcess:
+      'Para despertar a Brasa Imortal, o portador deve atravessar o Desfiladeiro Flamejante e banhar o ovo no calor controlado da Fortaleza Vulcânica, mantendo o equilíbrio entre chama pura e contenção para que a casca não rompa antes da hora.',
+    hatchingEvent:
+      'No instante do nascimento, o céu sobre o Vale das Cinzas se tinge de ouro escuro. As primeiras batidas de asa do filhote transformam a fuligem ao redor em faíscas cristalinas.',
+    evolution: [
+      { stage: 'I', name: 'Ovo da Brasa Imortal', description: 'Casca de obsidiana pulsante com veias rubras adormecidas.' },
+      { stage: 'II', name: 'Incubação na Forja', description: 'Fissuras se abrem lentamente; emana calor protetor ao portador.' },
+      { stage: 'III', name: 'Nascimento', description: 'Filhote draconiano de chamas instáveis e escamas ainda opacas.' },
+      { stage: 'IV', name: 'Draco Vulcânico', description: 'Voo curto, chifres curvados formados e sopro de cinzas ativas.' },
+      { stage: 'V', name: 'Ignar Desperto', description: 'Forma ancestral completa com armadura de obsidiana e magma vivo.' },
+    ],
+  },
+  {
+    id: 'glacius',
+    name: 'GLACIUS',
+    title: 'O Guardião do Silêncio e da Aurora Congelada',
+    element: 'Gelo',
+    accentHex: '#5ea8d4',
+    surfaceTint: 'rgba(94, 168, 212, 0.08)',
+    image: '/src/assets/images/dragon_glacius_ice_1797327959181.jpg',
+    shortSummary:
+      'Senhor dos picos perpétuos e do Lago dos Espelhos, Glacius preservou a memória congelada de Darkoria durante dez milênios.',
+    originStory:
+      'Quando o mundo ainda fervia após seu nascimento, Glacius soprou o primeiro vento do norte, equilibrando os mares e moldando as cordilheiras glaciais. Suas escamas translúcidas refratam a luz da aurora como safiras talhadas. Na guerra final contra Azrak, Glacius congelou rios inteiros de energia profana, aprisionando o exército do Devorador em estátuas de cristal antes de unir sua essência ao selo ancestral.',
+    personality:
+      'Sereno, analítico e implacável quando provocado. Glacius valoriza a paciência, a estratégia e a clareza de mente. Para ele, a pressa cega é a primeira porta aberta à corrupção.',
+    powers: [
+      'Manipulação de tempestades glaciais e geada arcana',
+      'Preservação temporal por meio de cristalização estática',
+      'Escamas refrativas que dispersam rajadas mágicas hostis',
+      'Visão aguçada através de nevascas e ilusões sombrias',
+    ],
+    specialAbilities: [
+      {
+        name: 'Prisão da Aurora',
+        type: 'Controle Supremo',
+        description:
+          'Ergue pilares de gelo translúcido que imobilizam alvos e bloqueiam avanços de energia corrompida.',
+      },
+      {
+        name: 'Sopro do Espelho',
+        type: 'Ofensiva Elemental',
+        description:
+          'Projeta uma névoa cristalina em cone que reduz a velocidade dos oponentes e fragiliza suas defesas.',
+      },
+      {
+        name: 'Lança do Abismo Branco',
+        type: 'Precisão Perfurante',
+        description:
+          'Conjura estacas glaciais suspensas que caem em cadência precisa sobre chefes e estruturas sombrias.',
+      },
+    ],
+    eggRegion: 'Região de Glacius — Abismo do Inverno',
+    eggTitle: 'Lágrima de Safira',
+    eggLocationDetail:
+      'Repousa suspenso em uma câmara de gelo puro nas profundezas do Abismo do Inverno, refletido pela superfície do Lago dos Espelhos.',
+    eggLore:
+      'O ovo de Glacius, chamado Lágrima de Safira, parece esculpido em diamante azulado. Ao seu redor, o tempo corre mais devagar e os flocos de neve param no ar antes de tocar sua superfície.',
+    incubationProcess:
+      'Ao contrário da maioria das lendas draconianas, a Lágrima de Safira exige silêncio absoluto e frio extremo. Ela deve ser exposta ao reflexo da aurora no Lago dos Espelhos durante noites sem vento.',
+    hatchingEvent:
+      'A casca não explode: ela se abre como pétalas de vidro sonoro, emitindo um acorde grave que ecoa por toda a Cidadela Glacial.',
+    evolution: [
+      { stage: 'I', name: 'Lágrima de Safira', description: 'Ovo translúcido cercado por névoa fria e imóvel.' },
+      { stage: 'II', name: 'Ressonância do Espelho', description: 'Linhas de aurora percorrem a casca a cada aproximação sombria.' },
+      { stage: 'III', name: 'Nascimento', description: 'Filhote esguio de asas finas e olhar prateado.' },
+      { stage: 'IV', name: 'Serpe Glacial', description: 'Desenvolve a coroa de espinhos gélidos e voo silencioso.' },
+      { stage: 'V', name: 'Glacius Desperto', description: 'Forma ancestral imponente, senhor do inverno e da memória.' },
+    ],
+  },
+  {
+    id: 'noxar',
+    name: 'NOXAR',
+    title: 'O Vigia do Eclipse e das Fendas Silenciosas',
+    element: 'Sombras',
+    accentHex: '#8b5fbf',
+    surfaceTint: 'rgba(139, 95, 191, 0.08)',
+    image: '/src/assets/images/dragon_noxar_shadow_1797327959226.jpg',
+    shortSummary:
+      'Temido até pelos mortais, Noxar domina a escuridão verdadeira — não como vilão, mas como sentinela da fenda onde Azrak foi selado.',
+    originStory:
+      'Muitos cronistas confundem sombras com maldade, mas Noxar nasceu antes que houvesse corrupção. Ele é a noite necessária para que as estrelas existam. Quando Azrak rasgou o véu entre dimensões, foi Noxar quem adentrou a Fenda das Sombras para enfrentar o Devorador no próprio território, costurando o rasgo dimensional com sua essência. Sua ausência deixou a Cidade dos Mortos vulnerável aos ecos do vazio.',
+    personality:
+      'Enigmático, solitário e de lealdade absoluta uma vez conquistada. Noxar fala pouco, prefere observar das alturas e desconfia de promessas grandiosas feitas sob luz forte.',
+    powers: [
+      'Travessia entre planos de sombra e ocultação instantânea',
+      'Absorção de magia profana emitida pela dimensão proibida',
+      'Asas espectrais que se desfazem em névoa para esquivar impactos',
+      'Domínio dos ecos antigos e detecção de rupturas no selo',
+    ],
+    specialAbilities: [
+      {
+        name: 'Véu do Eclipse',
+        type: 'Supremacia Tática',
+        description:
+          'Dissipa a própria presença física em fumaça violeta, reaparecendo atrás do inimigo com um golpe de garras sombrias.',
+      },
+      {
+        name: 'Sentença da Fenda',
+        type: 'Ofensiva Arcana',
+        description:
+          'Abre uma fissura temporária sob o adversário que drena sua energia corrompida e desestabiliza barreiras mágicas.',
+      },
+      {
+        name: 'Mortalha do Silêncio',
+        type: 'Supressão',
+        description:
+          'Anula conjurações inimigas em um raio próximo, obrigando o combate físico em meio à penumbra.',
+      },
+    ],
+    eggRegion: 'Região de Noxar — Fenda das Sombras',
+    eggTitle: 'Coração do Eclipse',
+    eggLocationDetail:
+      'Encontra-se em um pedestal quebrado sobre o abismo da Fenda das Sombras, cercado por ruínas góticas que desafiam a gravidade.',
+    eggLore:
+      'Chamado de Coração do Eclipse, o ovo de Noxar absorve a luz de tochas próximas. Sua superfície negra-fosca parece feita de ferro forjado sob a lua nova, com um halo violeta quase imperceptível.',
+    incubationProcess:
+      'O Coração do Eclipse só desperta em equilíbrio entre sombra e vontade firme. O portador precisa protegê-lo dos espectros da Cidade dos Mortos sem ceder ao desespero ou à sede de vingança.',
+    hatchingEvent:
+      'Durante o nascimento, as tochas ao redor apagam-se por três batimentos cardíacos. Ao se acenderem novamente, o filhote já repousa imóvel, observando com olhos violeta.',
+    evolution: [
+      { stage: 'I', name: 'Coração do Eclipse', description: 'Casca fosca que drena a luz ambiente ao seu redor.' },
+      { stage: 'II', name: 'Vigília da Névoa', description: 'Fumaça tênue envolve o ovo quando ameaças se aproximam.' },
+      { stage: 'III', name: 'Nascimento', description: 'Filhote ágil com asas translúcidas de sombra.' },
+      { stage: 'IV', name: 'Asa do Crepúsculo', description: 'Capaz de curtos saltos sombrios e leitura de fendas.' },
+      { stage: 'V', name: 'Noxar Desperto', description: 'Vigia ancestral pleno, terror das forças de Azrak.' },
+    ],
+  },
+  {
+    id: 'sylvara',
+    name: 'SYLVARA',
+    title: 'A Tecelã das Raízes e do Fôlego Antigo',
+    element: 'Natureza',
+    accentHex: '#4d9b6f',
+    surfaceTint: 'rgba(77, 155, 111, 0.08)',
+    image: '/src/assets/images/dragon_sylvara_nature_1797327959871.jpg',
+    shortSummary:
+      'Alma viva do Bosque Esmeralda, Sylvara une as florestas subterrâneas às correntes de energia que sustentam toda vida em Darkoria.',
+    originStory:
+      'No amanhecer das eras, Sylvara entrelaçou suas raízes espirituais com a Árvore Ancestral, fazendo brotar vales inteiros sobre pedra nua. Seus chifres em forma de galhada ostentam runas douradas que cantam quando a estação muda. Durante a grande guerra, enquanto os irmãos feriam Azrak, Sylvara impediu que o veneno do Devorador secasse os rios e envenenasse a terra, sustentando os exércitos mortais até o sacrifício final.',
+    personality:
+      'Sábia, paciente e implacável na defesa do ciclo vital. Sylvara não teme a morte natural, mas combate ferozmente qualquer força que apodreça o mundo além do equilíbrio.',
+    powers: [
+      'Regeneração orgânica acelerada e purificação de miasmas',
+      'Comunhão com raízes, feras e espíritos do Bosque Esmeralda',
+      'Controle de cipós ancestrais e esporos luminosos defensivos',
+      'Fortalecimento vital daqueles que protegem a terra',
+    ],
+    specialAbilities: [
+      {
+        name: 'Abraço da Árvore Ancestral',
+        type: 'Suporte & Controle',
+        description:
+          'Faz emergir raízes colossais que aprisionam inimigos enquanto restauram gradualmente a vitalidade dos aliados próximos.',
+      },
+      {
+        name: 'Runas de Seiva',
+        type: 'Restauração',
+        description:
+          'Ilumina o solo com inscrições douradas que removem corrupção, venenos e maldições do Abismo.',
+      },
+      {
+        name: 'Tempestade de Espinhos',
+        type: 'Ofensiva Natural',
+        description:
+          'Dispara rajadas de madeira petrificada capazes de perfurar armaduras pesadas e escudos rúnicos.',
+      },
+    ],
+    eggRegion: 'Região de Sylvara — Árvore Ancestral',
+    eggTitle: 'Semente do Primeiro Mundo',
+    eggLocationDetail:
+      'Escondido no oco sagrado sob as raízes submersas da Árvore Ancestral, protegido pelo Pântano dos Sussurros.',
+    eggLore:
+      'Conhecido como Semente do Primeiro Mundo, o ovo de Sylvara é envolvido por nervuras de musgo esmeralda e filamentos dourados que florescem sempre que uma criatura inocente está por perto.',
+    incubationProcess:
+      'Deve ser regado com águas puras colhidas no Vale das Cachoeiras e consagrado no altar silencioso do Templo das Raízes, onde a seiva antiga reconhece a intenção do guardião.',
+    hatchingEvent:
+      'As raízes do templo se abrem suavemente e flores brancas desabrocham em pleno crepúsculo enquanto a jovem Sylvara respira pela primeira vez.',
+    evolution: [
+      { stage: 'I', name: 'Semente do Primeiro Mundo', description: 'Casca viva com musgo esmeralda e runas adormecidas.' },
+      { stage: 'II', name: 'Canto da Seiva', description: 'Pequenos brotos dourados envolvem a base do ovo.' },
+      { stage: 'III', name: 'Nascimento', description: 'Filhote curioso com asas de folhas escuras.' },
+      { stage: 'IV', name: 'Guardiã do Bosque', description: 'Galhada rúnica desenvolvida e domínio sobre raízes.' },
+      { stage: 'V', name: 'Sylvara Desperta', description: 'Encarnação plena da floresta ancestral e da cura primordial.' },
+    ],
+  },
+  {
+    id: 'aetherion',
+    name: 'AETHERION',
+    title: 'O Arauto da Alvorada e do Trono Celestial',
+    element: 'Luz',
+    accentHex: '#dfc07e',
+    surfaceTint: 'rgba(223, 192, 126, 0.08)',
+    image: '/src/assets/images/dragon_aetherion_light_1797327961835.jpg',
+    shortSummary:
+      'O mais antigo dos cinco guardiões, Aetherion ergueu o selo sobre as nuvens e simboliza a esperança indomável de Darkoria.',
+    originStory:
+      'Acima das Montanhas Celestiais, onde o vento carrega o eco das estrelas, surgiu Aetherion. Suas escamas de marfim e ouro envelhecido refletem o primeiro raio de sol da criação. Quando Azrak emergiu, foi Aetherion quem reuniu os outros quatro dragões em um juramento único, unindo fogo, gelo, sombra, natureza e luz para forjar a prisão que durou dez mil anos.',
+    personality:
+      'Nobre, compassivo e firme em seu dever. Aetherion não ignora o preço do sacrifício e carrega o peso de lembrar cada era caída sem perder a fé na próxima geração.',
+    powers: [
+      'Manipulação da luz estelar e selos de contenção suprema',
+      'Barreira celeste capaz de repelir invasões interdimensionais',
+      'Visão profética de rupturas mágicas em todo o continente',
+      'Cura radiante que reanima aliados à beira da queda',
+    ],
+    specialAbilities: [
+      {
+        name: 'Selo da Eternidade',
+        type: 'Supremacia Ancestral',
+        description:
+          'Traça um círculo de luz dourada nos céus que enfraquece entidades do vazio e reforça a defesa de todo o grupo.',
+      },
+      {
+        name: 'Alvorada Partida',
+        type: 'Ofensiva Radiante',
+        description:
+          'Concentra feixes de luz estelar que perfuram armaduras corrompidas e revelam inimigos ocultos.',
+      },
+      {
+        name: 'Asas da Redenção',
+        type: 'Proteção Coletiva',
+        description:
+          'Estende suas asas emplumadas de ouro, convertendo o impacto de ataques mortais em energia purificada.',
+      },
+    ],
+    eggRegion: 'Região de Aetherion — Trono Celestial',
+    eggTitle: 'Relíquia da Alvorada',
+    eggLocationDetail:
+      'Repousa no altar elevado do Trono Celestial, alcançado apenas através das Ilhas Flutuantes acima da Costa das Estrelas.',
+    eggLore:
+      'O ovo de Aetherion, chamado Relíquia da Alvorada, brilha com um fulgor âmbar constante. Dizem os antigos sábios que enquanto esse ovo permanecer inteiro, a noite jamais poderá ser definitiva em Darkoria.',
+    incubationProcess:
+      'Requer a convergência dos ecos dos outros quatro elementos no Templo da Eternidade, onde a luz solar das altitudes desperta as inscrições douradas adormecidas na casca.',
+    hatchingEvent:
+      'Uma coluna de luz quente rompe as nuvens tempestuosas sobre as Montanhas Celestiais, anunciando a todos os reinos que a lenda retornou.',
+    evolution: [
+      { stage: 'I', name: 'Relíquia da Alvorada', description: 'Ovo de marfim e ouro com leve resplendor estelar.' },
+      { stage: 'II', name: 'Canto das Alturas', description: 'Runas luminosas giram lentamente ao redor da casca.' },
+      { stage: 'III', name: 'Nascimento', description: 'Filhote de plumas douradas e olhar sereno.' },
+      { stage: 'IV', name: 'Sentinela Celeste', description: 'Voo elevado e domínio de barreiras de luz.' },
+      { stage: 'V', name: 'Aetherion Desperto', description: 'Majestade ancestral completa, portador do selo final.' },
+    ],
+  },
+];
+
+export const HEROES: HeroData[] = [
+  {
+    id: 'kael',
+    name: 'KAEL',
+    title: 'O Lâmina de Cinza',
+    archetype: 'Guerreiro · Linha de Frente',
+    accentHex: '#c43e2b',
+    image: '/src/assets/images/hero_kael_warrior_1797328455512.jpg',
+    origin: 'Fronteiras do Vale das Cinzas',
+    shortSummary:
+      'Um combatente forjado em batalhas brutais contra as criaturas que escapam das fendas vulcânicas.',
+    story:
+      'Crescido sob a fumaça constante do Vale das Cinzas, Kael aprendeu cedo que sobrevivência exige disciplina e aço firme. Após testemunhar o despertar das primeiras criaturas corrompidas próximas às ruínas antigas, deixou seu posto na guarda local em busca dos vestígios do primeiro ovo draconiano.',
+    personality:
+      'Direto, obstinado e protetor. Kael fala com ações e assume o peso da linha de frente antes que qualquer aliado caia.',
+    abilities: [
+      {
+        name: 'Golpe da Forja',
+        role: 'Ataque Pesado',
+        description: 'Desfere um arco amplo de aço aquecido que rompe guardas inimigas e recua monstros menores.',
+      },
+      {
+        name: 'Postura de Bastião',
+        role: 'Defesa',
+        description: 'Firma os pés no solo, reduzindo o impacto frontal recebido e protegendo aliados próximos.',
+      },
+      {
+        name: 'Investida de Cinza',
+        role: 'Mobilidade',
+        description: 'Avança rapidamente sobre o alvo, interrompendo conjurações perigosas.',
+      },
+    ],
+    equipment: [
+      { slot: 'Arma Principal', name: 'Espada Bastarda de Basalto', note: 'Lâmina pesada equilibrada para combates prolongados.' },
+      { slot: 'Armadura', name: 'Couraça da Vigília Rubra', note: 'Placas escurecidas reforçadas contra calor e impacto.' },
+      { slot: 'Relíquia', name: 'Selo de Brasa Antiga', note: 'Amuleto que ressoa fracamente perto da Região de Ignar.' },
+    ],
+    dragonRelation:
+      'Sua determinação ecoa a têmpera de Ignar. Kael é o primeiro a perceber o pulsar subterrâneo que aponta para a Cratera do Dragão.',
+    canonNote:
+      'Baseado no personagem oficial Kael citado no escopo do projeto. Detalhes narrativos expandidos para consistência editorial com o universo de Darkoria (separados do build ativo em darkoria-rpg.netlify.app).',
+    monogram: 'K',
+    weaponGlyph: 'sword',
+  },
+  {
+    id: 'morvan',
+    name: 'MORVAN',
+    title: 'O Cronista das Sombras',
+    archetype: 'Mago · Arcano & Sombra',
+    accentHex: '#8b5fbf',
+    image: '/src/assets/images/hero_morvan_mage_1797328455692.jpg',
+    origin: 'Arredores da Floresta Sombria',
+    shortSummary:
+      'Estudioso das runas do selo antigo, capaz de ler as cicatrizes deixadas por Azrak no tecido do mundo.',
+    story:
+      'Morvan dedicou anos à tradução de tabuletas partidas encontradas nos limites da Floresta Sombria e da Cidade dos Mortos. Ao descobrir que o enfraquecimento do selo seguia um padrão astronômico preciso, uniu-se a Kael e Lunara para impedir que o Devorador de Almas rompesse sua prisão.',
+    personality:
+      'Calmo, curioso e pragmático. Morvan não teme o desconhecido; ele o estuda até transformá-lo em vantagem tática.',
+    abilities: [
+      {
+        name: 'Pulso do Vazio Contido',
+        role: 'Dano Arcano',
+        description: 'Canaliza energia sombria controlada em um projétil preciso que enfraquece a resistência mágica.',
+      },
+      {
+        name: 'Ruptura de Selo',
+        role: 'Suporte Tático',
+        description: 'Desfaz barreiras rúnicas inimigas e revela pontos fracos de chefes ancestrais.',
+      },
+      {
+        name: 'Passo da Penumbra',
+        role: 'Evasão',
+        description: 'Desloca-se brevemente através das sombras para escapar de golpes em área.',
+      },
+    ],
+    equipment: [
+      { slot: 'Arma Principal', name: 'Cajado de Obsidiana e Prata', note: 'Canalizador antigo marcado com símbolos da Fenda.' },
+      { slot: 'Vestimenta', name: 'Manto do Arquivo Noturno', note: 'Tecido escuro costurado para suportar a névoa arcana.' },
+      { slot: 'Relíquia', name: 'Tomo das Cinco Eras', note: 'Manuscrito fragmentado com pistas sobre os cinco ovos.' },
+    ],
+    dragonRelation:
+      'Morvan compreende a natureza dual de Noxar e Glacius, sabendo que sombra e silêncio também foram instrumentos do selo primordial.',
+    canonNote:
+      'Baseado no personagem oficial Morvan citado no escopo do projeto. Detalhes narrativos expandidos para consistência editorial com o universo de Darkoria (separados do build ativo em darkoria-rpg.netlify.app).',
+    monogram: 'M',
+    weaponGlyph: 'staff',
+  },
+  {
+    id: 'lunara',
+    name: 'LUNARA',
+    title: 'A Guardiã do Bosque Prateado',
+    archetype: 'Arqueira / Guardiã · Natureza & Luz',
+    accentHex: '#4d9b6f',
+    image: '/src/assets/images/hero_lunara_ranger_1797328457411.jpg',
+    origin: 'Margens do Bosque Esmeralda',
+    shortSummary:
+      'Rastreadora silenciosa guiada pelos sinais das matas e pelo brilho distante da Costa das Estrelas.',
+    story:
+      'Nascida entre as raízes antigas do Bosque Esmeralda, Lunara notou antes de qualquer reino humano que os animais migravam em pânico e as nascentes escureciam. Com arco em punho e sentidos apurados, ela guia o grupo pelas trilhas esquecidas onde repousam os ovos perdidos.',
+    personality:
+      'Observadora, compassiva e precisa. Lunara prefere evitar derramamento de sangue inútil, mas jamais hesita ao defender a vida.',
+    abilities: [
+      {
+        name: 'Flecha de Alvorada',
+        role: 'Precisão',
+        description: 'Disparo longo imbudo de luz clara, letal contra criaturas nascidas da corrupção.',
+      },
+      {
+        name: 'Trilha das Raízes',
+        role: 'Controle',
+        description: 'Retarda o avanço de inimigos em linha reta usando vinhas espirituais.',
+      },
+      {
+        name: 'Fôlego da Floresta',
+        role: 'Sustentação',
+        description: 'Revigora a stamina e alivia venenos e exaustão durante longas travessias.',
+      },
+    ],
+    equipment: [
+      { slot: 'Arma Principal', name: 'Arco Recurvo de Teixo Antigo', note: 'Entalhado à mão em madeira do Vale das Cachoeiras.' },
+      { slot: 'Armadura', name: 'Couro de Vigília Esmeralda', note: 'Leve e silencioso, ideal para exploração e disparo.' },
+      { slot: 'Relíquia', name: 'Pingente da Estrela Guia', note: 'Orienta o portador sob tempestades e neblina espessa.' },
+    ],
+    dragonRelation:
+      'Sua sintonia com o ciclo natural a conecta diretamente à herança de Sylvara e ao resplendor longínquo de Aetherion.',
+    canonNote:
+      'Baseado no personagem oficial Lunara citado no escopo do projeto. Detalhes narrativos expandidos para consistência editorial com o universo de Darkoria (separados do build ativo em darkoria-rpg.netlify.app).',
+    monogram: 'L',
+    weaponGlyph: 'bow',
+  },
+];
+
+export const REGIONS: RegionData[] = [
+  {
+    id: 'ignar',
+    name: 'Região de Ignar',
+    dragonName: 'IGNAR',
+    element: 'Fogo',
+    accentHex: '#c43e2b',
+    climate: 'Vulcânico, árido e marcado por rios de magma',
+    narrative:
+      'Território de basalto negro e céus incandescentes onde a terra ainda lembra o rugido do Soberano das Cinzas. A corrupção de Azrak transforma cinzas comuns em criaturas famintas.',
+    corruptedStatus: 'Atividade vulcânica elevada e avanço de criaturas de brasa',
+    creatures: ['Colosso de Cinza', 'Cão de Magma', 'Golem de Basalto'],
+    mapCenter: { x: 28, y: 71 },
+    polygonPoints: '12,56 36,56 42,78 24,89 10,82',
+    locations: [
+      { name: 'Vale das Cinzas', description: 'Planície escura coberta por fuligem perpétua e ruínas de antigos postos de vigia.', danger: 'Moderado' },
+      { name: 'Floresta Rubra', description: 'Bosque retorcido de troncos carbonizados com folhas em tom de brasa seca.', danger: 'Moderado' },
+      { name: 'Fortaleza Vulcânica', description: 'Cidadela esculpida em rocha viva sobre penhascos de lava ativa.', danger: 'Elevado' },
+      { name: 'Desfiladeiro Flamejante', description: 'Cânion estreito onde rajadas térmicas tornam a travessia mortal.', danger: 'Crítico' },
+      { name: 'Cratera do Dragão', description: 'O coração adormecido onde o ovo de Ignar permanece oculto.', danger: 'Lendário' },
+    ],
+  },
+  {
+    id: 'glacius',
+    name: 'Região de Glacius',
+    dragonName: 'GLACIUS',
+    element: 'Gelo',
+    accentHex: '#5ea8d4',
+    climate: 'Polar, cristalino e sob auroras perpétuas',
+    narrative:
+      'Ao norte, o silêncio congela até o som das espadas. Estruturas de gelo translúcido preservam memórias de eras passadas sob céus riscados de azul pálido.',
+    corruptedStatus: 'Trincas arcanas surgem no Lago dos Espelhos',
+    creatures: ['Soberano do Lago Partido', 'Lobo Glacial', 'Espectro da Geada'],
+    mapCenter: { x: 34, y: 24 },
+    polygonPoints: '15,12 49,10 51,34 33,40 16,32',
+    locations: [
+      { name: 'Planície Congelada', description: 'Extensão aberta varrida por ventos cortantes e nevascas súbitas.', danger: 'Moderado' },
+      { name: 'Floresta dos Pinheiros', description: 'Coníferas monumentais vergadas sob camadas seculares de neve.', danger: 'Moderado' },
+      { name: 'Lago dos Espelhos', description: 'Superfície gélida perfeitamente lisa que reflete ecos do passado.', danger: 'Elevado' },
+      { name: 'Cidadela Glacial', description: 'Fortificação de safira congelada abandonada desde a guerra antiga.', danger: 'Crítico' },
+      { name: 'Abismo do Inverno', description: 'Fenda profunda onde a Lágrima de Safira espera em silêncio.', danger: 'Lendário' },
+    ],
+  },
+  {
+    id: 'sylvara',
+    name: 'Região de Sylvara',
+    dragonName: 'SYLVARA',
+    element: 'Natureza',
+    accentHex: '#4d9b6f',
+    climate: 'Úmido, ancestral e tomado por florestas colossais',
+    narrative:
+      'O pulmão vivo de Darkoria. Raízes do tamanho de pontes sustentam santuários submersos onde o tempo parece obedecer ao ritmo lento das árvores.',
+    corruptedStatus: 'Pântanos avançam sobre antigas trilhas do Bosque Esmeralda',
+    creatures: ['Praga do Pântano', 'Guardião de Musgo', 'Serpe das Cachoeiras'],
+    mapCenter: { x: 50, y: 47 },
+    polygonPoints: '34,36 66,35 66,57 46,65 32,54',
+    locations: [
+      { name: 'Bosque Esmeralda', description: 'Dossel denso atravessado por fendas suaves de luz dourada.', danger: 'Moderado' },
+      { name: 'Pântano dos Sussurros', description: 'Águas turvas onde ecos antigos tentam desviar viajantes da trilha.', danger: 'Elevado' },
+      { name: 'Vale das Cachoeiras', description: 'Quedas d’água cristalinas que alimentam os rios de todo o continente.', danger: 'Moderado' },
+      { name: 'Templo das Raízes', description: 'Santuário escavado sob troncos entrelaçados e runas vivas.', danger: 'Crítico' },
+      { name: 'Árvore Ancestral', description: 'O tronco monumental que guarda o ovo de Sylvara.', danger: 'Lendário' },
+    ],
+  },
+  {
+    id: 'noxar',
+    name: 'Região de Noxar',
+    dragonName: 'NOXAR',
+    element: 'Sombras',
+    accentHex: '#8b5fbf',
+    climate: 'Sombrio, enevoado e marcado por eclipses recorrentes',
+    narrative:
+      'A cicatriz mais próxima da dimensão proibida. Catedrais quebradas erguem-se sobre o abismo enquanto a névoa violeta testa a sanidade dos exploradores.',
+    corruptedStatus: 'A Fenda das Sombras libera ecos diretos de Azrak',
+    creatures: ['Arauto da Cidade dos Mortos', 'Cavaleiro do Eclipse', 'Sombra Errante'],
+    mapCenter: { x: 73, y: 69 },
+    polygonPoints: '56,56 89,58 88,88 60,86 52,69',
+    locations: [
+      { name: 'Campos da Desolação', description: 'Terras silenciosas onde estandartes da guerra ancestral ainda resistem.', danger: 'Elevado' },
+      { name: 'Floresta Sombria', description: 'Árvores sem folhas envoltas em neblina densa e fria.', danger: 'Elevado' },
+      { name: 'Cidade dos Mortos', description: 'Mausoléus góticos habitados por espectros de antigas legiões.', danger: 'Crítico' },
+      { name: 'Fortaleza do Abismo', description: 'Bastião partido construído para vigiar o rasgo dimensional.', danger: 'Crítico' },
+      { name: 'Fenda das Sombras', description: 'O abismo proibido onde repousa o Coração do Eclipse.', danger: 'Lendário' },
+    ],
+  },
+  {
+    id: 'aetherion',
+    name: 'Região de Aetherion',
+    dragonName: 'AETHERION',
+    element: 'Luz',
+    accentHex: '#dfc07e',
+    climate: 'Elevado, etéreo e banhado em luz estelar',
+    narrative:
+      'Erguida acima das nuvens de tempestade, a região celeste conecta o continente aos antigos observatórios onde os cinco dragões selaram seu pacto.',
+    corruptedStatus: 'As ilhas flutuantes oscilam com o enfraquecimento do selo',
+    creatures: ['Sentinela Caído', 'Vigia Astral', 'Armadura Solar Corrompida'],
+    mapCenter: { x: 74, y: 25 },
+    polygonPoints: '59,8 90,10 92,43 68,42 58,28',
+    locations: [
+      { name: 'Costa das Estrelas', description: 'Falésias alvas voltadas para o oceano onde fragmentos de luz desaguam.', danger: 'Moderado' },
+      { name: 'Montanhas Celestiais', description: 'Picos verticais que atravessam o mar de nuvens sombrias.', danger: 'Elevado' },
+      { name: 'Ilhas Flutuantes', description: 'Ruínas de mármore suspensas por antigos selos gravitacionais.', danger: 'Crítico' },
+      { name: 'Templo da Eternidade', description: 'Biblioteca sagrada onde se registra a cronologia das eras.', danger: 'Crítico' },
+      { name: 'Trono Celestial', description: 'O altar supremo onde a Relíquia da Alvorada aguarda.', danger: 'Lendário' },
+    ],
+  },
+];
+
+export const STORY_CHAPTERS: StoryChapter[] = [
+  {
+    number: 'Capítulo I',
+    title: 'A Era dos Cinco Guardiões',
+    era: 'Há mais de 10.000 anos',
+    summary:
+      'Quando Darkoria era jovem, cinco dragões ancestrais mantinham o equilíbrio entre fogo, gelo, sombra, natureza e luz.',
+    paragraphs: [
+      'Antes que o tempo ganhasse nome nos pergaminhos mortais, o continente de Darkoria era sustentado pela harmonia de cinco vontades colossais. Ignar moldava as montanhas e guardava o calor do mundo; Glacius acalmava os mares sob o manto da aurora; Sylvara tecia as raízes que davam vida à pedra; Noxar vigiava os limites silenciosos da noite; e Aetherion unia todos sob a promessa da alvorada.',
+      'Os reinos mortais prosperavam à sombra respeitosa desses guardiões. Nenhuma guerra durava mais que uma estação, e nenhuma colheita secava sem motivo.',
+    ],
+    dialogue: {
+      speaker: 'Aetherion, aos seus irmãos',
+      line: 'Enquanto nossas cinco vozes ressoarem em equilíbrio, nada do que existe além do véu encontrará brecha para tocar este mundo.',
+    },
+  },
+  {
+    number: 'Capítulo II',
+    title: 'A Ascensão de Azrak',
+    era: 'A Queda da Primeira Luz',
+    summary:
+      'De uma dimensão proibida emergiu Azrak, o Devorador de Almas, faminto pela energia vital de toda Darkoria.',
+    paragraphs: [
+      'O céu não se partiu com trovão, mas com um silêncio que engoliu o canto das aves. Do outro lado de uma fenda rasgada na noite surgiu Azrak, o Devorador de Almas — uma entidade sem piedade nascida da fome pura.',
+      'Por onde sua sombra passava, florestas murchavam em horas, rios congelavam em lodo negro e cidades inteiras perdiam o brilho dos olhos. Nem as legiões mortais nem as muralhas mais altas conseguiram detê-lo.',
+    ],
+    dialogue: {
+      speaker: 'Azrak, o Devorador de Almas',
+      line: 'Vocês chamam de lar aquilo que foi feito apenas para alimentar minha travessia. Entreguem o mundo ao silêncio.',
+    },
+  },
+  {
+    number: 'Capítulo III',
+    title: 'O Sacrifício e a Dispersão',
+    era: 'A Guerra Ancestral',
+    summary:
+      'Para aprisionar Azrak, os cinco dragões sacrificaram seus próprios poderes. A explosão espalhou seus cinco ovos pelo continente.',
+    paragraphs: [
+      'Reunidos sobre a fenda que ameaçava engolir o mundo, os cinco dragões entrelaçaram seus elementos em um único selo absoluto. Ignar doou sua chama eterna, Glacius sua contenção imóvel, Sylvara seu fôlego vital, Noxar o domínio da própria fenda e Aetherion o selo final.',
+      'O impacto aprisionou Azrak, mas despedaçou o poder dos guardiões. No clarão da explosão mágica, seus cinco ovos foram lançados para os cinco confins de Darkoria. Os dragões desapareceram, e ao longo dos milênios suas verdades tornaram-se lendas contadas ao redor de fogueiras.',
+    ],
+    dialogue: {
+      speaker: 'Ignar, antes da explosão do selo',
+      line: 'Que nossas cinzas guardem este instante. Um dia, quando o selo falhar, alguém encontrará o que deixamos para trás.',
+    },
+  },
+  {
+    number: 'Capítulo IV',
+    title: 'O Selo Enfraquece',
+    era: 'A Era Presente',
+    summary:
+      'Monstros retornam, regiões são corrompidas e a escuridão avança novamente. Cabe aos heróis encontrar os ovos e despertar as lendas.',
+    paragraphs: [
+      'Dez mil anos depois, rachaduras silenciosas abrem-se na prisão de Azrak. No Vale das Cinzas a terra sangra fogo instável; no Lago dos Espelhos o gelo trinca sem verão; no Pântano dos Sussurros a água escurece; e na Fenda das Sombras os mortos voltam a marchar.',
+      'Diante do colapso iminente, a missão é clara: atravessar as cinco regiões, encontrar os cinco ovos perdidos, despertar os dragões ancestrais e enfrentar a ameaça ancestral antes que Darkoria seja consumida.',
+    ],
+    dialogue: {
+      speaker: 'Morvan, lendo a última profecia',
+      line: 'As lendas não eram avisos do passado. Eram um mapa para o único amanhã que ainda nos resta.',
+    },
+  },
+];
+
+export const BESTIARY: BestiaryEntry[] = [
+  {
+    id: 'azrak',
+    name: 'AZRAK, o Devorador de Almas',
+    classification: 'Chefe Supremo',
+    region: 'Fenda das Sombras (Dimensão Proibida)',
+    element: 'Vazio / Sombras Profanas',
+    accentHex: '#8b5fbf',
+    threatLevel: 'Extremo',
+    description:
+      'Antagonista supremo de Darkoria. Alimenta-se da energia vital do mundo e corrompe regiões inteiras mesmo ainda parcialmente aprisionado.',
+    loreOrigin:
+      'Surgiu de uma dimensão proibida há 10 mil anos. Apenas o poder combinado dos cinco dragões ancestrais foi suficiente para selá-lo.',
+  },
+  {
+    id: 'colosso-cinza',
+    name: 'Colosso de Cinza',
+    classification: 'Guardião Corrompido',
+    region: 'Fortaleza Vulcânica',
+    element: 'Fogo',
+    accentHex: '#c43e2b',
+    threatLevel: 'Crítico',
+    description:
+      'Gigante de basalto animado por brasas profanas que bloqueia a passagem ao Desfiladeiro Flamejante.',
+    loreOrigin: 'Antiga estátua defensiva corrompida pelas emanações que vazam do selo enfraquecido.',
+  },
+  {
+    id: 'espectro-espelho',
+    name: 'Soberano do Lago Partido',
+    classification: 'Guardião Corrompido',
+    region: 'Lago dos Espelhos',
+    element: 'Gelo',
+    accentHex: '#5ea8d4',
+    threatLevel: 'Crítico',
+    description:
+      'Entidade cristalina que assume formas distorcidas dos antigos guerreiros caídos na guerra contra Azrak.',
+    loreOrigin: 'Eco preso na superfície gélida do norte desde a dispersão dos ovos.',
+  },
+  {
+    id: 'devorador-raizes',
+    name: 'Praga do Pântano',
+    classification: 'Criatura Ancestral',
+    region: 'Pântano dos Sussurros',
+    element: 'Natureza Corrompida',
+    accentHex: '#4d9b6f',
+    threatLevel: 'Elevado',
+    description:
+      'Criatura formada por raízes retorcidas e névoa venenosa que se alimenta da seiva vital da floresta.',
+    loreOrigin: 'Manifestação direta do apodrecimento causado pela aproximação de Azrak.',
+  },
+  {
+    id: 'sentinela-celeste',
+    name: 'Sentinela Caído',
+    classification: 'Guardião Corrompido',
+    region: 'Templo da Eternidade',
+    element: 'Luz / Vazio',
+    accentHex: '#dfc07e',
+    threatLevel: 'Crítico',
+    description:
+      'Autômato sagrado que protege os acessos ao Trono Celestial, atacando intrusos com feixes implacáveis.',
+    loreOrigin: 'Guardião fiel que não distingue mais aliados de ameaças após dez milênios de isolamento.',
+  },
+  {
+    id: 'legiao-morta',
+    name: 'Arauto da Cidade dos Mortos',
+    classification: 'Criatura Ancestral',
+    region: 'Cidade dos Mortos',
+    element: 'Sombras',
+    accentHex: '#8b5fbf',
+    threatLevel: 'Elevado',
+    description:
+      'Comandante espectral que ergue soldados caídos das ruínas para impedir que mortais alcancem a Fenda.',
+    loreOrigin: 'Guerreiros aprisionados entre a vida e o vazio durante o colapso do selo.',
+  },
+];
+
+export const EVOLUTION_STAGES: EvolutionStageGlobal[] = [
+  {
+    index: 1,
+    phase: 'Estágio I',
+    title: 'Ovo Adormecido',
+    requirement: 'Descoberta na região ancestral',
+    description:
+      'O jogador localiza um dos cinco ovos perdidos em uma das áreas lendárias de Darkoria, ainda protegido por enigmas e guardiões.',
+    visualTransformation: 'Casca intacta com fissuras sutis da cor do elemento.',
+  },
+  {
+    index: 2,
+    phase: 'Estágio II',
+    title: 'Incubação',
+    requirement: 'Ritual elemental específico',
+    description:
+      'Cada ovo exige condições únicas ligadas ao seu bioma — forja, espelho glacial, águas puras, eclipse ou luz das altitudes.',
+    visualTransformation: 'Runas ancestrais iluminam-se em pulso lento ao redor do ovo.',
+  },
+  {
+    index: 3,
+    phase: 'Estágio III',
+    title: 'Nascimento',
+    requirement: 'Rompimento do selo do ovo',
+    description:
+      'O dragão nasce como filhote, estabelecendo o vínculo com o portador e liberando sua primeira aura elemental.',
+    visualTransformation: 'Anatomia jovem, asas em formação e olhar desperto.',
+  },
+  {
+    index: 4,
+    phase: 'Estágio IV',
+    title: 'Draco Jovem',
+    requirement: 'Progressão em combates e missões',
+    description:
+      'À medida que enfrenta criaturas corrompidas e absorve fragmentos de selo, o dragão ganha porte, chifres e habilidades ativas.',
+    visualTransformation: 'Couraça definida, voo sustentado e sopro elemental.',
+  },
+  {
+    index: 5,
+    phase: 'Estágio V',
+    title: 'Dragão Ancestral Desperto',
+    requirement: 'Domínio pleno do elemento',
+    description:
+      'A forma lendária retorna em toda sua majestade, capaz de enfrentar Azrak, o Devorador de Almas, ao lado dos heróis.',
+    visualTransformation: 'Escala colossal, armadura natural completa e poder supremo.',
+  },
+];
+
+export interface GalleryItem {
+  title: string;
+  caption: string;
+  category: 'Dragões' | 'Heróis' | 'Cenários & Guerra' | 'Chefes';
+  image: string;
+}
+
+export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    title: 'A Queda e o Despertar de Darkoria',
+    caption: 'Arte oficial panorâmica · Os cinco domínios convergindo sob a tempestade.',
+    category: 'Cenários & Guerra',
+    image: HERO_KEY_ART,
+  },
+  {
+    title: 'A Guerra Ancestral',
+    caption: 'Os cinco dragões unindo seus elementos para selar a fenda dimensional de Azrak.',
+    category: 'Cenários & Guerra',
+    image: ANCIENT_WAR_ART,
+  },
+  {
+    title: 'Atlas Ilustrado de Darkoria',
+    caption: 'As cinco regiões ancestrais e o selo que une o continente.',
+    category: 'Cenários & Guerra',
+    image: WORLD_ATLAS_ART,
+  },
+  {
+    title: 'Azrak, o Devorador de Almas',
+    caption: 'Antagonista supremo emergindo da Fenda das Sombras.',
+    category: 'Chefes',
+    image: AZRAK_BOSS_ART,
+  },
+  {
+    title: 'Ignar na Cratera do Dragão',
+    caption: 'Fogo · Couraça de obsidiana e magma vivo no coração vulcânico.',
+    category: 'Dragões',
+    image: '/src/assets/images/dragon_ignar_fire_1797327957817.jpg',
+  },
+  {
+    title: 'Glacius sobre a Cidadela Glacial',
+    caption: 'Gelo · Aurora boreal e escamas cristalinas sobre o Lago dos Espelhos.',
+    category: 'Dragões',
+    image: '/src/assets/images/dragon_glacius_ice_1797327959181.jpg',
+  },
+  {
+    title: 'Noxar na Fenda das Sombras',
+    caption: 'Sombras · Eclipse total sobre a cidadela partida e o abismo violeta.',
+    category: 'Dragões',
+    image: '/src/assets/images/dragon_noxar_shadow_1797327959226.jpg',
+  },
+  {
+    title: 'Sylvara no Templo das Raízes',
+    caption: 'Natureza · A guardiã ancestral diante da Árvore Ancestral.',
+    category: 'Dragões',
+    image: '/src/assets/images/dragon_sylvara_nature_1797327959871.jpg',
+  },
+  {
+    title: 'Aetherion no Trono Celestial',
+    caption: 'Luz · Asas emplumadas em ouro antigo sobre as Ilhas Flutuantes.',
+    category: 'Dragões',
+    image: '/src/assets/images/dragon_aetherion_light_1797327961835.jpg',
+  },
+  {
+    title: 'Kael, o Lâmina de Cinza',
+    caption: 'Guerreiro · Linha de frente forjada nas fronteiras do Vale das Cinzas.',
+    category: 'Heróis',
+    image: '/src/assets/images/hero_kael_warrior_1797328455512.jpg',
+  },
+  {
+    title: 'Morvan, o Cronista das Sombras',
+    caption: 'Mago · Estudioso dos selos antigos e das ruínas da Floresta Sombria.',
+    category: 'Heróis',
+    image: '/src/assets/images/hero_morvan_mage_1797328455692.jpg',
+  },
+  {
+    title: 'Lunara, a Guardiã do Bosque Prateado',
+    caption: 'Arqueira / Guardiã · Rastreadora silenciosa do Bosque Esmeralda.',
+    category: 'Heróis',
+    image: '/src/assets/images/hero_lunara_ranger_1797328457411.jpg',
+  },
+];
+
+export const WHITEPAPER_SECTIONS: WhitepaperSection[] = [
+  {
+    id: 'introducao',
+    number: '01',
+    title: 'Introdução ao Universo',
+    status: 'História Oficial',
+    lead: 'DARKORIA é um universo de fantasia sombria estruturado em torno de mitologia própria, exploração de cinco regiões ancestrais e a restauração do equilíbrio draconiano.',
+    paragraphs: [
+      'Este Whitepaper consolida a narrativa oficial, a geografia do continente, o catálogo dos cinco dragões ancestrais, o perfil dos heróis Kael, Morvan e Lunara e o planejamento estrutural do projeto. Todo o documento separa explicitamente o que pertence ao cânone oficial, ao estágio jogável atual e às expansões futuras.',
+      'Diferente de mundos genéricos, Darkoria adota o tom de realismo fantástico e tragédia épica: vitórias têm custo, o poder exige sacrifício e cada região carrega marcas visíveis da guerra ocorrida há dez mil anos.',
+    ],
+  },
+  {
+    id: 'mitologia',
+    number: '02',
+    title: 'História e Mitologia',
+    status: 'História Oficial',
+    lead: 'Cinco forças primordiais deram forma ao mundo antes que o primeiro reino mortal fosse erguido.',
+    paragraphs: [
+      'Segundo os fragmentos preservados no Templo da Eternidade, Darkoria nasceu do encontro entre o calor profundo da terra e o silêncio estelar. Os cinco dragões não eram simples monstros ou deuses distantes: eram pilares vivos responsáveis por manter cada aspecto natural em equilíbrio.',
+      'A mitologia de Darkoria evita o maniqueísmo simples. Mesmo as sombras de Noxar e o inverno rigoroso de Glacius são partes necessárias do ciclo vital. A verdadeira ameaça é externa: Azrak, o Devorador de Almas, vindo de uma dimensão proibida.',
+    ],
+  },
+  {
+    id: 'cronologia',
+    number: '03',
+    title: 'Cronologia dos Acontecimentos',
+    status: 'História Oficial',
+    lead: 'Linha do tempo oficial das eras conhecidas até o enfraquecimento atual do selo.',
+    paragraphs: [
+      'Os registros do continente são divididos em quatro grandes eras que orientam tanto a narrativa principal quanto os eventos de exploração.',
+    ],
+    table: {
+      headers: ['Marco Temporal', 'Era', 'Acontecimento Principal'],
+      rows: [
+        ['Era I — Primórdios', 'Despertar dos Cinco', 'Ignar, Glacius, Sylvara, Noxar e Aetherion moldam as cinco regiões de Darkoria.'],
+        ['Há ~10.000 anos', 'A Guerra contra Azrak', 'Azrak rompe o véu da dimensão proibida e ameaça consumir a energia vital do mundo.'],
+        ['O Grande Selo', 'Sacrifício e Dispersão', 'Os cinco dragões sacrificam seus poderes para aprisionar Azrak; seus ovos são espalhados.'],
+        ['Milênios Silenciosos', 'Era das Lendas', 'Os dragões desaparecem; os reinos mortais tratam suas histórias como mitos.'],
+        ['Era Presente', 'O Selo Enfraquece', 'Monstros retornam, regiões são corrompidas e os heróis partem em busca dos cinco ovos.'],
+      ],
+    },
+  },
+  {
+    id: 'guerra-azrak',
+    number: '04',
+    title: 'A Guerra contra Azrak',
+    status: 'História Oficial',
+    lead: 'O conflito fundacional que definiu o estado atual de todas as cinco regiões do mapa.',
+    paragraphs: [
+      'Azrak não buscou conquistar territórios nem governar reinos. Sua natureza é o consumo absoluto da energia vital. Para impedir a aniquilação do continente, os cinco dragões ancestrais uniram suas essências em um ritual de contenção jamais repetido.',
+      'A explosão mágica resultante selou Azrak, mas deixou cicatrizes permanentes: o solo vulcânico de Ignar nunca mais silenciou, o gelo de Glacius reteve ecos temporais, os pântanos de Sylvara tornaram-se traiçoeiros, a Fenda de Noxar permaneceu aberta em penumbra e as ilhas de Aetherion desprenderam-se do solo.',
+    ],
+  },
+  {
+    id: 'dragoes',
+    number: '05',
+    title: 'Os Cinco Dragões Ancestrais',
+    status: 'História Oficial',
+    lead: 'Cada dragão possui elemento, anatomia, personalidade, história de origem e papel único no selo.',
+    paragraphs: [
+      'Os cinco guardiões não são variações de uma mesma criatura. Eles representam arquétipos elementais distintos e complementares.',
+    ],
+    table: {
+      headers: ['Dragão', 'Elemento', 'Título', 'Região do Ovo'],
+      rows: [
+        ['Ignar', 'Fogo', 'Soberano das Cinzas', 'Cratera do Dragão'],
+        ['Glacius', 'Gelo', 'Guardião da Aurora Congelada', 'Abismo do Inverno'],
+        ['Noxar', 'Sombras', 'Vigia do Eclipse', 'Fenda das Sombras'],
+        ['Sylvara', 'Natureza', 'Tecelã das Raízes', 'Árvore Ancestral'],
+        ['Aetherion', 'Luz', 'Arauto da Alvorada', 'Trono Celestial'],
+      ],
+    },
+  },
+  {
+    id: 'ovos',
+    number: '06',
+    title: 'Os Cinco Ovos Perdidos',
+    status: 'História Oficial',
+    lead: 'A dispersão mágica transformou cada ovo em uma relíquia disputada pelo tempo e pela corrupção.',
+    paragraphs: [
+      'Após o sacrifício dos cinco dragões, seus ovos tornaram-se o único elo restante com o poder ancestral. Encontrá-los exige decifrar o ambiente e os perigos próprios de cada região.',
+    ],
+    bullets: [
+      'Brasa Imortal (Ignar): mantido sob o calor da Cratera do Dragão.',
+      'Lágrima de Safira (Glacius): suspenso no silêncio do Abismo do Inverno.',
+      'Coração do Eclipse (Noxar): resguardado sobre a Fenda das Sombras.',
+      'Semente do Primeiro Mundo (Sylvara): abrigado sob a Árvore Ancestral.',
+      'Relíquia da Alvorada (Aetherion): preservada no Trono Celestial.',
+    ],
+  },
+  {
+    id: 'herois',
+    number: '07',
+    title: 'Os Heróis',
+    status: 'Base do Jogo',
+    lead: 'Os três personagens centrais confirmados para o início da jornada em Darkoria.',
+    paragraphs: [
+      'A narrativa inicial coloca Kael, Morvan e Lunara como protagonistas diante do retorno das forças corrompidas. Cada um cobre uma função clássica complementar em exploração e combate.',
+      'Nota de transparência: este portal preserva os nomes e papéis de Kael, Morvan e Lunara sem inventar classes ou sistemas incompatíveis com o build ativo hospedado em darkoria-rpg.netlify.app.',
+    ],
+    bullets: [
+      'Kael — Linha de frente, combate corpo a corpo e resistência.',
+      'Morvan — Arcano sombrio, leitura de selos e controle tático.',
+      'Lunara — Precisão à distância, rastreamento e sustentação natural.',
+    ],
+  },
+  {
+    id: 'regioes',
+    number: '08',
+    title: 'Regiões e Mapas',
+    status: 'História Oficial',
+    lead: 'Cinco grandes biomas, cada qual composto por cinco localidades nomeadas.',
+    paragraphs: [
+      'A estrutura cartográfica oficial de Darkoria totaliza 25 localidades interligadas, servindo como base para exploração, missões de história e descoberta dos ovos.',
+    ],
+    table: {
+      headers: ['Região', 'Localidades Oficiais'],
+      rows: [
+        ['Região de Ignar', 'Vale das Cinzas, Floresta Rubra, Fortaleza Vulcânica, Desfiladeiro Flamejante, Cratera do Dragão'],
+        ['Região de Glacius', 'Planície Congelada, Floresta dos Pinheiros, Lago dos Espelhos, Cidadela Glacial, Abismo do Inverno'],
+        ['Região de Sylvara', 'Bosque Esmeralda, Pântano dos Sussurros, Vale das Cachoeiras, Templo das Raízes, Árvore Ancestral'],
+        ['Região de Noxar', 'Campos da Desolação, Floresta Sombria, Cidade dos Mortos, Fortaleza do Abismo, Fenda das Sombras'],
+        ['Região de Aetherion', 'Costa das Estrelas, Montanhas Celestiais, Ilhas Flutuantes, Templo da Eternidade, Trono Celestial'],
+      ],
+    },
+  },
+  {
+    id: 'bestiario',
+    number: '09',
+    title: 'Monstros e Chefes',
+    status: 'História Oficial',
+    lead: 'A corrupção de Azrak transforma guardiões esquecidos e criaturas locais em ameaças letais.',
+    paragraphs: [
+      'O bestiário oficial divide os adversários em três escalões: criaturas ancestrais que habitam os biomas, guardiões corrompidos que protegem os caminhos dos ovos e o chefe supremo Azrak, o Devorador de Almas.',
+    ],
+  },
+  {
+    id: 'mecanicas',
+    number: '10',
+    title: 'Mecânicas de Jogo',
+    status: 'Base do Jogo',
+    lead: 'Pilares de experiência voltados à exploração narrativa, combate e progressão acessível em navegador e dispositivos Android.',
+    paragraphs: [
+      'O jogo em darkoria-rpg.netlify.app prioriza acesso direto pelo navegador, permitindo que jogadores acompanhem a jornada de RPG sem instalações pesadas.',
+      'As diretrizes de design do universo estruturam a experiência em torno de: escolha de herói, exploração das regiões, enfrentamento de inimigos e coleta de relíquias relacionadas aos cinco dragões.',
+    ],
+  },
+  {
+    id: 'evolucao',
+    number: '11',
+    title: 'Evolução e Progressão',
+    status: 'Visão de Futuro',
+    lead: 'Arquitetura conceitual em cinco estágios para a jornada dos ovos até o despertar ancestral.',
+    paragraphs: [
+      'O sistema completo de evolução dos dragões foi projetado como o grande arco de progressão de longo prazo: Ovo Adormecido → Incubação → Nascimento → Draco Jovem → Dragão Ancestral Desperto.',
+      'Funcionalidades avançadas de vínculo, árvore de habilidades draconianas e eventos mundiais de despertar pertencem ao roteiro de expansão futura do projeto.',
+    ],
+  },
+  {
+    id: 'equipamentos',
+    number: '12',
+    title: 'Sistema de Equipamentos',
+    status: 'Visão de Futuro',
+    lead: 'Conceito de forja, relíquias ancestrais e afinidade elemental alinhada a cada região.',
+    paragraphs: [
+      'O planejamento visual e funcional prevê três camadas de equipamentos coerentes com a fantasia sombria: armamento principal, proteção adaptada ao clima da região e relíquias ligadas aos fragmentos do selo.',
+      'Nada neste Whitepaper promete economia especulativa ou itens artificiais — a progressão é centrada no mérito da exploração e na narrativa.',
+    ],
+  },
+  {
+    id: 'recompensas',
+    number: '13',
+    title: 'Sistema de Recompensas',
+    status: 'Visão de Futuro',
+    lead: 'Conquistas narrativas, títulos de expedição e desbloqueios cosméticos fiéis ao universo.',
+    paragraphs: [
+      'As recompensas planejadas priorizam valor simbólico e progressão clara: registros no códice de Darkoria, insígnias regionais, variações visuais de armadura inspiradas nos cinco dragões e acesso a capítulos avançados da campanha.',
+    ],
+  },
+  {
+    id: 'futuro',
+    number: '14',
+    title: 'Visão de Futuro do Projeto',
+    status: 'Visão de Futuro',
+    lead: 'Roteiro editorial e de desenvolvimento para consolidar Darkoria como um universo de fantasia duradouro.',
+    paragraphs: [
+      'O horizonte do projeto organiza-se em frentes claras e realistas, sem promessas desconectadas da execução técnica:',
+    ],
+    bullets: [
+      'Consolidação da narrativa oficial e do acervo ilustrado de cada dragão e herói.',
+      'Expansão gradual das regiões jogáveis a partir do núcleo disponível em darkoria-rpg.netlify.app.',
+      'Aprofundamento do bestiário, batalhas de chefe e capítulos de diálogo.',
+      'Melhoria contínua de desempenho em celulares Android e acessibilidade web.',
+      'Publicação de novas edições revisadas deste Whitepaper à medida que o jogo evoluir.',
+    ],
+  },
+];

@@ -1,0 +1,6 @@
+{
+  "name": "DARKORIA — Universo Oficial e Whitepaper",
+  "description": "Portal oficial e Whitepaper do universo dark fantasy de DARKORIA: a lenda dos cinco dragões ancestrais, heróis, mapa interativo das cinco regiões e a guerra contra Azrak.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
