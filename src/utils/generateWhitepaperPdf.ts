@@ -99,7 +99,7 @@ export function downloadOfficialWhitepaperPdf(): void {
   doc.setTextColor(214, 209, 200);
   doc.text('A.  Fichas dos Cinco Dragões Ancestrais (Ignar, Glacius, Noxar, Sylvara e Aetherion)', marginX, cursorY);
   cursorY += 18;
-  doc.text('B.  Fichas dos Heróis (Kael, Morvan e Lunara)', marginX, cursorY);
+  doc.text('B.  Fichas dos 5 Heróis (Kael, Morvan, Lunara, Ryker e Theron)', marginX, cursorY);
   cursorY += 18;
   doc.text('C.  Catálogo Cartográfico: 5 Regiões e 25 Mapas Oficiais', marginX, cursorY);
   addFooter(pageNumber);

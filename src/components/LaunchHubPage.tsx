@@ -57,9 +57,9 @@ const NEWS_POSTS: NewsPost[] = [
     id: 'herois-fichas',
     date: 'Dezembro 2026',
     category: 'Personagens',
-    title: 'Galeria oficial com retratos exclusivos de Kael, Morvan e Lunara',
+    title: 'Galeria oficial com retratos exclusivos de Kael, Morvan, Lunara, Ryker e Theron',
     summary:
-      'Os três protagonistas ganham artes dedicadas e dossiês de origem, habilidades e equipamentos.',
+      'Os cinco heróis jogáveis oficiais ganham artes dedicadas e dossiês de origem, habilidades e equipamentos.',
     body: 'As fichas separam claramente as informações oficiais do universo e os elementos narrativos expandidos, mantendo transparência até a sincronização direta com novos builds do jogo.',
     status: 'Publicado',
   },
@@ -133,7 +133,7 @@ const PATCH_RELEASES: PatchRelease[] = [
     novidades: [
       'Cronologia Oficial interativa com 7 marcos históricos.',
       'Fichas clicáveis para todos os 25 mapas do Atlas Ancestral.',
-      'Galeria Cinematográfica ampliada com 12 artes exclusivas e filtros.',
+      'Galeria Cinematográfica ampliada com 14 artes exclusivas e filtros.',
       'PDF Definitivo com capa, sumário, 14 capítulos e 3 apêndices.',
     ],
     melhorias: [
@@ -150,7 +150,7 @@ const PATCH_RELEASES: PatchRelease[] = [
     scope: 'Portal Oficial',
     novidades: [
       'Mural oficial da Guerra Ancestral e destaque de Azrak, o Devorador de Almas.',
-      'Retratos exclusivos de Kael, Morvan e Lunara.',
+      'Retratos exclusivos de Kael, Morvan, Lunara, Ryker e Theron.',
       'Mapa ilustrado pintado de Darkoria com marcadores interativos.',
       'Cards cinematográficos individuais dos Cinco Ovos Perdidos.',
     ],

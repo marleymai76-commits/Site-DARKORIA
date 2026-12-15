@@ -51,9 +51,9 @@ const REEL_SCENES = [
     chapter: 'Ato V',
     timecode: '01:14 – 01:30',
     title: 'Os Heróis',
-    direction: 'Retratos em chiaroscuro de Kael, Morvan e Lunara avançando contra o avanço da névoa.',
+    direction: 'Retratos em chiaroscuro de Kael, Morvan, Lunara, Ryker e Theron avançando contra o avanço da névoa.',
     caption:
-      'Diante do selo enfraquecido, Kael, Morvan e Lunara erguem-se contra as forças que retornam das sombras.',
+      'Diante do selo enfraquecido, Kael, Morvan, Lunara, Ryker e Theron erguem-se contra as forças que retornam das sombras.',
     image: HEROES[0].image,
   },
   {

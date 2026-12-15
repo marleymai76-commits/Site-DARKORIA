@@ -6,7 +6,7 @@ export const AZRAK_BOSS_ART = '/src/assets/images/boss_azrak_devourer_1797328457
 export const WORLD_ATLAS_ART = '/src/assets/images/world_darkoria_atlas_1797328457408.jpg';
 
 export type DragonId = 'ignar' | 'glacius' | 'noxar' | 'sylvara' | 'aetherion';
-export type HeroId = 'kael' | 'morvan' | 'lunara';
+export type HeroId = 'kael' | 'morvan' | 'lunara' | 'ryker' | 'theron';
 export type PageView =
   | { kind: 'home' }
   | { kind: 'dragon'; id: DragonId }
@@ -563,6 +563,122 @@ export const HEROES: HeroData[] = [
     monogram: 'L',
     weaponGlyph: 'bow',
   },
+  {
+    id: 'ryker',
+    name: 'RYKER',
+    title: 'A Lâmina do Crepúsculo',
+    archetype: 'Assassino · Curta Distância & Crítico',
+    accentHex: '#5ea8d4',
+    image: '/src/assets/images/hero_ryker_assassin_1797340410955.jpg',
+    origin: 'Vielas Sombrias da Cidadela Antiga',
+    shortSummary:
+      'Especialista em ataques rápidos de curta distância, alta mobilidade, dano explosivo e chance crítica elevada.',
+    story:
+      'Treinado para sobreviver onde a força bruta falha, Ryker domina o combate ágil de curta distância com adagas gêmeas. Sua precisão cirúrgica e passivas de sinergia elementar com os dragões permitem eliminar alvos prioritários antes que a corrupção avance.',
+    personality:
+      'Frio, observador e letal. Ryker age sem desperdício de movimentos e mantém foco absoluto no momento exato de atacar.',
+    abilities: [
+      {
+        name: 'Corte Relâmpago',
+        role: 'Ataque Rápido',
+        description:
+          'Sequência veloz de curta distância com chance crítica elevada e dano explosivo sobre inimigos expostos.',
+      },
+      {
+        name: 'Passo Espectral',
+        role: 'Alta Mobilidade',
+        description:
+          'Desloca-se instantaneamente para flanquear hordas ou escapar de áreas de impacto de chefes.',
+      },
+      {
+        name: 'Ressonância Draconiana',
+        role: 'Passiva de Sinergia',
+        description:
+          'Amplifica golpes críticos com sinergia elementar ligada ao dragão ativo e à árvore de habilidades da partida.',
+      },
+    ],
+    equipment: [
+      {
+        slot: 'Armas Principais',
+        name: 'Adagas Gêmeas de Aço Sombrio',
+        note: 'Lâminas curvas equilibradas para velocidade extrema e golpes críticos.',
+      },
+      {
+        slot: 'Armadura',
+        name: 'Couraça de Couro Obsidiano',
+        note: 'Proteção leve projetada para mobilidade máxima em combate fechado.',
+      },
+      {
+        slot: 'Progressão',
+        name: 'Árvore de Habilidades & Legado',
+        note: 'Integrado à evolução de partida e aos bônus de legado global do elenco.',
+      },
+    ],
+    dragonRelation:
+      'Ryker canaliza passivas de sinergia elementar com os cinco dragões ancestrais, convertendo agilidade em dano crítico devastador.',
+    canonNote:
+      'Personagem oficial jogável do elenco de DARKORIA. Integrado às árvores de habilidades, evolução de partida e bônus de legado global.',
+    monogram: 'R',
+    weaponGlyph: 'sword',
+  },
+  {
+    id: 'theron',
+    name: 'THERON',
+    title: 'O Bastião de Ferro',
+    archetype: 'Tanque · Vanguarda Blindada',
+    accentHex: '#c9a255',
+    image: '/src/assets/images/hero_theron_tank_1797340411411.jpg',
+    origin: 'Muralhas da Fortaleza Antiga',
+    shortSummary:
+      'Linha de frente pesada com alta resistência e defesa, controle de impacto e absorção de dano contra hordas e chefes.',
+    story:
+      'Veterano de incontáveis cercos, Theron carrega o peso da vanguarda blindada de Darkoria. Com escudo maciço e martelo de guerra, absorve investidas brutais contra hordas e chefes enquanto ativa sinergias elementais com os dragões para sustentar todo o elenco.',
+    personality:
+      'Inabalável, disciplinado e protetor. Theron jamais recua enquanto houver um aliado atrás de seu escudo.',
+    abilities: [
+      {
+        name: 'Impacto do Bastião',
+        role: 'Controle de Impacto',
+        description:
+          'Golpe pesado com escudo e martelo que interrompe investidas e desestabiliza hordas ao redor.',
+      },
+      {
+        name: 'Égide Blindada',
+        role: 'Absorção de Dano',
+        description:
+          'Eleva a defesa e reduz drasticamente o dano recebido contra ataques de chefes e criaturas corrompidas.',
+      },
+      {
+        name: 'Juramento dos Dragões',
+        role: 'Passiva de Sinergia',
+        description:
+          'Converte resistência em sinergia elementar draconiana integrada à evolução de partida.',
+      },
+    ],
+    equipment: [
+      {
+        slot: 'Armamento',
+        name: 'Martelo de Guerra & Escudo Rúnico',
+        note: 'Conjunto pesado forjado para segurar a linha de frente contra chefes.',
+      },
+      {
+        slot: 'Armadura',
+        name: 'Placas Completas de Ferro e Ouro',
+        note: 'Blindagem espessa de alta resistência projetada para absorção de impacto.',
+      },
+      {
+        slot: 'Progressão',
+        name: 'Árvore de Habilidades & Legado',
+        note: 'Integrado à evolução de partida e aos bônus de legado global do elenco.',
+      },
+    ],
+    dragonRelation:
+      'A firmeza de Theron reflete o selo ancestral dos cinco dragões, atuando como pilar defensivo em sinergia elementar com o grupo.',
+    canonNote:
+      'Personagem oficial jogável do elenco de DARKORIA. Integrado às árvores de habilidades, evolução de partida e bônus de legado global.',
+    monogram: 'T',
+    weaponGlyph: 'sword',
+  },
 ];
 
 export const REGIONS: RegionData[] = [
@@ -940,6 +1056,18 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Heróis',
     image: '/src/assets/images/hero_lunara_ranger_1797328457411.jpg',
   },
+  {
+    title: 'Ryker, a Lâmina do Crepúsculo',
+    caption: 'Assassino · Ataques rápidos, alta mobilidade, dano explosivo e crítico elevado.',
+    category: 'Heróis',
+    image: '/src/assets/images/hero_ryker_assassin_1797340410955.jpg',
+  },
+  {
+    title: 'Theron, o Bastião de Ferro',
+    caption: 'Tanque · Vanguarda blindada de alta resistência, defesa e controle de impacto.',
+    category: 'Heróis',
+    image: '/src/assets/images/hero_theron_tank_1797340411411.jpg',
+  },
 ];
 
 export const WHITEPAPER_SECTIONS: WhitepaperSection[] = [
@@ -950,7 +1078,7 @@ export const WHITEPAPER_SECTIONS: WhitepaperSection[] = [
     status: 'História Oficial',
     lead: 'DARKORIA é um universo de fantasia sombria estruturado em torno de mitologia própria, exploração de cinco regiões ancestrais e a restauração do equilíbrio draconiano.',
     paragraphs: [
-      'Este Whitepaper consolida a narrativa oficial, a geografia do continente, o catálogo dos cinco dragões ancestrais, o perfil dos heróis Kael, Morvan e Lunara e o planejamento estrutural do projeto. Todo o documento separa explicitamente o que pertence ao cânone oficial, ao estágio jogável atual e às expansões futuras.',
+      'Este Whitepaper consolida a narrativa oficial, a geografia do continente, o catálogo dos cinco dragões ancestrais, o perfil dos cinco heróis oficiais (Kael, Morvan, Lunara, Ryker e Theron) e o planejamento estrutural do projeto. Todo o documento separa explicitamente o que pertence ao cânone oficial, ao estágio jogável atual e às expansões futuras.',
       'Diferente de mundos genéricos, Darkoria adota o tom de realismo fantástico e tragédia épica: vitórias têm custo, o poder exige sacrifício e cada região carrega marcas visíveis da guerra ocorrida há dez mil anos.',
     ],
   },
@@ -1038,15 +1166,17 @@ export const WHITEPAPER_SECTIONS: WhitepaperSection[] = [
     number: '07',
     title: 'Os Heróis',
     status: 'Base do Jogo',
-    lead: 'Os três personagens centrais confirmados para o início da jornada em Darkoria.',
+    lead: 'Os cinco personagens jogáveis oficiais confirmados para o elenco de Darkoria.',
     paragraphs: [
-      'A narrativa inicial coloca Kael, Morvan e Lunara como protagonistas diante do retorno das forças corrompidas. Cada um cobre uma função clássica complementar em exploração e combate.',
-      'Nota de transparência: este portal preserva os nomes e papéis de Kael, Morvan e Lunara sem inventar classes ou sistemas incompatíveis com o build ativo hospedado em darkoria-rpg.netlify.app.',
+      'A jornada reúne Kael, Morvan, Lunara, Ryker e Theron diante do retorno das forças corrompidas. Cada herói cumpre uma função tática complementar integrada ao sistema de árvores de habilidades, evolução de partida, sinergia elementar com os dragões e bônus de legado global.',
+      'Nota de transparência: este portal preserva os cinco heróis oficiais (Kael, Morvan, Lunara, Ryker e Theron) e distingue elementos narrativos expandidos dos dados técnicos internos do build hospedado em darkoria-rpg.netlify.app.',
     ],
     bullets: [
-      'Kael — Linha de frente, combate corpo a corpo e resistência.',
-      'Morvan — Arcano sombrio, leitura de selos e controle tático.',
-      'Lunara — Precisão à distância, rastreamento e sustentação natural.',
+      'Kael — Guerreiro: linha de frente, combate corpo a corpo e resistência.',
+      'Morvan — Mago: arcano sombrio, leitura de selos e controle tático.',
+      'Lunara — Arqueira / Guardiã: precisão à distância, rastreamento e sustentação natural.',
+      'Ryker — Assassino: ataques rápidos, alta mobilidade, dano explosivo e chance crítica elevada.',
+      'Theron — Tanque (Vanguarda Blindada): alta defesa, controle de impacto e absorção de dano contra hordas e chefes.',
     ],
   },
   {

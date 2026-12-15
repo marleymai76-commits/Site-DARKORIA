@@ -530,13 +530,13 @@ export default function App() {
                     Galeria dos Heróis
                   </h2>
                   <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
-                    Conheça Kael, Morvan e Lunara — os primeiros nomes confirmados na luta
-                    contra o enfraquecimento do selo. Selecione um herói para abrir seu dossiê
-                    completo.
+                    Conheça Kael, Morvan, Lunara, Ryker e Theron — os cinco heróis jogáveis
+                    oficiais na luta contra o enfraquecimento do selo. Selecione um herói para
+                    abrir seu dossiê completo.
                   </p>
                 </div>
 
-                <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+                <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {HEROES.map((hero, idx) => (
                     <motion.button
                       key={hero.id}

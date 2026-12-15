@@ -122,9 +122,9 @@ const TIMELINE_ERAS: TimelineEra[] = [
       'Monstros retornam, regiões são corrompidas e os heróis iniciam a busca pelos ovos.',
     details: [
       'Emanações de Azrak reativam guardiões caídos e criam fendas nos cinco continentes. A escuridão ameaça consumir Darkoria novamente.',
-      'Kael, Morvan e Lunara assumem a linha de frente dessa jornada para localizar os vestígios draconianos antes do rompimento final.',
+      'Kael, Morvan, Lunara, Ryker e Theron assumem a linha de frente dessa jornada para localizar os vestígios draconianos antes do rompimento final.',
     ],
-    keyFigures: ['Kael', 'Morvan', 'Lunara'],
+    keyFigures: ['Kael', 'Morvan', 'Lunara', 'Ryker', 'Theron'],
   },
   {
     id: 'despertar',
