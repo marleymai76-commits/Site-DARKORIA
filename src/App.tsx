@@ -25,17 +25,27 @@ import {
   type HeroId,
   type PageView,
 } from './data/darkoria';
+import { DeleteAccountPage } from './components/DeleteAccountPage';
 import { DragonDetailPage } from './components/DragonDetailPage';
 import { Footer } from './components/Footer';
 import { HeroDetailPage } from './components/HeroDetailPage';
 import { LaunchHubPage } from './components/LaunchHubPage';
 import { Navbar } from './components/Navbar';
+import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { SafeImage } from './components/SafeImage';
 import { TimelinePage } from './components/TimelinePage';
 import { TrailerReel } from './components/TrailerReel';
 import { WhitepaperPage } from './components/WhitepaperPage';
 import { WorldMapSection } from './components/WorldMapSection';
 import { downloadOfficialWhitepaperPdf } from './utils/generateWhitepaperPdf';
+
+function resolveInitialView(): PageView {
+  if (typeof window === 'undefined') return { kind: 'home' };
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  if (path === '/privacidade') return { kind: 'privacy' };
+  if (path === '/excluir-conta') return { kind: 'delete-account' };
+  return { kind: 'home' };
+}
 
 type BestiaryFilter =
   | 'Todos'
@@ -44,7 +54,7 @@ type BestiaryFilter =
   | 'Criatura Ancestral';
 
 export default function App() {
-  const [view, setView] = useState<PageView>({ kind: 'home' });
+  const [view, setView] = useState<PageView>(resolveInitialView);
   const [activeChapter, setActiveChapter] = useState(0);
   const [bestiaryFilter, setBestiaryFilter] = useState<BestiaryFilter>('Todos');
   const [galleryCategory, setGalleryCategory] = useState<'Todas' | GalleryItem['category']>(
@@ -54,6 +64,19 @@ export default function App() {
 
   const navigate = (nextView: PageView, anchor?: string) => {
     setView(nextView);
+
+    if (typeof window !== 'undefined') {
+      const targetPath =
+        nextView.kind === 'privacy'
+          ? '/privacidade'
+          : nextView.kind === 'delete-account'
+            ? '/excluir-conta'
+            : '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState(null, '', targetPath);
+      }
+    }
+
     if (anchor) {
       window.setTimeout(() => {
         const el = document.getElementById(anchor);
@@ -67,6 +90,15 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  useEffect(() => {
+    const onPopState = () => {
+      setView(resolveInitialView());
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -132,6 +164,10 @@ export default function App() {
           <WhitepaperPage onBack={() => navigate({ kind: 'home' })} />
         )}
 
+        {view.kind === 'privacy' && <PrivacyPolicyPage onNavigate={navigate} />}
+
+        {view.kind === 'delete-account' && <DeleteAccountPage onNavigate={navigate} />}
+
         {view.kind === 'home' && (
           <>
             {/* 1. CINEMATIC HERO — Clean unobstructed artwork above dark title block */}
@@ -159,6 +195,9 @@ export default function App() {
                   <h1 className="text-gold-gradient mt-4 font-display text-5xl font-bold tracking-[0.16em] sm:text-7xl lg:text-[5.25rem]">
                     DARKORIA
                   </h1>
+                  <p className="mt-2 font-display text-base font-semibold tracking-[0.26em] text-[#e2c583] uppercase sm:text-xl lg:text-2xl">
+                    A Lenda dos Cinco Dragões
+                  </p>
                   <p className="mt-5 max-w-xl text-base leading-relaxed text-[#e0d9cc] sm:text-lg">
                     Há 10 mil anos, cinco dragões ancestrais sacrificaram seus poderes para
                     aprisionar Azrak, o Devorador de Almas. O selo está enfraquecendo — encontre

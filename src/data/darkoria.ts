@@ -14,7 +14,9 @@ export type PageView =
   | { kind: 'map' }
   | { kind: 'timeline' }
   | { kind: 'hub'; tab: 'noticias' | 'comunidade' | 'versoes' }
-  | { kind: 'whitepaper' };
+  | { kind: 'whitepaper' }
+  | { kind: 'privacy' }
+  | { kind: 'delete-account' };
 
 export interface DragonAbility {
   name: string;

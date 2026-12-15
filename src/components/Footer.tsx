@@ -192,7 +192,35 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-[#ebe6dc]/8 pt-6 text-xs text-[#8d8579] sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 DARKORIA. Todos os direitos reservados.</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p>© 2026 DARKORIA. Todos os direitos reservados.</p>
+            <span aria-hidden="true" className="hidden text-[#504a42] sm:inline">
+              ·
+            </span>
+            <a
+              href="/privacidade"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate({ kind: 'privacy' });
+              }}
+              className="text-[#9e9689] transition-colors hover:text-[#e2c583]"
+            >
+              Política de Privacidade
+            </a>
+            <span aria-hidden="true" className="text-[#504a42]">
+              ·
+            </span>
+            <a
+              href="/excluir-conta"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate({ kind: 'delete-account' });
+              }}
+              className="text-[#9e9689] transition-colors hover:text-[#e2c583]"
+            >
+              Excluir Conta
+            </a>
+          </div>
           <p>
             Site oficial do jogo:{' '}
             <a
