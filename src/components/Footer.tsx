@@ -211,6 +211,32 @@ export function Footer({ onNavigate }: FooterProps) {
               ·
             </span>
             <a
+              href="/termos"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate({ kind: 'terms' });
+              }}
+              className="text-[#9e9689] transition-colors hover:text-[#e2c583]"
+            >
+              Termos de Uso
+            </a>
+            <span aria-hidden="true" className="text-[#504a42]">
+              ·
+            </span>
+            <a
+              href="/suporte"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate({ kind: 'support' });
+              }}
+              className="text-[#9e9689] transition-colors hover:text-[#e2c583]"
+            >
+              Suporte
+            </a>
+            <span aria-hidden="true" className="text-[#504a42]">
+              ·
+            </span>
+            <a
               href="/excluir-conta"
               onClick={(e) => {
                 e.preventDefault();

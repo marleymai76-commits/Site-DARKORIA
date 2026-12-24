@@ -47,6 +47,7 @@ import { HeroDetailPage } from './components/HeroDetailPage';
 import { LaunchHubPage } from './components/LaunchHubPage';
 import { Navbar } from './components/Navbar';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
+import { SupportPage, TermsPage } from './components/LegalPages';
 import { SafeImage } from './components/SafeImage';
 import { TimelinePage } from './components/TimelinePage';
 import { TrailerReel } from './components/TrailerReel';
@@ -69,6 +70,8 @@ function resolveInitialView(): PageView {
   if (typeof window === 'undefined') return { kind: 'home' };
   const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
   if (path === '/privacidade') return { kind: 'privacy' };
+  if (path === '/termos') return { kind: 'terms' };
+  if (path === '/suporte') return { kind: 'support' };
   if (path === '/excluir-conta') return { kind: 'delete-account' };
   return { kind: 'home' };
 }
@@ -119,7 +122,11 @@ export default function App() {
       const targetPath =
         nextView.kind === 'privacy'
           ? '/privacidade'
-          : nextView.kind === 'delete-account'
+          : nextView.kind === 'terms'
+            ? '/termos'
+            : nextView.kind === 'support'
+              ? '/suporte'
+              : nextView.kind === 'delete-account'
             ? '/excluir-conta'
             : '/';
       if (window.location.pathname !== targetPath) {
@@ -215,6 +222,10 @@ export default function App() {
         )}
 
         {view.kind === 'privacy' && <PrivacyPolicyPage onNavigate={navigate} />}
+
+        {view.kind === 'terms' && <TermsPage onNavigate={navigate} />}
+
+        {view.kind === 'support' && <SupportPage onNavigate={navigate} />}
 
         {view.kind === 'delete-account' && <DeleteAccountPage onNavigate={navigate} />}
 
