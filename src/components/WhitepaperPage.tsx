@@ -1,7 +1,11 @@
 import { ArrowLeft, BookOpen, FileDown, Printer } from 'lucide-react';
 import { useState } from 'react';
 import { WHITEPAPER_SECTIONS, type WhitepaperSection } from '../data/darkoria';
-import { downloadOfficialWhitepaperPdf } from '../utils/generateWhitepaperPdf';
+function downloadWhitepaper() {
+  void import('../utils/generateWhitepaperPdf').then((m) =>
+    m.downloadOfficialWhitepaperPdf()
+  );
+}
 
 interface WhitepaperPageProps {
   onBack: () => void;
@@ -59,7 +63,7 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <button
             type="button"
-            onClick={downloadOfficialWhitepaperPdf}
+            onClick={downloadWhitepaper}
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583] cursor-pointer whitespace-nowrap"
           >
             <FileDown className="h-4 w-4" />

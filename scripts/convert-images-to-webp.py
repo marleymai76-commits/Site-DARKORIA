@@ -13,8 +13,12 @@ Uso:
                                                         # .jpg -> .webp em src/ e
                                                         # remove os JPGs convertidos
 
-O `--apply` não mexe no index.html: a og:image/twitter:image continua em JPG,
-que é o formato mais compatível para compartilhamento.
+O `--apply` também troca a og:image/twitter:image do index.html para o
+.webp gerado (URL absoluta), no mesmo commit em que os JPGs somem —
+antes disso o index.html continua no JPG, que ainda existe no repo.
+As referências em src/ já apontam para .webp e o SafeImage cai para o
+.jpg enquanto a conversão não roda, então o site funciona nos dois
+estados.
 
 Regras de tamanho (maior lado):
     artes panorâmicas/fundos (hero_*, scene_*, world_*): 1376px
@@ -73,6 +77,29 @@ def apply_references(converted: list[str]) -> int:
     return changed
 
 
+SITE_ORIGIN = "https://site-darkoria.vercel.app"
+
+
+def apply_index_html(converted: list[str]) -> int:
+    """og:image/twitter:image -> .webp absoluto (scrapers exigem URL cheia)."""
+    if not os.path.isfile("index.html"):
+        return 0
+    with open("index.html", encoding="utf-8") as fh:
+        text = fh.read()
+    changed = 0
+    for path in converted:
+        name = os.path.splitext(os.path.basename(path))[0]
+        old = f"/src/assets/images/{name}.jpg"
+        new = f"{SITE_ORIGIN}/src/assets/images/{name}.webp"
+        if old in text:
+            text = text.replace(old, new)
+            changed += 1
+    if changed:
+        with open("index.html", "w", encoding="utf-8") as fh:
+            fh.write(text)
+    return changed
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -109,9 +136,10 @@ def main() -> None:
 
     if args.apply:
         refs = apply_references(jpgs)
+        refs += apply_index_html(jpgs)
         for jpg in jpgs:
             os.remove(jpg)
-        print(f"Referências atualizadas em src/: {refs}; JPGs removidos: {len(jpgs)}")
+        print(f"Referências atualizadas: {refs}; JPGs removidos: {len(jpgs)}")
     else:
         print("Rode com --apply para trocar as referências e remover os JPGs.")
 

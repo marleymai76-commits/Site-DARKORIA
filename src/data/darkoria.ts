@@ -1,9 +1,9 @@
 export const GAME_URL = 'https://darkoria-rpg.vercel.app/';
 
-export const HERO_KEY_ART = '/src/assets/images/hero_darkoria_dragon_1797327957640.jpg';
-export const ANCIENT_WAR_ART = '/src/assets/images/scene_ancient_war_1797328457751.jpg';
-export const AZRAK_BOSS_ART = '/src/assets/images/boss_azrak_devourer_1797328457425.jpg';
-export const WORLD_ATLAS_ART = '/src/assets/images/world_darkoria_atlas_1797328457408.jpg';
+export const HERO_KEY_ART = '/src/assets/images/hero_darkoria_dragon_1797327957640.webp';
+export const ANCIENT_WAR_ART = '/src/assets/images/scene_ancient_war_1797328457751.webp';
+export const AZRAK_BOSS_ART = '/src/assets/images/boss_azrak_devourer_1797328457425.webp';
+export const WORLD_ATLAS_ART = '/src/assets/images/world_darkoria_atlas_1797328457408.webp';
 
 export type DragonId = 'ignar' | 'glacius' | 'noxar' | 'sylvara' | 'aetherion';
 export type HeroId = 'kael' | 'morvan' | 'lunara' | 'ryker' | 'theron';
@@ -150,7 +150,7 @@ export const DRAGONS: DragonData[] = [
     element: 'Fogo',
     accentHex: '#c43e2b',
     surfaceTint: 'rgba(196, 62, 43, 0.08)',
-    image: '/src/assets/images/dragon_ignar_fire_1797327957817.jpg',
+    image: '/src/assets/images/dragon_ignar_fire_1797327957817.webp',
     shortSummary:
       'Nascido do núcleo fundido do continente, Ignar guarda o calor que impede Darkoria de sucumbir ao vazio eterno.',
     originStory:
@@ -208,7 +208,7 @@ export const DRAGONS: DragonData[] = [
     element: 'Gelo',
     accentHex: '#5ea8d4',
     surfaceTint: 'rgba(94, 168, 212, 0.08)',
-    image: '/src/assets/images/dragon_glacius_ice_1797327959181.jpg',
+    image: '/src/assets/images/dragon_glacius_ice_1797327959181.webp',
     shortSummary:
       'Senhor dos picos perpétuos e do Lago dos Espelhos, Glacius preservou a memória congelada de Darkoria durante dez milênios.',
     originStory:
@@ -266,7 +266,7 @@ export const DRAGONS: DragonData[] = [
     element: 'Sombras',
     accentHex: '#8b5fbf',
     surfaceTint: 'rgba(139, 95, 191, 0.08)',
-    image: '/src/assets/images/dragon_noxar_shadow_1797327959226.jpg',
+    image: '/src/assets/images/dragon_noxar_shadow_1797327959226.webp',
     shortSummary:
       'Temido até pelos mortais, Noxar domina a escuridão verdadeira — não como vilão, mas como sentinela da fenda onde Azrak foi selado.',
     originStory:
@@ -324,7 +324,7 @@ export const DRAGONS: DragonData[] = [
     element: 'Natureza',
     accentHex: '#4d9b6f',
     surfaceTint: 'rgba(77, 155, 111, 0.08)',
-    image: '/src/assets/images/dragon_sylvara_nature_1797327959871.jpg',
+    image: '/src/assets/images/dragon_sylvara_nature_1797327959871.webp',
     shortSummary:
       'Alma viva do Bosque Esmeralda, Sylvara une as florestas subterrâneas às correntes de energia que sustentam toda vida em Darkoria.',
     originStory:
@@ -382,7 +382,7 @@ export const DRAGONS: DragonData[] = [
     element: 'Luz',
     accentHex: '#dfc07e',
     surfaceTint: 'rgba(223, 192, 126, 0.08)',
-    image: '/src/assets/images/dragon_aetherion_light_1797327961835.jpg',
+    image: '/src/assets/images/dragon_aetherion_light_1797327961835.webp',
     shortSummary:
       'O mais antigo dos cinco guardiões, Aetherion ergueu o selo sobre as nuvens e simboliza a esperança indomável de Darkoria.',
     originStory:
@@ -442,7 +442,7 @@ export const HEROES: HeroData[] = [
     title: 'O Lâmina de Cinza',
     archetype: 'Guerreiro · Linha de Frente',
     accentHex: '#c43e2b',
-    image: '/src/assets/images/hero_kael_warrior_1797328455512.jpg',
+    image: '/src/assets/images/hero_kael_warrior_1797328455512.webp',
     origin: 'Fronteiras do Vale das Cinzas',
     shortSummary:
       'Um combatente forjado em batalhas brutais contra as criaturas que escapam das fendas vulcânicas.',
@@ -485,7 +485,7 @@ export const HEROES: HeroData[] = [
     title: 'O Cronista das Sombras',
     archetype: 'Mago · Arcano & Sombra',
     accentHex: '#8b5fbf',
-    image: '/src/assets/images/hero_morvan_mage_1797328455692.jpg',
+    image: '/src/assets/images/hero_morvan_mage_1797328455692.webp',
     origin: 'Arredores da Floresta Sombria',
     shortSummary:
       'Estudioso das runas do selo antigo, capaz de ler as cicatrizes deixadas por Azrak no tecido do mundo.',
@@ -528,7 +528,7 @@ export const HEROES: HeroData[] = [
     title: 'A Guardiã do Bosque Prateado',
     archetype: 'Arqueira / Guardiã · Natureza & Luz',
     accentHex: '#4d9b6f',
-    image: '/src/assets/images/hero_lunara_ranger_1797328457411.jpg',
+    image: '/src/assets/images/hero_lunara_ranger_1797328457411.webp',
     origin: 'Margens do Bosque Esmeralda',
     shortSummary:
       'Rastreadora silenciosa guiada pelos sinais das matas e pelo brilho distante da Costa das Estrelas.',
@@ -571,7 +571,7 @@ export const HEROES: HeroData[] = [
     title: 'A Lâmina do Crepúsculo',
     archetype: 'Assassino · Curta Distância & Crítico',
     accentHex: '#5ea8d4',
-    image: '/src/assets/images/hero_ryker_assassin_1797340410955.jpg',
+    image: '/src/assets/images/hero_ryker_assassin_1797340410955.webp',
     origin: 'Vielas Sombrias da Cidadela Antiga',
     shortSummary:
       'Especialista em ataques rápidos de curta distância, alta mobilidade, dano explosivo e chance crítica elevada.',
@@ -629,7 +629,7 @@ export const HEROES: HeroData[] = [
     title: 'O Bastião de Ferro',
     archetype: 'Tanque · Vanguarda Blindada',
     accentHex: '#c9a255',
-    image: '/src/assets/images/hero_theron_tank_1797340411411.jpg',
+    image: '/src/assets/images/hero_theron_tank_1797340411411.webp',
     origin: 'Muralhas da Fortaleza Antiga',
     shortSummary:
       'Linha de frente pesada com alta resistência e defesa, controle de impacto e absorção de dano contra hordas e chefes.',
@@ -1014,61 +1014,61 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Ignar na Cratera do Dragão',
     caption: 'Fogo · Couraça de obsidiana e magma vivo no coração vulcânico.',
     category: 'Dragões',
-    image: '/src/assets/images/dragon_ignar_fire_1797327957817.jpg',
+    image: '/src/assets/images/dragon_ignar_fire_1797327957817.webp',
   },
   {
     title: 'Glacius sobre a Cidadela Glacial',
     caption: 'Gelo · Aurora boreal e escamas cristalinas sobre o Lago dos Espelhos.',
     category: 'Dragões',
-    image: '/src/assets/images/dragon_glacius_ice_1797327959181.jpg',
+    image: '/src/assets/images/dragon_glacius_ice_1797327959181.webp',
   },
   {
     title: 'Noxar na Fenda das Sombras',
     caption: 'Sombras · Eclipse total sobre a cidadela partida e o abismo violeta.',
     category: 'Dragões',
-    image: '/src/assets/images/dragon_noxar_shadow_1797327959226.jpg',
+    image: '/src/assets/images/dragon_noxar_shadow_1797327959226.webp',
   },
   {
     title: 'Sylvara no Templo das Raízes',
     caption: 'Natureza · A guardiã ancestral diante da Árvore Ancestral.',
     category: 'Dragões',
-    image: '/src/assets/images/dragon_sylvara_nature_1797327959871.jpg',
+    image: '/src/assets/images/dragon_sylvara_nature_1797327959871.webp',
   },
   {
     title: 'Aetherion no Trono Celestial',
     caption: 'Luz · Asas emplumadas em ouro antigo sobre as Ilhas Flutuantes.',
     category: 'Dragões',
-    image: '/src/assets/images/dragon_aetherion_light_1797327961835.jpg',
+    image: '/src/assets/images/dragon_aetherion_light_1797327961835.webp',
   },
   {
     title: 'Kael, o Lâmina de Cinza',
     caption: 'Guerreiro · Linha de frente forjada nas fronteiras do Vale das Cinzas.',
     category: 'Heróis',
-    image: '/src/assets/images/hero_kael_warrior_1797328455512.jpg',
+    image: '/src/assets/images/hero_kael_warrior_1797328455512.webp',
   },
   {
     title: 'Morvan, o Cronista das Sombras',
     caption: 'Mago · Estudioso dos selos antigos e das ruínas da Floresta Sombria.',
     category: 'Heróis',
-    image: '/src/assets/images/hero_morvan_mage_1797328455692.jpg',
+    image: '/src/assets/images/hero_morvan_mage_1797328455692.webp',
   },
   {
     title: 'Lunara, a Guardiã do Bosque Prateado',
     caption: 'Arqueira / Guardiã · Rastreadora silenciosa do Bosque Esmeralda.',
     category: 'Heróis',
-    image: '/src/assets/images/hero_lunara_ranger_1797328457411.jpg',
+    image: '/src/assets/images/hero_lunara_ranger_1797328457411.webp',
   },
   {
     title: 'Ryker, a Lâmina do Crepúsculo',
     caption: 'Assassino · Ataques rápidos, alta mobilidade, dano explosivo e crítico elevado.',
     category: 'Heróis',
-    image: '/src/assets/images/hero_ryker_assassin_1797340410955.jpg',
+    image: '/src/assets/images/hero_ryker_assassin_1797340410955.webp',
   },
   {
     title: 'Theron, o Bastião de Ferro',
     caption: 'Tanque · Vanguarda blindada de alta resistência, defesa e controle de impacto.',
     category: 'Heróis',
-    image: '/src/assets/images/hero_theron_tank_1797340411411.jpg',
+    image: '/src/assets/images/hero_theron_tank_1797340411411.webp',
   },
 ];
 

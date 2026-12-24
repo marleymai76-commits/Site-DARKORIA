@@ -19,6 +19,9 @@ export function SafeImage({
   loading = 'lazy',
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
+  // As referências já apontam para .webp; enquanto o workflow de
+  // conversão não gera os arquivos, cai para o .jpg equivalente.
+  const [currentSrc, setCurrentSrc] = useState(src);
 
   if (failed) {
     return (
@@ -37,12 +40,18 @@ export function SafeImage({
 
   return (
     <img
-      src={src}
+      src={currentSrc}
       alt={alt}
       loading={loading}
       decoding="async"
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={() => {
+        if (currentSrc.endsWith('.webp')) {
+          setCurrentSrc(currentSrc.replace(/\.webp$/, '.jpg'));
+        } else {
+          setFailed(true);
+        }
+      }}
       className={className}
     />
   );
