@@ -4,12 +4,16 @@ import {
   Backpack,
   BookOpen,
   CalendarDays,
+  Check,
+  Download,
   ExternalLink,
   FileDown,
   Map as MapIcon,
   Maximize2,
+  Share2,
   ShoppingBag,
   Skull,
+  Smartphone,
   Sparkles,
   Swords,
   Trophy,
@@ -83,6 +87,30 @@ export default function App() {
     'Todas',
   );
   const [lightboxImage, setLightboxImage] = useState<GalleryItem | null>(null);
+  const [gameLinkCopied, setGameLinkCopied] = useState(false);
+
+  const shareGameLink = async () => {
+    const shareData = {
+      title: 'DARKORIA',
+      text: 'Jogue DARKORIA no celular e instale como aplicativo:',
+      url: GAME_URL,
+    };
+    try {
+      if (typeof navigator !== 'undefined' && 'share' in navigator) {
+        await navigator.share(shareData);
+        return;
+      }
+      throw new Error('share-unavailable');
+    } catch {
+      try {
+        await navigator.clipboard.writeText(GAME_URL);
+        setGameLinkCopied(true);
+        window.setTimeout(() => setGameLinkCopied(false), 2500);
+      } catch {
+        window.open(GAME_URL, '_blank', 'noopener,noreferrer');
+      }
+    }
+  };
 
   const navigate = (nextView: PageView, anchor?: string) => {
     setView(nextView);
@@ -922,34 +950,86 @@ export default function App() {
               </div>
             </section>
 
-            {/* 11. JOGUE DARKORIA — CHAMADA FINAL LIMPA */}
-            <section className="border-t border-[#c9a255]/25 bg-[#09080d] py-28">
+            {/* 11. BAIXAR / INSTALAR O JOGO — DISTRIBUIÇÃO */}
+            <section
+              id="baixar"
+              className="border-t border-[#c9a255]/25 bg-[#09080d] py-20 sm:py-28"
+            >
               <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
                 <p className="text-xs font-medium tracking-[0.22em] text-[#e2c583] uppercase">
                   O Chamado Está Feito
                 </p>
                 <h2 className="mt-4 font-display text-3xl font-semibold text-[#f5efe4] sm:text-5xl">
-                  Encontre os cinco ovos. Desperte os dragões.
+                  Baixar / Instalar o jogo
                 </h2>
                 <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#d4ccbe]">
-                  Entre agora no mundo de Darkoria diretamente pelo navegador ou baixe o
-                  Whitepaper oficial em PDF para estudar cada capítulo da mitologia.
+                  Encontre os cinco ovos e desperte os dragões. Abra o DARKORIA no
+                  celular e toque em{' '}
+                  <strong className="text-[#f3e4be]">“Instalar o jogo”</strong> para ele
+                  virar um aplicativo na sua tela inicial, com ícone próprio e tela
+                  cheia.
                 </p>
 
-                <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+                <div className="mx-auto mt-8 grid max-w-2xl gap-3 text-left sm:grid-cols-2">
+                  <div className="rounded-sm border border-[#c9a255]/25 bg-[#060508]/70 p-4">
+                    <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#e2c583] uppercase">
+                      <Smartphone className="h-4 w-4" /> Android
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
+                      Abra o link do jogo e toque em “Instalar o jogo”. Confirme e o
+                      DARKORIA aparece na tela inicial.
+                    </p>
+                  </div>
+                  <div className="rounded-sm border border-[#c9a255]/25 bg-[#060508]/70 p-4">
+                    <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#e2c583] uppercase">
+                      <Smartphone className="h-4 w-4" /> iPhone
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
+                      Abra o link no Safari, toque em Compartilhar e depois em
+                      “Adicionar à Tela de Início”.
+                    </p>
+                  </div>
+                </div>
+
+                <p className="mx-auto mt-6 max-w-2xl break-all text-sm text-[#bdb5a7]">
+                  Link oficial do jogo:{' '}
                   <a
                     href={GAME_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-8 py-3 text-xs font-semibold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583]"
+                    className="font-semibold text-[#e2c583] underline decoration-[#c9a255]/50 underline-offset-4 hover:text-[#f3e4be]"
                   >
-                    Jogar Agora
+                    darkoria-rpg.vercel.app
+                  </a>
+                </p>
+
+                <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                  <a
+                    href={GAME_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-8 py-3 text-xs font-semibold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583]"
+                  >
+                    <Download className="h-4 w-4" />
+                    Baixar / Instalar o jogo
                     <ExternalLink className="h-4 w-4" />
                   </a>
                   <button
                     type="button"
+                    onClick={shareGameLink}
+                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-sm border border-[#e2c583]/55 bg-[#060508]/60 px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[#f3e4be] uppercase backdrop-blur-sm transition-colors hover:bg-[#c9a255]/15 cursor-pointer"
+                  >
+                    {gameLinkCopied ? (
+                      <Check className="h-4 w-4" />
+                    ) : (
+                      <Share2 className="h-4 w-4" />
+                    )}
+                    {gameLinkCopied ? 'Link copiado' : 'Compartilhar o jogo'}
+                  </button>
+                  <button
+                    type="button"
                     onClick={downloadOfficialWhitepaperPdf}
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-[#e2c583]/55 bg-[#060508]/60 px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[#f3e4be] uppercase backdrop-blur-sm transition-colors hover:bg-[#c9a255]/15 cursor-pointer"
+                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-sm border border-[#e2c583]/35 bg-transparent px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[#d4ccbe] uppercase transition-colors hover:bg-[#c9a255]/10 cursor-pointer"
                   >
                     <FileDown className="h-4 w-4" />
                     Baixar Whitepaper (PDF)
