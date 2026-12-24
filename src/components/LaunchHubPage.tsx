@@ -169,7 +169,7 @@ const PATCH_RELEASES: PatchRelease[] = [
     novidades: [
       'Landing page escura em preto profundo e dourado envelhecido.',
       'Páginas individuais dos cinco dragões ancestrais.',
-      'Link direto JOGAR AGORA para darkoria-rpg.netlify.app.',
+      'Link direto JOGAR AGORA para darkoria-rpg.vercel.app.',
     ],
     melhorias: [
       'Configuração inicial de SEO e Schema.org VideoGame.',
@@ -182,7 +182,7 @@ const UPCOMING_ROADMAP = [
   'Integração oficial do convite do Discord e contas verificadas de redes sociais.',
   'Publicação de capturas de tela reais e vídeo final renderizado do trailer.',
   'Sincronização das estatísticas, habilidades e novos personagens direto do repositório do jogo.',
-  'Notas de atualização numéricas (gameplay, balanceamento e correções) sincronizadas com cada release em darkoria-rpg.netlify.app.',
+  'Notas de atualização numéricas (gameplay, balanceamento e correções) sincronizadas com cada release em darkoria-rpg.vercel.app.',
 ];
 
 interface LaunchHubPageProps {

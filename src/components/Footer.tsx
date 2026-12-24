@@ -42,7 +42,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
             <p className="mt-4 text-xs leading-relaxed text-[#857e73]">
               Este portal distingue claramente o cânone oficial da narrativa, a base jogável em{' '}
-              <span className="text-[#c9a255]">darkoria-rpg.netlify.app</span> e as expansões
+              <span className="text-[#c9a255]">darkoria-rpg.vercel.app</span> e as expansões
               previstas para o futuro.
             </p>
           </div>
@@ -229,7 +229,7 @@ export function Footer({ onNavigate }: FooterProps) {
               rel="noopener noreferrer"
               className="text-[#c9a255] hover:underline"
             >
-              darkoria-rpg.netlify.app
+              darkoria-rpg.vercel.app
             </a>
           </p>
         </div>

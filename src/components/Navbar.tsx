@@ -29,6 +29,8 @@ export function Navbar({ currentView, onNavigate }: NavbarProps) {
       anchor: 'herois',
       active: currentView.kind === 'hero',
     },
+    { label: 'Sistemas', view: { kind: 'home' }, anchor: 'sistemas', active: false },
+    { label: 'Novidades', view: { kind: 'home' }, anchor: 'novidades', active: false },
     {
       label: 'Mapa',
       view: { kind: 'map' },

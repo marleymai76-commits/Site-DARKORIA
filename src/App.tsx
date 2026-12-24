@@ -1,12 +1,21 @@
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
+  Backpack,
   BookOpen,
+  CalendarDays,
   ExternalLink,
   FileDown,
+  Map as MapIcon,
   Maximize2,
+  ShoppingBag,
   Skull,
+  Sparkles,
+  Swords,
+  Trophy,
+  Users,
   X,
+  type LucideIcon,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
@@ -16,9 +25,11 @@ import {
   DRAGONS,
   EVOLUTION_STAGES,
   GALLERY_ITEMS,
+  GAME_SYSTEMS,
   GAME_URL,
   HEROES,
   HERO_KEY_ART,
+  PATCH_NOTES,
   STORY_CHAPTERS,
   type DragonId,
   type GalleryItem,
@@ -38,6 +49,17 @@ import { TrailerReel } from './components/TrailerReel';
 import { WhitepaperPage } from './components/WhitepaperPage';
 import { WorldMapSection } from './components/WorldMapSection';
 import { downloadOfficialWhitepaperPdf } from './utils/generateWhitepaperPdf';
+
+const SYSTEM_ICONS: Record<string, LucideIcon> = {
+  campanha: MapIcon,
+  multiplayer: Users,
+  guildas: Sparkles,
+  raids: Swords,
+  pvp: Trophy,
+  inventario: Backpack,
+  loja: ShoppingBag,
+  temporada: CalendarDays,
+};
 
 function resolveInitialView(): PageView {
   if (typeof window === 'undefined') return { kind: 'home' };
@@ -709,14 +731,15 @@ export default function App() {
               <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="max-w-2xl">
                   <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
-                    Progressão Draconiana · Visão de Futuro
+                    Progressão Draconiana · Já no Jogo
                   </p>
                   <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
                     Sistema de Evolução dos Dragões
                   </h2>
                   <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
-                    Do ovo adormecido até a forma ancestral completa: cinco estágios planejados
-                    para transformar cada descoberta em um vínculo épico.
+                    Do ovo adormecido até a forma ancestral completa: os cinco estágios já
+                    estão no jogo, com modelos 3D dos dragões nas formas base, adulta e
+                    ancestral — e dos heróis e NPCs que cruzam o seu caminho.
                   </p>
                 </div>
 
@@ -743,6 +766,45 @@ export default function App() {
                       </div>
                     </div>
                   ))}
+                </div>
+              </div>
+            </section>
+
+
+            {/* 9B. SISTEMAS DO JOGO */}
+            <section id="sistemas" className="border-t border-[#c9a255]/12 bg-[#09080d] py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
+                    Jogue Darkoria · Sistemas
+                  </p>
+                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
+                    O Que Você Faz no Jogo
+                  </h2>
+                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
+                    Além da crônica, Darkoria é um RPG de ação 3D jogável no navegador, com
+                    sistemas completos de progressão, cooperação e competição.
+                  </p>
+                </div>
+
+                <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {GAME_SYSTEMS.map((system) => {
+                    const Icon = SYSTEM_ICONS[system.id] ?? Sparkles;
+                    return (
+                      <article
+                        key={system.id}
+                        className="rounded-sm border border-[#c9a255]/18 bg-[#0c0b10] p-6"
+                      >
+                        <Icon className="h-6 w-6 text-[#c9a255]" aria-hidden="true" />
+                        <h3 className="mt-4 font-display text-lg font-semibold text-[#f5efe4]">
+                          {system.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#bcb4a6]">
+                          {system.description}
+                        </p>
+                      </article>
+                    );
+                  })}
                 </div>
               </div>
             </section>
@@ -806,6 +868,55 @@ export default function App() {
                         <Maximize2 className="h-4 w-4 shrink-0 text-[#c9a255] opacity-70 transition-opacity group-hover:opacity-100" />
                       </div>
                     </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+
+            {/* 10B. ATUALIZAÇÕES DO JOGO */}
+            <section id="novidades" className="border-t border-[#c9a255]/12 py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
+                    Crônica do Reino · Atualizações
+                  </p>
+                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
+                    Novidades de Darkoria
+                  </h2>
+                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
+                    O jogo continua evoluindo. Veja o que entrou nas atualizações mais
+                    recentes.
+                  </p>
+                </div>
+
+                <div className="mt-12 flex flex-col gap-4">
+                  {PATCH_NOTES.map((note) => (
+                    <article
+                      key={`${note.date}-${note.title}`}
+                      className="rounded-sm border border-[#c9a255]/18 bg-[#0c0b10] p-6 sm:p-8"
+                    >
+                      <p className="font-mono text-xs font-medium tracking-[0.14em] text-[#c9a255] uppercase">
+                        {note.date}
+                      </p>
+                      <h3 className="mt-3 font-display text-xl font-semibold text-[#f5efe4]">
+                        {note.title}
+                      </h3>
+                      <ul className="mt-4 flex flex-col gap-2.5">
+                        {note.items.map((item) => (
+                          <li
+                            key={item}
+                            className="flex gap-3 text-sm leading-relaxed text-[#bcb4a6]"
+                          >
+                            <Sparkles
+                              className="mt-0.5 h-4 w-4 shrink-0 text-[#c9a255]"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
                   ))}
                 </div>
               </div>

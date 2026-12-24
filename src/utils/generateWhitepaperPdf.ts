@@ -51,7 +51,7 @@ export function downloadOfficialWhitepaperPdf(): void {
 
   doc.setFontSize(10);
   doc.setTextColor(201, 162, 85);
-  doc.text('Jogo oficial: https://darkoria-rpg.netlify.app/', pageWidth / 2, 426, {
+  doc.text('Jogo oficial: https://darkoria-rpg.vercel.app/', pageWidth / 2, 426, {
     align: 'center',
   });
 

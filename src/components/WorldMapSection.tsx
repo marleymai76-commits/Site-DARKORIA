@@ -270,7 +270,7 @@ export function WorldMapSection({ onOpenDragon, standalone = false }: WorldMapSe
               </div>
               <p className="border-t border-[#ebe6dc]/8 pt-3 text-[11px] leading-relaxed text-[#8f877b]">
                 Nota de auditoria: encontros, drops e níveis exatos de chefe dentro de{' '}
-                darkoria-rpg.netlify.app estão marcados como conteúdo pendente de confirmação.
+                darkoria-rpg.vercel.app estão marcados como conteúdo pendente de confirmação.
               </p>
             </div>
           </div>
