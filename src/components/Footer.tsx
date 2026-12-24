@@ -1,7 +1,11 @@
 import { Check, ExternalLink, FileDown, Share2 } from 'lucide-react';
 import { useState } from 'react';
 import { GAME_URL, type PageView } from '../data/darkoria';
-import { downloadOfficialWhitepaperPdf } from '../utils/generateWhitepaperPdf';
+function downloadWhitepaper() {
+  void import('../utils/generateWhitepaperPdf').then((m) =>
+    m.downloadOfficialWhitepaperPdf()
+  );
+}
 
 interface FooterProps {
   onNavigate: (view: PageView, anchor?: string) => void;
@@ -153,7 +157,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
               <button
                 type="button"
-                onClick={downloadOfficialWhitepaperPdf}
+                onClick={downloadWhitepaper}
                 className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#c9a255]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f3e4be] uppercase transition-colors hover:bg-[#c9a255]/10 cursor-pointer"
               >
                 <FileDown className="h-4 w-4" />

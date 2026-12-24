@@ -6,8 +6,16 @@ name: Converter imagens para WebP
 # O push feito com o GITHUB_TOKEN não redispara workflows, e o guard de ator
 # abaixo é uma segunda trava contra loop.
 #
-# ATIVAÇÃO MANUAL: renomeie este arquivo para
-# .github/workflows/converter-imagens.yml e commite na main.
+# ATIVAÇÃO MANUAL (uma vez, pelo dono do repo no GitHub):
+#   1. Abra a pasta .github deste repositório no GitHub.
+#   2. Crie a pasta workflows (se não existir) e mova/renomeie este
+#      arquivo para .github/workflows/converter-imagens.yml
+#      (pelo site: abrir o arquivo > lápis > renomear o caminho para
+#      .github/workflows/converter-imagens.yml > Commit changes).
+#   3. O push na main dispara a conversão; ou rode manualmente em
+#      Actions > "Converter imagens para WebP" > Run workflow.
+# Resultado: 14 JPGs (~12,2 MB) viram WebP (~1,4 MB), referências e
+# og:image atualizadas e JPGs removidos, num commit só do bot.
 
 on:
   push:
@@ -47,7 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A src/assets/images src
+          git add -A src/assets/images src index.html
           if git diff --cached --quiet; then
             echo "Sem mudanças: imagens já estavam em WebP."
             exit 0

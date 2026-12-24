@@ -21,7 +21,7 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import {
   ANCIENT_WAR_ART,
   AZRAK_BOSS_ART,
@@ -40,20 +40,62 @@ import {
   type HeroId,
   type PageView,
 } from './data/darkoria';
-import { DeleteAccountPage } from './components/DeleteAccountPage';
-import { DragonDetailPage } from './components/DragonDetailPage';
 import { Footer } from './components/Footer';
-import { HeroDetailPage } from './components/HeroDetailPage';
-import { LaunchHubPage } from './components/LaunchHubPage';
 import { Navbar } from './components/Navbar';
-import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
-import { SupportPage, TermsPage } from './components/LegalPages';
 import { SafeImage } from './components/SafeImage';
-import { TimelinePage } from './components/TimelinePage';
 import { TrailerReel } from './components/TrailerReel';
-import { WhitepaperPage } from './components/WhitepaperPage';
 import { WorldMapSection } from './components/WorldMapSection';
-import { downloadOfficialWhitepaperPdf } from './utils/generateWhitepaperPdf';
+
+// Performance mobile: páginas secundárias fora do JS inicial — só a
+// home (hero, mapa, trailer, rodapé) entra no primeiro download.
+// O gerador de PDF (jsPDF) também é sob demanda, no clique.
+const DeleteAccountPage = lazy(() =>
+  import('./components/DeleteAccountPage').then((m) => ({
+    default: m.DeleteAccountPage,
+  }))
+);
+const DragonDetailPage = lazy(() =>
+  import('./components/DragonDetailPage').then((m) => ({
+    default: m.DragonDetailPage,
+  }))
+);
+const HeroDetailPage = lazy(() =>
+  import('./components/HeroDetailPage').then((m) => ({
+    default: m.HeroDetailPage,
+  }))
+);
+const LaunchHubPage = lazy(() =>
+  import('./components/LaunchHubPage').then((m) => ({
+    default: m.LaunchHubPage,
+  }))
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('./components/PrivacyPolicyPage').then((m) => ({
+    default: m.PrivacyPolicyPage,
+  }))
+);
+const TermsPage = lazy(() =>
+  import('./components/LegalPages').then((m) => ({ default: m.TermsPage }))
+);
+const SupportPage = lazy(() =>
+  import('./components/LegalPages').then((m) => ({ default: m.SupportPage }))
+);
+const TimelinePage = lazy(() =>
+  import('./components/TimelinePage').then((m) => ({
+    default: m.TimelinePage,
+  }))
+);
+const WhitepaperPage = lazy(() =>
+  import('./components/WhitepaperPage').then((m) => ({
+    default: m.WhitepaperPage,
+  }))
+);
+
+function downloadWhitepaper() {
+  void import('./utils/generateWhitepaperPdf').then((m) =>
+    m.downloadOfficialWhitepaperPdf()
+  );
+}
 
 const SYSTEM_ICONS: Record<string, LucideIcon> = {
   campanha: MapIcon,
@@ -185,6 +227,7 @@ export default function App() {
       <Navbar currentView={view} onNavigate={navigate} />
 
       <main>
+        <Suspense fallback={<div className="min-h-[50vh]" aria-hidden="true" />}>
         {view.kind === 'dragon' && (
           <DragonDetailPage
             dragon={DRAGONS.find((d) => d.id === view.id) || DRAGONS[0]}
@@ -228,6 +271,7 @@ export default function App() {
         {view.kind === 'support' && <SupportPage onNavigate={navigate} />}
 
         {view.kind === 'delete-account' && <DeleteAccountPage onNavigate={navigate} />}
+        </Suspense>
 
         {view.kind === 'home' && (
           <>
@@ -1039,7 +1083,7 @@ export default function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={downloadOfficialWhitepaperPdf}
+                    onClick={downloadWhitepaper}
                     className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-sm border border-[#e2c583]/35 bg-transparent px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[#d4ccbe] uppercase transition-colors hover:bg-[#c9a255]/10 cursor-pointer"
                   >
                     <FileDown className="h-4 w-4" />
