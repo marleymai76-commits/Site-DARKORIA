@@ -1345,6 +1345,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '24 de dezembro de 2026',
+    title: 'Lobby novo com arte oficial e personagem que gira',
+    items: [
+      'Lobby refeito com arte pintada dos cinco heróis — Kael, Lunara, Morvan, Ryker e Theron — igual às referências oficiais do jogo, trocando conforme o personagem selecionado.',
+      'O dragão agora repousa deitado e acordado atrás e à esquerda do herói, no salão gótico, com o círculo de invocação vermelho sob os pés do personagem.',
+      'Arraste o dedo sobre o personagem para girá-lo e ver todos os lados; ao parar de mexer, ele volta sozinho para a arte oficial de frente.',
+    ],
+  },
+  {
+    date: '24 de dezembro de 2026',
     title: 'Login com Google e heróis e dragões com visual realista',
     items: [
       'Login com Google corrigido e funcionando: entre na sua conta sem cair em loop na tela de entrada, inclusive pelo celular.',
