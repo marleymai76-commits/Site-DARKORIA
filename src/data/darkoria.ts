@@ -1345,6 +1345,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '24 de dezembro de 2026',
+    title: 'Login com Google e heróis e dragões com visual realista',
+    items: [
+      'Login com Google corrigido e funcionando: entre na sua conta sem cair em loop na tela de entrada, inclusive pelo celular.',
+      'Personagens e dragões refeitos com aparência realista, com texturas e armaduras escuras com brilho na cor de cada herói.',
+      'Lunara fiel à arte oficial: elfa de cabelo roxo, armadura escura com detalhes roxos luminosos e gema no peito.',
+      'Jogo e site agora na Vercel, atualizando automaticamente a cada nova versão — é só abrir e jogar a versão mais recente.',
+    ],
+  },
+  {
+    date: '24 de dezembro de 2026',
     title: 'Modelos 3D, imagens leves e carregamento rápido',
     items: [
       'Modelos 3D (.glb) dos cinco heróis, dos cinco dragões — Ignar, Glacius, Noxar, Sylvara e Aetherion — nos estágios base, adulto e ancestral, e dos NPCs do reino.',
