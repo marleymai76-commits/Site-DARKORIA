@@ -31,6 +31,7 @@ export function Navbar({ currentView, onNavigate }: NavbarProps) {
     },
     { label: 'Sistemas', view: { kind: 'home' }, anchor: 'sistemas', active: false },
     { label: 'Novidades', view: { kind: 'home' }, anchor: 'novidades', active: false },
+    { label: 'Baixar', view: { kind: 'home' }, anchor: 'baixar', active: false },
     {
       label: 'Mapa',
       view: { kind: 'map' },
