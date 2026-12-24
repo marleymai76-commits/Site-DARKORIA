@@ -1,0 +1,56 @@
+name: Converter imagens para WebP
+
+# Gera os .webp das artes do site, troca as referências em src/ e commita o
+# resultado na main num commit só (código + binários juntos, para a main nunca
+# referenciar arquivo inexistente). Idempotente: sem JPGs, não gera commit.
+# O push feito com o GITHUB_TOKEN não redispara workflows, e o guard de ator
+# abaixo é uma segunda trava contra loop.
+#
+# ATIVAÇÃO MANUAL: renomeie este arquivo para
+# .github/workflows/converter-imagens.yml e commite na main.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/converter-imagens.yml"
+      - "scripts/convert-images-to-webp.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: converter-imagens
+  cancel-in-progress: false
+
+jobs:
+  converter-imagens:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Pillow
+        run: pip install "Pillow==10.2.0"
+
+      - name: Converter imagens para WebP e aplicar referências
+        run: python3 scripts/convert-images-to-webp.py --apply
+
+      - name: Commitar resultado na main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src/assets/images src
+          if git diff --cached --quiet; then
+            echo "Sem mudanças: imagens já estavam em WebP."
+            exit 0
+          fi
+          git commit -m "assets: imagens do site convertidas para WebP"
+          git push origin HEAD:main

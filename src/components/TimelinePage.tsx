@@ -138,7 +138,7 @@ const TIMELINE_ERAS: TimelineEra[] = [
       'Capítulo previsto: incubação, nascimento e evolução dos cinco dragões para enfrentar Azrak.',
     details: [
       'A narrativa prevê o reencontro dos cinco ovos, a restauração das forças ancestrais e a batalha decisiva contra o Devorador de Almas.',
-      'Conteúdo pendente de confirmação quanto à ordem exata de lançamento das atualizações dentro de darkoria-rpg.netlify.app.',
+      'Conteúdo pendente de confirmação quanto à ordem exata de lançamento das atualizações dentro de darkoria-rpg.vercel.app.',
     ],
     keyFigures: ['Os Cinco Dragões Despertos', 'Heróis de Darkoria'],
     relatedDragonId: 'aetherion',

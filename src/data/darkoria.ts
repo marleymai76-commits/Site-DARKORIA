@@ -1,4 +1,4 @@
-export const GAME_URL = 'https://darkoria-rpg.netlify.app/';
+export const GAME_URL = 'https://darkoria-rpg.vercel.app/';
 
 export const HERO_KEY_ART = '/src/assets/images/hero_darkoria_dragon_1797327957640.jpg';
 export const ANCIENT_WAR_ART = '/src/assets/images/scene_ancient_war_1797328457751.jpg';
@@ -473,7 +473,7 @@ export const HEROES: HeroData[] = [
     dragonRelation:
       'Sua determinação ecoa a têmpera de Ignar. Kael é o primeiro a perceber o pulsar subterrâneo que aponta para a Cratera do Dragão.',
     canonNote:
-      'Baseado no personagem oficial Kael citado no escopo do projeto. Detalhes narrativos expandidos para consistência editorial com o universo de Darkoria (separados do build ativo em darkoria-rpg.netlify.app).',
+      'Baseado no personagem oficial Kael citado no escopo do projeto. Detalhes narrativos expandidos para consistência editorial com o universo de Darkoria (separados do build ativo em darkoria-rpg.vercel.app).',
     monogram: 'K',
     weaponGlyph: 'sword',
   },
@@ -516,7 +516,7 @@ export const HEROES: HeroData[] = [
     dragonRelation:
       'Morvan compreende a natureza dual de Noxar e Glacius, sabendo que sombra e silêncio também foram instrumentos do selo primordial.',
     canonNote:
-      'Baseado no personagem oficial Morvan citado no escopo do projeto. Detalhes narrativos expandidos para consistência editorial com o universo de Darkoria (separados do build ativo em darkoria-rpg.netlify.app).',
+      'Baseado no personagem oficial Morvan citado no escopo do projeto. Detalhes narrativos expandidos para consistência editorial com o universo de Darkoria (separados do build ativo em darkoria-rpg.vercel.app).',
     monogram: 'M',
     weaponGlyph: 'staff',
   },
@@ -559,7 +559,7 @@ export const HEROES: HeroData[] = [
     dragonRelation:
       'Sua sintonia com o ciclo natural a conecta diretamente à herança de Sylvara e ao resplendor longínquo de Aetherion.',
     canonNote:
-      'Baseado no personagem oficial Lunara citado no escopo do projeto. Detalhes narrativos expandidos para consistência editorial com o universo de Darkoria (separados do build ativo em darkoria-rpg.netlify.app).',
+      'Baseado no personagem oficial Lunara citado no escopo do projeto. Detalhes narrativos expandidos para consistência editorial com o universo de Darkoria (separados do build ativo em darkoria-rpg.vercel.app).',
     monogram: 'L',
     weaponGlyph: 'bow',
   },
@@ -1169,7 +1169,7 @@ export const WHITEPAPER_SECTIONS: WhitepaperSection[] = [
     lead: 'Os cinco personagens jogáveis oficiais confirmados para o elenco de Darkoria.',
     paragraphs: [
       'A jornada reúne Kael, Morvan, Lunara, Ryker e Theron diante do retorno das forças corrompidas. Cada herói cumpre uma função tática complementar integrada ao sistema de árvores de habilidades, evolução de partida, sinergia elementar com os dragões e bônus de legado global.',
-      'Nota de transparência: este portal preserva os cinco heróis oficiais (Kael, Morvan, Lunara, Ryker e Theron) e distingue elementos narrativos expandidos dos dados técnicos internos do build hospedado em darkoria-rpg.netlify.app.',
+      'Nota de transparência: este portal preserva os cinco heróis oficiais (Kael, Morvan, Lunara, Ryker e Theron) e distingue elementos narrativos expandidos dos dados técnicos internos do build hospedado em darkoria-rpg.vercel.app.',
     ],
     bullets: [
       'Kael — Guerreiro: linha de frente, combate corpo a corpo e resistência.',
@@ -1216,7 +1216,7 @@ export const WHITEPAPER_SECTIONS: WhitepaperSection[] = [
     status: 'Base do Jogo',
     lead: 'Pilares de experiência voltados à exploração narrativa, combate e progressão acessível em navegador e dispositivos Android.',
     paragraphs: [
-      'O jogo em darkoria-rpg.netlify.app prioriza acesso direto pelo navegador, permitindo que jogadores acompanhem a jornada de RPG sem instalações pesadas.',
+      'O jogo em darkoria-rpg.vercel.app prioriza acesso direto pelo navegador, permitindo que jogadores acompanhem a jornada de RPG sem instalações pesadas.',
       'As diretrizes de design do universo estruturam a experiência em torno de: escolha de herói, exploração das regiões, enfrentamento de inimigos e coleta de relíquias relacionadas aos cinco dragões.',
     ],
   },
@@ -1263,10 +1263,94 @@ export const WHITEPAPER_SECTIONS: WhitepaperSection[] = [
     ],
     bullets: [
       'Consolidação da narrativa oficial e do acervo ilustrado de cada dragão e herói.',
-      'Expansão gradual das regiões jogáveis a partir do núcleo disponível em darkoria-rpg.netlify.app.',
+      'Expansão gradual das regiões jogáveis a partir do núcleo disponível em darkoria-rpg.vercel.app.',
       'Aprofundamento do bestiário, batalhas de chefe e capítulos de diálogo.',
       'Melhoria contínua de desempenho em celulares Android e acessibilidade web.',
       'Publicação de novas edições revisadas deste Whitepaper à medida que o jogo evoluir.',
+    ],
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Sistemas já disponíveis no jogo (darkoria-rpg.vercel.app)
+// ---------------------------------------------------------------------------
+
+export interface GameSystem {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export const GAME_SYSTEMS: GameSystem[] = [
+  {
+    id: 'campanha',
+    title: 'Campanha e Mapa-Mundi',
+    description:
+      'Explore as cinco regiões ancestrais pelo mapa-mundi, avance na campanha e enfrente as criaturas e chefes de cada domínio elemental.',
+  },
+  {
+    id: 'multiplayer',
+    title: 'Multiplayer',
+    description:
+      'Jogue conectado com outros caçadores de dragões: o mundo de Darkoria foi feito para ser vivido em grupo, direto do navegador.',
+  },
+  {
+    id: 'guildas',
+    title: 'Guildas',
+    description:
+      'Crie ou entre para uma guilda, organize-se com aliados e cresçam juntos rumo aos desafios mais difíceis do reino.',
+  },
+  {
+    id: 'raids',
+    title: 'Raids',
+    description:
+      'Enfrente chefes poderosos em batalhas de grupo que exigem estratégia, sincronia e o melhor equipamento da sua equipe.',
+  },
+  {
+    id: 'pvp',
+    title: 'Arena PvP',
+    description:
+      'Teste seu herói contra outros jogadores na arena e prove quem domina o campo de batalha de Darkoria.',
+  },
+  {
+    id: 'inventario',
+    title: 'Inventário e Equipamentos',
+    description:
+      'Colecione armas, armaduras e itens, monte o conjunto ideal para o seu estilo e fortaleça Kael, Lunara, Morvan, Ryker ou Theron.',
+  },
+  {
+    id: 'loja',
+    title: 'Loja',
+    description:
+      'Adquira itens, recursos e vantagens na loja do jogo para acelerar sua jornada pelos cinco domínios.',
+  },
+  {
+    id: 'temporada',
+    title: 'Temporada, Eventos e Passe de Batalha',
+    description:
+      'Participe das temporadas e dos eventos sazonais, complete missões e avance no passe de batalha em busca de recompensas.',
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Atualizações do jogo — adicione novas entradas no topo da lista
+// ---------------------------------------------------------------------------
+
+export interface PatchNote {
+  date: string;
+  title: string;
+  items: string[];
+}
+
+export const PATCH_NOTES: PatchNote[] = [
+  {
+    date: '24 de dezembro de 2026',
+    title: 'Modelos 3D, imagens leves e carregamento rápido',
+    items: [
+      'Modelos 3D (.glb) dos cinco heróis, dos cinco dragões — Ignar, Glacius, Noxar, Sylvara e Aetherion — nos estágios base, adulto e ancestral, e dos NPCs do reino.',
+      'Imagens do jogo convertidas para WebP, muito mais leves sem perda visível de qualidade.',
+      'Carregamento inicial cerca de 64% mais leve: o jogo abre mais rápido, principalmente no celular.',
+      'Qualidade gráfica automática e adaptativa, que ajusta o visual ao desempenho do aparelho.',
     ],
   },
 ];
