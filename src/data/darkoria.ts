@@ -16,6 +16,8 @@ export type PageView =
   | { kind: 'hub'; tab: 'noticias' | 'comunidade' | 'versoes' }
   | { kind: 'whitepaper' }
   | { kind: 'privacy' }
+  | { kind: 'terms' }
+  | { kind: 'support' }
   | { kind: 'delete-account' };
 
 export interface DragonAbility {
@@ -1343,6 +1345,17 @@ export interface PatchNote {
 }
 
 export const PATCH_NOTES: PatchNote[] = [
+  {
+    date: '24 de dezembro de 2026',
+    title: 'Jogo instalável, convide e ganhe e boas-vindas ao jogador novo',
+    items: [
+      'Agora dá para instalar o DARKORIA no celular: abra o jogo, toque em \u201cInstalar o jogo\u201d e ele vira aplicativo na tela inicial, com ícone próprio e tela cheia. Quando sair versão nova, o jogo avisa em vez de ficar preso na antiga.',
+      'Novo \u201cConvide e ganhe\u201d: compartilhe seu link de convite e ganhe recompensa todo dia; quem entra pelo seu link começa com ouro e cristais de boas-vindas.',
+      'Tela de batalha organizada: centro livre para enxergar a luta, quatro botões alinhados à direita, movimento alinhado à esquerda e textos no tamanho certo, em pé ou com o celular deitado.',
+      'Jogador novo bem recebido: tutorial curto, botão \u201cComeçar a aventura\u201d direto para o Capítulo 1 e lobby mais simples até a primeira vitória.',
+      'Páginas de Termos de Uso, Privacidade e Suporte publicadas aqui no site.',
+    ],
+  },
   {
     date: '24 de dezembro de 2026',
     title: 'Lobby novo com arte oficial e personagem que gira',
