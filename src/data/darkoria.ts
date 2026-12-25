@@ -1347,6 +1347,14 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '25 de dezembro de 2026',
+    title: 'XP não zera mais ao atravessar portal',
+    items: [
+      'Corrigido o bug em que o XP, o nível da partida e as evoluções escolhidas zeravam ao passar por um portal no mundo aberto.',
+      'Agora seu progresso atravessa o portal com você — e também no teleporte Zaap.',
+    ],
+  },
+  {
+    date: '25 de dezembro de 2026',
     title: 'Novo ícone do jogo: o dragão negro de olhos vermelhos',
     items: [
       'O ícone do DARKORIA na tela inicial agora é o dragão negro de olhos vermelhos com o círculo de invocação, arte cheia até a borda, sem moldura branca.',
