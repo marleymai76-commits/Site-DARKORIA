@@ -1347,6 +1347,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '25 de dezembro de 2026',
+    title: 'Botões organizados: Ranking e Campanha agora ficam à vista',
+    items: [
+      'O Ranking ganhou botão próprio no lobby, com troféu e nome visível — um toque e você cai direto no Ranking Global.',
+      'A Campanha também ganhou botão próprio na lateral esquerda, sem precisar abrir gaveta nenhuma.',
+      'Todos os botões laterais agora mostram o nome embaixo do ícone, legível no celular: Loja, VIP, Passe, Missões, Eventos, Campanha, Herói, Online, Ranking, Temp. 2 e Dragões.',
+      'Nomes honestos: BUILDS virou HERÓIS, CÓDICE virou DIÁRIO e Grupo virou Online (salas, guildas, ranking e chat).',
+    ],
+  },
+  {
+    date: '25 de dezembro de 2026',
     title: 'Dragões mais majestosos, com movimentos e efeitos de cada raça',
     items: [
       'Os cinco dragões ganharam corpo novo: silhueta majestosa, pescoço longo, asas maiores com dedos visíveis, escamas com relevo e núcleo de energia no peito — no palco dos ovos e na batalha.',
