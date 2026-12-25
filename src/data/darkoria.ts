@@ -1347,6 +1347,14 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '25 de dezembro de 2026',
+    title: 'Abertura cinematográfica: a história do DARKORIA no início',
+    items: [
+      'Quem entra pela primeira vez agora assiste a uma abertura de 40 segundos com a história do mundo: os reinos-cidades, os cinco dragões, a ameaça de Azrak e os heróis — com câmera se movendo sobre as artes oficiais, legendas e trilha.',
+      'Dá para pular a qualquer momento, e quem já joga pode rever quando quiser em Configurações → Rever abertura.',
+    ],
+  },
+  {
+    date: '25 de dezembro de 2026',
     title: 'Botões organizados: Ranking e Campanha agora ficam à vista',
     items: [
       'O Ranking ganhou botão próprio no lobby, com troféu e nome visível — um toque e você cai direto no Ranking Global.',
