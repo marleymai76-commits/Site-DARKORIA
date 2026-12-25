@@ -1350,6 +1350,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '25 de dezembro de 2026',
+    title: 'Batalha mais leve em celular fraco',
+    items: [
+      'O jogo estava lento em aparelhos de entrada como o Galaxy A25. Agora o modo automático reconhece essas GPUs e entra no preset econômico sozinho: sem o brilho pesado (bloom), com resolução menor e menos efeitos — a batalha fica bem mais fluida.',
+      'Se mesmo assim o aparelho sofrer, o jogo reduz a qualidade em cerca de 1 segundo, sem você precisar mexer em nada. Quem tem celular forte continua com o visual completo.',
+      'Também entraram nesta atualização o botão de chat da batalha consertado (acima do joystick, respondendo ao toque) e o lobby que nunca mais abre vazio.',
+    ],
+  },
+  {
+    date: '25 de dezembro de 2026',
     title: 'Temporada 2 — O Despertar dos Céus: previsão para daqui a 6 meses',
     items: [
       'A Temporada 2 do DARKORIA está a caminho: nossa previsão é lançá-la completa daqui a cerca de 6 meses, em junho de 2027. É uma previsão, não uma data fechada — se precisar de mais tempo para ficar boa, a gente avisa aqui e no Instagram @darkoria.rpg.',
