@@ -1346,6 +1346,16 @@ export interface PatchNote {
 
 export const PATCH_NOTES: PatchNote[] = [
   {
+    date: '25 de dezembro de 2026',
+    title: 'Servidor com banco ligado, segurança reforçada e lobby consertado',
+    items: [
+      'Banco de dados ligado ao servidor: progresso, economia e recompensas dos jogadores agora ficam salvos de verdade, mesmo quando o servidor descansa ou reinicia.',
+      'Economia protegida no servidor, com regras novas de segurança publicadas para o save e o ranking — trapaça editando o progresso não passa.',
+      'Administração do jogo definida e funcionando para cuidar do reino e dos jogadores.',
+      'Consertado o lobby que podia abrir vazio no celular: o personagem volta a aparecer na arte oficial, com o giro por arrasto e a troca de herói funcionando.',
+    ],
+  },
+  {
     date: '24 de dezembro de 2026',
     title: 'Jogo instalável, convide e ganhe e boas-vindas ao jogador novo',
     items: [
