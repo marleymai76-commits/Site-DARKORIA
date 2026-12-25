@@ -1350,6 +1350,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '25 de dezembro de 2026',
+    title: 'Temporada 2 — O Despertar dos Céus: previsão para daqui a 6 meses',
+    items: [
+      'A Temporada 2 do DARKORIA está a caminho: nossa previsão é lançá-la completa daqui a cerca de 6 meses, em junho de 2027. É uma previsão, não uma data fechada — se precisar de mais tempo para ficar boa, a gente avisa aqui e no Instagram @darkoria.rpg.',
+      'Boa parte dela já está no jogo como prévia: o continente novo O Despertar dos Céus, com 16 territórios para explorar, chefes territoriais, NPCs, recursos e segredos escondidos. No lobby, o botão Temp. 2 mostra seu progresso — o continente abre ao concluir a Primeira Temporada (as 28 fases da campanha e a derrota de Azrak), e seus heróis, dragões, equipamentos e inventário continuam com você.',
+      'Também já estão preparados no conteúdo do jogo 30 monstros inéditos, 84 fases secundárias em três atos e novos personagens da história, como Vaelor, o Arauto do Eclipse, a Arquimaga Seraphina e a Capitã Nyssa.',
+      'Nos próximos meses vamos terminar, testar e equilibrar a Temporada 2, cuidando do desempenho no celular, para ela chegar completa e rodando bem para todo mundo. Enquanto isso, complete a Primeira Temporada e prepare seu herói e seu dragão para o Despertar dos Céus.',
+    ],
+  },
+  {
+    date: '25 de dezembro de 2026',
     title: 'Instagram oficial e página no itch.io no ar',
     items: [
       'O DARKORIA agora tem Instagram oficial: siga @darkoria.rpg para artes, bastidores e avisos rápidos — a primeira postagem já está no ar.',
