@@ -25,12 +25,14 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
     'Todos',
     'História Oficial',
     'Base do Jogo',
+    'Em Andamento',
     'Visão de Futuro',
   ];
 
   const getStatusColor = (status: WhitepaperSection['status']) => {
     if (status === 'História Oficial') return '#e2c583';
     if (status === 'Base do Jogo') return '#5ea8d4';
+    if (status === 'Em Andamento') return '#7fd08a';
     return '#9b8bb8';
   };
 
