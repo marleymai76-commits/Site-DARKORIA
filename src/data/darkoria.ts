@@ -1347,6 +1347,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '25 de dezembro de 2026',
+    title: 'Missões e evolução reorganizadas: seu herói e seu dragão sobem de verdade',
+    items: [
+      'O XP do herói agora vira nível automaticamente ao fim da partida, com patamares Novato, Veterano, Mestre e Lendário — e os atributos acompanham: vida, dano, crítico, armadura e movimento.',
+      'Os itens de evolução dos dragões que caíam no mapa e sumiam agora ficam guardados na sua bolsa, e as chances de drop ficaram mais justas.',
+      'Missões novas de caçar elites e abrir baús, com recompensas de Essência e Fragmentos Ancestrais, e um guia Como evoluir dentro da tela de Missões.',
+      'A evolução do dragão ficou em ritmo justo: Adulto, Ancestral e Lendário alcançáveis jogando, sem precisar de centenas de partidas.',
+    ],
+  },
+  {
+    date: '25 de dezembro de 2026',
     title: 'Abertura cinematográfica: a história do DARKORIA no início',
     items: [
       'Quem entra pela primeira vez agora assiste a uma abertura de 40 segundos com a história do mundo: os reinos-cidades, os cinco dragões, a ameaça de Azrak e os heróis — com câmera se movendo sobre as artes oficiais, legendas e trilha.',
