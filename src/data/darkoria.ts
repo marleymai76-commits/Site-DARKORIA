@@ -1347,6 +1347,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '25 de dezembro de 2026',
+    title: 'Dragões mais majestosos, com movimentos e efeitos de cada raça',
+    items: [
+      'Os cinco dragões ganharam corpo novo: silhueta majestosa, pescoço longo, asas maiores com dedos visíveis, escamas com relevo e núcleo de energia no peito — no palco dos ovos e na batalha.',
+      'Cada raça se move do seu jeito: Ignar pesado e ameaçador, Glacius majestoso e lento, Noxar sinuoso varrendo a cabeça, Sylvara suave como vento na floresta e Aetherion gracioso de asas altas.',
+      'Efeitos elementais ao redor de cada dragão: brasas no Ignar, flocos de gelo no Glacius, sombra roxa no Noxar, pólen na Sylvara e luz dourada no Aetherion — com explosão de partículas no rugido e no sopro. No modo economia eles desligam para o celular respirar.',
+    ],
+  },
+  {
+    date: '25 de dezembro de 2026',
     title: 'Giro 360° no lobby: veja seu herói de todos os lados',
     items: [
       'Agora o personagem gira a volta completa no lobby: arraste o dedo e veja os cinco heróis de frente, de perfil e até de costas, em 12 ângulos de arte pintada, sem parar nos lados.',
