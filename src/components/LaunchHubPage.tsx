@@ -9,7 +9,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useState } from 'react';
-import { GAME_URL } from '../data/darkoria';
+import { GAME_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, ITCH_URL } from '../data/darkoria';
 
 export type HubTab = 'noticias' | 'comunidade' | 'versoes';
 
@@ -360,6 +360,54 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
               </a>
             </div>
 
+            <div className="flex flex-col justify-between rounded-sm border border-[#c9a255]/50 bg-[#121018] p-6">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#c9a255] uppercase">
+                  Canal Ativo
+                </p>
+                <h3 className="mt-2 font-display text-xl font-semibold text-[#f5efe4]">
+                  Instagram Oficial
+                </h3>
+                <p className="mt-2 text-sm text-[#c4bcb0]">
+                  Artes, bastidores e avisos rápidos em {INSTAGRAM_HANDLE}. A primeira
+                  postagem já está no ar.
+                </p>
+              </div>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#e2c583]"
+              >
+                Seguir {INSTAGRAM_HANDLE}
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-sm border border-[#c9a255]/50 bg-[#121018] p-6">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#c9a255] uppercase">
+                  Canal Ativo
+                </p>
+                <h3 className="mt-2 font-display text-xl font-semibold text-[#f5efe4]">
+                  DARKORIA no itch.io
+                </h3>
+                <p className="mt-2 text-sm text-[#c4bcb0]">
+                  Mais um lugar oficial para conhecer e jogar o DARKORIA:
+                  darkoria.itch.io.
+                </p>
+              </div>
+              <a
+                href={ITCH_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#e2c583]"
+              >
+                Abrir no itch.io
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
             {[
               {
                 name: 'Servidor Oficial no Discord',
@@ -368,10 +416,6 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
               {
                 name: 'YouTube Oficial',
                 desc: 'Espaço reservado para trailers, prévias de chefes e diários de desenvolvimento.',
-              },
-              {
-                name: 'Instagram Oficial',
-                desc: 'Artes conceituais, bastidores e avisos rápidos de eventos.',
               },
               {
                 name: 'X (Twitter) Oficial',

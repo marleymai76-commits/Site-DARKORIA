@@ -1,6 +1,6 @@
-import { Check, ExternalLink, FileDown, Share2 } from 'lucide-react';
+import { Check, ExternalLink, FileDown, Gamepad2, Instagram, Share2 } from 'lucide-react';
 import { useState } from 'react';
-import { GAME_URL, type PageView } from '../data/darkoria';
+import { GAME_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, ITCH_URL, type PageView } from '../data/darkoria';
 function downloadWhitepaper() {
   void import('../utils/generateWhitepaperPdf').then((m) =>
     m.downloadOfficialWhitepaperPdf()
@@ -153,6 +153,26 @@ export function Footer({ onNavigate }: FooterProps) {
               >
                 Jogar DARKORIA
                 <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#c9a255]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f3e4be] uppercase transition-colors hover:bg-[#c9a255]/10"
+              >
+                <Instagram className="h-4 w-4" />
+                Instagram {INSTAGRAM_HANDLE}
+              </a>
+
+              <a
+                href={ITCH_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#c9a255]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f3e4be] uppercase transition-colors hover:bg-[#c9a255]/10"
+              >
+                <Gamepad2 className="h-4 w-4" />
+                Jogar no itch.io
               </a>
 
               <button
