@@ -1347,6 +1347,14 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '25 de dezembro de 2026',
+    title: 'Novo ícone do jogo: o dragão negro de olhos vermelhos',
+    items: [
+      'O ícone do DARKORIA na tela inicial agora é o dragão negro de olhos vermelhos com o círculo de invocação, arte cheia até a borda, sem moldura branca.',
+      'Para ver o ícone novo, remova o atalho antigo da tela inicial e instale o jogo de novo pelo navegador.',
+    ],
+  },
+  {
+    date: '25 de dezembro de 2026',
     title: 'Missões e evolução reorganizadas: seu herói e seu dragão sobem de verdade',
     items: [
       'O XP do herói agora vira nível automaticamente ao fim da partida, com patamares Novato, Veterano, Mestre e Lendário — e os atributos acompanham: vida, dano, crítico, armadura e movimento.',
