@@ -1,4 +1,7 @@
 export const GAME_URL = 'https://darkoria-rpg.vercel.app/';
+export const INSTAGRAM_URL = 'https://www.instagram.com/darkoria.rpg/';
+export const INSTAGRAM_HANDLE = '@darkoria.rpg';
+export const ITCH_URL = 'https://darkoria.itch.io/';
 
 export const HERO_KEY_ART = '/src/assets/images/hero_darkoria_dragon_1797327957640.webp';
 export const ANCIENT_WAR_ART = '/src/assets/images/scene_ancient_war_1797328457751.webp';
@@ -1345,6 +1348,15 @@ export interface PatchNote {
 }
 
 export const PATCH_NOTES: PatchNote[] = [
+  {
+    date: '25 de dezembro de 2026',
+    title: 'Instagram oficial e página no itch.io no ar',
+    items: [
+      'O DARKORIA agora tem Instagram oficial: siga @darkoria.rpg para artes, bastidores e avisos rápidos — a primeira postagem já está no ar.',
+      'Também estamos no itch.io: darkoria.itch.io, mais um lugar para conhecer e jogar o DARKORIA.',
+      'Os links oficiais do Instagram e do itch.io estão no rodapé deste site e na página Comunidade Oficial.',
+    ],
+  },
   {
     date: '25 de dezembro de 2026',
     title: 'XP não zera mais ao atravessar portal',
