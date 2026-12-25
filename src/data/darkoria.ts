@@ -138,7 +138,7 @@ export interface WhitepaperSection {
   id: string;
   number: string;
   title: string;
-  status: 'História Oficial' | 'Base do Jogo' | 'Visão de Futuro';
+  status: 'História Oficial' | 'Base do Jogo' | 'Em Andamento' | 'Visão de Futuro';
   lead: string;
   paragraphs: string[];
   bullets?: string[];
@@ -1274,6 +1274,26 @@ export const WHITEPAPER_SECTIONS: WhitepaperSection[] = [
       'Publicação de novas edições revisadas deste Whitepaper à medida que o jogo evoluir.',
     ],
   },
+  {
+    id: 'temporada-2',
+    number: '15',
+    title: 'Temporada 2 — O Despertar dos Céus (em andamento)',
+    status: 'Em Andamento',
+    lead: 'A segunda temporada de DARKORIA já está em andamento, com lançamento previsto para julho de 2027.',
+    paragraphs: [
+      'A Temporada 2, O Despertar dos Céus, é a próxima grande expansão do jogo e já está em andamento. O lançamento completo está previsto para julho de 2027. É uma previsão, não uma data fechada: se o conteúdo precisar de mais tempo para ficar bom, o aviso sai neste site e no Instagram @darkoria.rpg.',
+      'Boa parte da Temporada 2 já está no jogo como prévia. O continente novo O Despertar dos Céus tem 16 territórios para explorar, com chefes territoriais, NPCs, recursos e segredos escondidos. No lobby, o botão Temp. 2 mostra o progresso do jogador: o continente abre ao concluir a Primeira Temporada (as 28 fases da campanha e a derrota de Azrak), e heróis, dragões, equipamentos e inventário continuam com o jogador.',
+      'Também já estão preparados no conteúdo do jogo 30 monstros inéditos, 84 fases secundárias em três atos e novos personagens da história, como Vaelor, o Arauto do Eclipse, a Arquimaga Seraphina e a Capitã Nyssa.',
+      'Até o lançamento, o trabalho é ligar esse conteúdo à jogabilidade, testar e equilibrar monstros, fases, chefes e recompensas, cuidando do desempenho em celulares fracos para a temporada chegar completa e rodando bem para todo mundo. Enquanto isso, quem completar a Primeira Temporada já pode conhecer a prévia do novo continente e preparar herói e dragão para o Despertar dos Céus.',
+    ],
+    bullets: [
+      'Lançamento previsto: julho de 2027 (previsão, não data fechada).',
+      'Já no jogo: continente O Despertar dos Céus, com 16 territórios, chefes territoriais, NPCs, recursos e segredos.',
+      'Já no jogo: botão Temp. 2 no lobby, mostrando o progresso para abrir o novo continente.',
+      'Preparado no conteúdo: 30 monstros inéditos, 84 fases secundárias em três atos e novos personagens da história.',
+      'Em andamento até o lançamento: ligar, testar e equilibrar o conteúdo, com atenção ao desempenho em celular fraco.',
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -1359,9 +1379,9 @@ export const PATCH_NOTES: PatchNote[] = [
   },
   {
     date: '25 de dezembro de 2026',
-    title: 'Temporada 2 — O Despertar dos Céus: previsão para daqui a 6 meses',
+    title: 'Temporada 2 — O Despertar dos Céus: lançamento previsto para julho de 2027',
     items: [
-      'A Temporada 2 do DARKORIA está a caminho: nossa previsão é lançá-la completa daqui a cerca de 6 meses, em junho de 2027. É uma previsão, não uma data fechada — se precisar de mais tempo para ficar boa, a gente avisa aqui e no Instagram @darkoria.rpg.',
+      'A Temporada 2 do DARKORIA já está em andamento: nossa previsão é lançá-la completa em julho de 2027. É uma previsão, não uma data fechada — se precisar de mais tempo para ficar boa, a gente avisa aqui e no Instagram @darkoria.rpg. Os detalhes estão no Whitepaper, na seção 15.',
       'Boa parte dela já está no jogo como prévia: o continente novo O Despertar dos Céus, com 16 territórios para explorar, chefes territoriais, NPCs, recursos e segredos escondidos. No lobby, o botão Temp. 2 mostra seu progresso — o continente abre ao concluir a Primeira Temporada (as 28 fases da campanha e a derrota de Azrak), e seus heróis, dragões, equipamentos e inventário continuam com você.',
       'Também já estão preparados no conteúdo do jogo 30 monstros inéditos, 84 fases secundárias em três atos e novos personagens da história, como Vaelor, o Arauto do Eclipse, a Arquimaga Seraphina e a Capitã Nyssa.',
       'Nos próximos meses vamos terminar, testar e equilibrar a Temporada 2, cuidando do desempenho no celular, para ela chegar completa e rodando bem para todo mundo. Enquanto isso, complete a Primeira Temporada e prepare seu herói e seu dragão para o Despertar dos Céus.',
