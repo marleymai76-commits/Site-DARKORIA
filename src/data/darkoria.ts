@@ -1347,6 +1347,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '25 de dezembro de 2026',
+    title: 'Giro 360° no lobby: veja seu herói de todos os lados',
+    items: [
+      'Agora o personagem gira a volta completa no lobby: arraste o dedo e veja os cinco heróis de frente, de perfil e até de costas, em 12 ângulos de arte pintada, sem parar nos lados.',
+      'O giro ficou mais suave, com inércia ao soltar o dedo; se ficar parado fora da frente, o herói volta sozinho para a arte oficial.',
+      'Tudo na mesma arte oficial do lobby — salão gótico, círculo de invocação vermelho e o dragão deitado e acordado atrás do herói.',
+    ],
+  },
+  {
+    date: '25 de dezembro de 2026',
     title: 'Servidor com banco ligado, segurança reforçada e lobby consertado',
     items: [
       'Banco de dados ligado ao servidor: progresso, economia e recompensas dos jogadores agora ficam salvos de verdade, mesmo quando o servidor descansa ou reinicia.',
