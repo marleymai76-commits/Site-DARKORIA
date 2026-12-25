@@ -1347,6 +1347,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '25 de dezembro de 2026',
+    title: 'Chefes mais fortes: lutas mais longas e recompensas maiores',
+    items: [
+      'Os chefes ficaram mais fortes e a luta dura mais: o alvo é uma batalha de 48 a 80 segundos, com a força do chefe escalando conforme o seu poder.',
+      'O dano dos chefes subiu 20%, com limite para a luta continuar justa, e as recompensas por vencer ficaram maiores.',
+      'O Chefe Mundial também foi reforçado: agora ele tem de 60 mil a 74 mil de HP — prepare-se bem antes de encarar.',
+    ],
+  },
+  {
+    date: '25 de dezembro de 2026',
     title: 'Giro 360° no lobby: veja seu herói de todos os lados',
     items: [
       'Agora o personagem gira a volta completa no lobby: arraste o dedo e veja os cinco heróis de frente, de perfil e até de costas, em 12 ângulos de arte pintada, sem parar nos lados.',
