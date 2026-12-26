@@ -1370,6 +1370,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Aetherion premium: asas batendo, brilho dourado e poderes que só ele tem',
+    items: [
+      'Todos os dragões agora batem as asas de verdade na batalha e no mundo aberto — parado, voando e montado. O Aetherion, dragão mítico e premium, bate mais amplo e mais rápido que os outros.',
+      'Brilho dourado de verdade: aura, partículas luminosas e luz própria acompanham o Aetherion, até no preset econômico do celular fraco. Auréola solar sempre visível.',
+      'Poderes próprios que nenhum outro dragão tem: Sopro de Luz Dourada pela boca em cone à frente e Chuva de Lanças Solares sobre os inimigos próximos, além das habilidades dele já conhecidas.',
+      'Bem mais forte para destruir tudo: dano, crítico e velocidade de voo bem acima dos outros quatro dragões. É a recompensa de quem conquistou o mais difícil: nível 25, 3 outros dragões despertados e 14 dias para chocar.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Parado no enxame agora é perigoso — e dragão adulto bem maior que o herói',
     items: [
       'Quem fica parado sem dar nenhum comando no meio dos inimigos não está mais seguro: depois de um aviso “MEXA-SE!”, o dano do enxame cresce, a regeneração pausa e o combate automático para — ficar parado cercado derruba em segundos. Quem joga, se mexe e esquiva não sente nada: qualquer comando zera a pressão na hora.',
