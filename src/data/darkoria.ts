@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Mapas corrigidos: cogumelos de verdade e piso sem veios exagerados',
+    items: [
+      'Na primeira versão dos mapas novos, as manchas do chão e os cogumelos ficaram grandes demais, parecendo discos roxos espalhados pela arena. Corrigimos: agora os cogumelos são pequenos, com caule visível e chapéu arredondado, em cachos nas bordas e perto dos obstáculos.',
+      'As manchas de musgo viraram montinhos baixos com a cor misturada à pedra, as lajes ficaram menores e mais escuras, e as fissuras luminosas do piso ficaram finas e discretas, sem faixas claras exageradas.',
+      'A correção também deixa o jogo mais leve em celular fraco, com menos objetos decorativos no preset econômico.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Mapas novos: pátio calçado, escadas e cores vivas por região',
     items: [
       'As arenas de batalha e o mundo aberto ganharam o estilo das prévias aprovadas: piso de pedra desenhado com lajes grandes e juntas visíveis, caminhos e anel calçado ao redor do selo central.',
