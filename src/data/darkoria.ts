@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Mapas com centro limpo: sem discos no chão nem cogumelos gigantes',
+    items: [
+      'Segunda correção visual dos mapas, a partir da foto de um jogador: os discos roxos e rosas que pareciam tampas no chão saíram do meio da arena. Agora o centro fica limpo e legível para lutar, e o enfeite fica nas bordas, como nas prévias aprovadas.',
+      'Os cogumelos ficaram pequenos e só nas bordas; o cogumelo gigante das regiões também encolheu e foi afastado do centro. As lajes do piso ficaram retangulares, só nos caminhos e no anel, com juntas suaves e sem veios brancos pelo chão.',
+      'As urnas ganharam cor de pedra e dourado discreto. A correção deixa o jogo ainda mais leve em celular fraco, com menos objetos decorativos.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Mapas corrigidos: cogumelos de verdade e piso sem veios exagerados',
     items: [
       'Na primeira versão dos mapas novos, as manchas do chão e os cogumelos ficaram grandes demais, parecendo discos roxos espalhados pela arena. Corrigimos: agora os cogumelos são pequenos, com caule visível e chapéu arredondado, em cachos nas bordas e perto dos obstáculos.',
