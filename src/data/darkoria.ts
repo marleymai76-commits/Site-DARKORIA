@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Obelisco Zaap modernizado: pedra alta, runas e feixe de luz',
+    items: [
+      'O portal Zaap deixou de ser um anel brilhante flutuando com um cone embaixo. Agora é um obelisco de verdade: base em degraus de pedra com filete dourado, fuste alto e pontudo com ponta dourada, runas brilhantes descendo pelas faces e um cristal flutuando no topo.',
+      'Um anel de energia gira ao redor do obelisco e um feixe de luz sobe para o céu, para enxergar o portal de longe. Vale para todos os Zaaps, na Temporada 1 e na Temporada 2 — o nome do portal flutua acima do cristal.',
+      'A base do obelisco agora barra a passagem, sem bloquear o uso: encoste e toque em Viajar (Zaap) como antes. Em celular fraco, o preset econômico reduz os efeitos.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Mercado com cara de mercado, parede que barra e NPCs com corpo',
     items: [
       'O Mercado Central da Capital Ancestral ganhou barracas de verdade: duas fileiras frente a frente com toldo listrado inclinado, balcão, caixas, barris, mercadorias coloridas, lampião, bandeira e bandeirinhas no corredor, ao redor da Mercadora Seraphina. Os demais mercadores da Temporada 2 e o Mercador Eldrin, na Bastilha, também ganharam barracas.',
