@@ -1370,6 +1370,14 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Lobby com o rosto do herói livre: progresso numa faixa no rodapé',
+    items: [
+      'A Jornada do Dragão, o Objetivo do dia e o % explorado saíram de cima do personagem: antes ficavam empilhados sob o título, na testa do herói. Agora são uma faixa compacta de uma linha no rodapé do lobby, acima dos botões de jogar.',
+      'Rosto e dragão livres no centro, em pé e deitado. Os três atalhos continuam a um toque: Jornada e exploração abrem o Diário, Objetivo abre as Missões.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'A Jornada do Dragão: ache o ovo, choque, faça crescer e voe na Temporada 2',
     items: [
       'A estratégia do DARKORIA agora está no centro do jogo: na Temporada 1 você acha um ovo de dragão, choca, cuida e ajuda o dragão a crescer; na Temporada 2, com o dragão adulto, você voa com ele e destrói seus inimigos. No lobby e no Diário, a Jornada do Dragão mostra suas 5 etapas, o % e exatamente o que falta.',
@@ -1393,7 +1401,7 @@ export const PATCH_NOTES: PatchNote[] = [
     items: [
       'Agora o jogo mostra quanto você já explorou de cada mapa: % geral e % por região da Temporada 1 e por território da Temporada 2, no botão DIÁRIO do lobby, aba Exploração.',
       'Conta só coisas únicas que não se repetem: lugares visitados, Zaaps desbloqueados, moradores conhecidos, missões de exploração, segredos descobertos e chefes territoriais derrotados. O diário mostra o que ainda falta em cada mapa, com dica sem entregar o segredo.',
-      'No lobby, abaixo do título, aparece sempre o objetivo atual com o próximo passo claro — o jogador nunca fica sem saber o que fazer. Marcos de 25%, 50%, 75% e 100% de cada mapa pagam ouro e cristais, uma vez só.',
+      'No lobby, na faixa de progresso do rodapé, aparece sempre o objetivo atual com o próximo passo claro — o jogador nunca fica sem saber o que fazer. Marcos de 25%, 50%, 75% e 100% de cada mapa pagam ouro e cristais, uma vez só.',
     ],
   },
   {
