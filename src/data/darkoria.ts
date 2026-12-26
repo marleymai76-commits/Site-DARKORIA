@@ -1369,6 +1369,17 @@ export interface PatchNote {
 
 export const PATCH_NOTES: PatchNote[] = [
   {
+    date: '27 de dezembro de 2026',
+    title: 'Skins dos heróis e dragões + Passe de Batalha com sentido',
+    items: [
+      'Chegaram as skins: 3 para cada herói e 1 para cada dragão, mudando cor, brilho e detalhe — nunca corpo, rosto nem força. Skin é só visual, sem poder.',
+      'Como ganhar jogando: some 100 pontos nos contratos do Objetivo do dia e libere Kael Magma, Lunara Gelo, Morvan Névoa, Ryker Veneno e Theron Amanhecer. As outras vêm do Passe de Batalha, incluindo skins de dragão que combinam (Ignar Magma com o Kael, Glacius Gelo com a Lunara).',
+      'Equipe na tela nova Skins, no botão da lateral do lobby: a skin aparece no lobby (arte pintada com o tingimento dela), no perfil, na batalha, no mundo aberto e no dragão companheiro.',
+      'Passe com sentido: os contratos do Objetivo do dia agora também dão XP do passe, sem trabalho extra. A trilha grátis tem ouro, cristais, material, cuidado do ovo -12h e skins; a premium tem skins combinando, emote, título e, no nível 30, o conjunto raro Soberano da Temporada 1, que não volta na próxima temporada.',
+      'Sem compra real e sem caixa de sorte: o passe premium é desbloqueado com cristais ganhos jogando (loja com dinheiro real: em breve), e cada nível mostra exatamente o prêmio.',
+    ],
+  },
+  {
     date: '26 de dezembro de 2026',
     title: 'Celular fraco mais leve: resolução que cai de verdade quando o jogo pesa',
     items: [
