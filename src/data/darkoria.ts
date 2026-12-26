@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Monstros bem mais fortes — e recompensa maior',
+    items: [
+      'Os monstros comuns e os elites ficaram bem mais fortes: muito mais vida, mais dano e um pouco mais de velocidade. A força escala com o poder do seu herói, então conta forte não derrete mais a horda — e quem está começando no nível 1 continua conseguindo jogar.',
+      'O elite (brilho azul) ganhou um degrau extra de força. O dano por golpe tem teto, para ninguém morrer de um golpe só no meio do enxame.',
+      'A recompensa acompanha: XP e moedas dos monstros aumentaram. Os chefes continuam com a luta longa de antes.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Perfil e Heróis com arte pintada: sem modelo 3D feio na vitrine',
     items: [
       'A tela Perfil do Caçador e a tela de Heróis mostravam o modelo 3D procedural, de blocos, que não se parecia com a arte oficial. Agora a vitrine usa a mesma arte pintada do lobby, com o herói no círculo de invocação e o dragão negro atrás.',
