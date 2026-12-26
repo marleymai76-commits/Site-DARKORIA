@@ -1370,6 +1370,23 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Temporada 2 em andamento: monstros inéditos e personagens novos no continente',
+    items: [
+      'Começamos a ligar a Temporada 2 — O Despertar dos Céus (lançamento previsto para julho de 2027). Os monstros inéditos do novo continente agora aparecem de verdade nos territórios: Salamandra de Basalto, Colosso de Escória, Águia da Tempestade Alta, Grifo dos Penhascos e outros, cada um com nome, cor do seu elemento e força própria — os lendários são raros, grandes e valem muito XP.',
+      'Os personagens novos também entraram no mundo: Lorde Valen na Capital Ancestral, Arquimaga Seraphina, Marechal Korgath, Anciã Lyra, Capitã Nyssa e Vaelor, o Arauto do Eclipse, estão nos seus territórios para conversar.',
+      'Para entrar no continente, conclua a Primeira Temporada (28 fases e a derrota de Azrak) e toque em Temp. 2 no lobby. Suas 84 fases secundárias seguem em preparação.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
+    title: 'Monstros bem mais fortes, recompensas maiores',
+    items: [
+      'Os monstros comuns e elites ficaram bem mais fortes: mais vida, mais dano e um pouco mais de velocidade, escalando com o poder da sua conta. Quem está começando continua conseguindo jogar, e nenhum golpe sozinho derruba você.',
+      'A recompensa acompanha: mais XP e mais moedas por monstro derrotado.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Perfil e Heróis com arte pintada: sem modelo 3D feio na vitrine',
     items: [
       'A tela Perfil do Caçador e a tela de Heróis mostravam o modelo 3D procedural, de blocos, que não se parecia com a arte oficial. Agora a vitrine usa a mesma arte pintada do lobby, com o herói no círculo de invocação e o dragão negro atrás.',
