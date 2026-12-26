@@ -1370,6 +1370,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Auditoria fechada: monstros da Temporada 2 no lugar certo e 84 fases jogáveis',
+    items: [
+      'Os 30 monstros inéditos da Temporada 2 agora vivem no território do seu tema e nível: lobo e sentinela de gelo nas Cristas de Kryonis, salamandra e colosso de fogo no Abismo do Magma, espectro e sanguessuga no Pântano — dois por território de combate, nenhum na Capital segura.',
+      'O chefe territorial não persegue mais quem acabou de chegar pelo teleporte: os chefes nascem longe do obelisco Zaap e a chegada é área segura.',
+      'XP bônus não some mais ao atravessar portal: o XP acumulado acima do limite, a escolha de evolução aberta e o XP/ouro ainda no chão atravessam com você, sem duplicar.',
+      'As 84 fases secundárias da Temporada 2 ganharam rota: na Campanha, aba “Temporada 2 · 84 Fases”, com progresso, botão Continuar Temporada 2 e recompensa ao concluir cada fase.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Sem cair no login ao descer o dedo — e você volta de onde estava',
     items: [
       'Descer o dedo no jogo não atualiza mais a página: o gesto de atualizar foi bloqueado durante a partida, sem quebrar joystick, botões nem a rolagem dos menus.',
