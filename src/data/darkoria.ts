@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Mapas sem papéis brancos: calçamento de pedra, piso claro e árvores vivas',
+    items: [
+      'Terceira correção visual dos mapas, a partir da foto da cidade: as lajes soltas e claras que pareciam papéis brancos espalhados pelo chão viraram calçamento de pedra contínuo e alinhado nos caminhos, com tom médio de cada região.',
+      'O piso de todos os mapas ficou mais claro e limpo, com juntas suaves, e as árvores da cidade e das florestas ganharam verde vivo.',
+      'Tudo continua leve e instanciado, sem pesar no celular fraco.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Mapas com centro limpo: sem discos no chão nem cogumelos gigantes',
     items: [
       'Segunda correção visual dos mapas, a partir da foto de um jogador: os discos roxos e rosas que pareciam tampas no chão saíram do meio da arena. Agora o centro fica limpo e legível para lutar, e o enfeite fica nas bordas, como nas prévias aprovadas.',
