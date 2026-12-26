@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Diário de Exploração: % por mapa, objetivo atual e prêmios por marco',
+    items: [
+      'Agora o jogo mostra quanto você já explorou de cada mapa: % geral e % por região da Temporada 1 e por território da Temporada 2, no botão DIÁRIO do lobby, aba Exploração.',
+      'Conta só coisas únicas que não se repetem: lugares visitados, Zaaps desbloqueados, moradores conhecidos, missões de exploração, segredos descobertos e chefes territoriais derrotados. O diário mostra o que ainda falta em cada mapa, com dica sem entregar o segredo.',
+      'No lobby, abaixo do título, aparece sempre o objetivo atual com o próximo passo claro — o jogador nunca fica sem saber o que fazer. Marcos de 25%, 50%, 75% e 100% de cada mapa pagam ouro e cristais, uma vez só.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Tela preta se recupera sozinha e pedra não some mais de perto',
     items: [
       'Se a tela apagar no meio da luta ou depois de derrotar um chefe, o jogo percebe em menos de meio segundo e se recupera sozinho: sai do efeito de brilho, restaura câmera, luzes e fundo e, se precisar, reconstrói o cenário — sem ficar preto por segundos.',
