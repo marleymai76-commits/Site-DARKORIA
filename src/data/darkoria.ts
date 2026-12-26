@@ -1369,6 +1369,16 @@ export interface PatchNote {
 
 export const PATCH_NOTES: PatchNote[] = [
   {
+    date: '26 de dezembro de 2026',
+    title: 'Mapas novos: pátio calçado, escadas e cores vivas por região',
+    items: [
+      'As arenas de batalha e o mundo aberto ganharam o estilo das prévias aprovadas: piso de pedra desenhado com lajes grandes e juntas visíveis, caminhos e anel calçado ao redor do selo central.',
+      'Cada mapa agora tem bordas de pedra, escadas e terraços nos portões, manchas vivas de grama e musgo e objetos espalhados por bioma: cogumelos coloridos, urnas, colunas caídas, estandartes e cristais — mantendo a identidade sombria vermelho e roxo do DARKORIA.',
+      'Os props exclusivos de cada região do mundo aberto também foram refeitos: cogumelos gigantes com chapéu arredondado, urnas douradas, estandartes de guerra, samambaias, lápides, arcos em ruína e colunas com capitel e cristal.',
+      'Tudo foi feito com objetos leves e instanciados, e o preset econômico reduz os enfeites em celular fraco. Lobby, palco dos ovos, HUD e jogabilidade não mudaram.',
+    ],
+  },
+  {
     date: '25 de dezembro de 2026',
     title: 'Batalha mais leve em celular fraco',
     items: [
