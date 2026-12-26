@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Chefe fora da pedra, sem tela preta, obelisco legível e caminho de pedra',
+    items: [
+      'O chefe territorial não entra mais dentro das rochas do cenário: rochas de obsidiana, picos, cristais de gelo, árvores e obeliscos da Temporada 2 agora têm colisão no mesmo ponto do visual, para chefe, monstros e jogador — deslizando pela borda, sem travar a perseguição.',
+      'Pedra ou árvore grande entre a câmera e o jogador fica transparente, então a tela não fica preta no meio da luta. O chefe territorial também ganhou silhueta de titã, com corpo, cabeça e braços na cor do elemento, em tamanho que não engole a câmera.',
+      'O Obelisco Zaap ficou legível visto de cima, com pedra mais clara e cristal proporcional, e os caminhos da Temporada 2 ganharam calçamento de pedra de verdade, sem a faixa roxa plana.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'NPCs com corpo de personagem de verdade: sem cone nem anel gigante',
     items: [
       'O Lorde Valen e os outros NPCs deixaram de parecer um cone dourado com anel brilhante no chão. Agora têm corpo de personagem: pernas com botas, tronco com armadura e ombreiras, braços, cabeça com cabelo visível e a cor própria de cada um, na mesma altura do herói e em pé no chão, sem pedestal.',
