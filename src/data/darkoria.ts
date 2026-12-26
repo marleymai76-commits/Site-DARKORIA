@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Mercado com cara de mercado, parede que barra e NPCs com corpo',
+    items: [
+      'O Mercado Central da Capital Ancestral ganhou barracas de verdade: duas fileiras frente a frente com toldo listrado inclinado, balcão, caixas, barris, mercadorias coloridas, lampião, bandeira e bandeirinhas no corredor, ao redor da Mercadora Seraphina. Os demais mercadores da Temporada 2 e o Mercador Eldrin, na Bastilha, também ganharam barracas.',
+      'Ninguém atravessa mais construção: castelo, torres, hospedaria, farol, zigurate, obeliscos, colunas e barracas agora barram o personagem (e o voo montado), deslizando pela parede sem travar em quina.',
+      'Os NPCs das cidades ganharam corpo de personagem com cores próprias e nome flutuante — nada de cone escuro no lugar do Lorde Valen e dos outros.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Temporada 2 em andamento: monstros inéditos e personagens novos no continente',
     items: [
       'Começamos a ligar a Temporada 2 — O Despertar dos Céus (lançamento previsto para julho de 2027). Os monstros inéditos do novo continente agora aparecem de verdade nos territórios: Salamandra de Basalto, Colosso de Escória, Águia da Tempestade Alta, Grifo dos Penhascos e outros, cada um com nome, cor do seu elemento e força própria — os lendários são raros, grandes e valem muito XP.',
