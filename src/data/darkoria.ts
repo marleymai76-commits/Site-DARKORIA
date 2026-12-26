@@ -1370,6 +1370,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Asas batendo de verdade, tela limpa montado e monstros com corpo',
+    items: [
+      'Os dragões agora batem as asas de verdade no jogo: parado no chão a batida é lenta e visível, andando é média e voando/montado é forte. O Aetherion bate mais amplo que os outros.',
+      'Montado no dragão, os botões do personagem somem para a tela ficar limpa: ficam só os botões do dragão. Ao apear, os botões do personagem voltam.',
+      'Botão ATQ do dragão montado: sopro em cone à frente que destrói quem estiver no caminho, no chão e voando.',
+      'Monstros de longe não são mais cones amarelos: cada tipo aparece com corpo, cabeça, patas e cauda ou asas, nas cores do tema.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Auditoria fechada: monstros da Temporada 2 no lugar certo e 84 fases jogáveis',
     items: [
       'Os 30 monstros inéditos da Temporada 2 agora vivem no território do seu tema e nível: lobo e sentinela de gelo nas Cristas de Kryonis, salamandra e colosso de fogo no Abismo do Magma, espectro e sanguessuga no Pântano — dois por território de combate, nenhum na Capital segura.',
