@@ -1370,6 +1370,14 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Parado no enxame agora é perigoso — e dragão adulto bem maior que o herói',
+    items: [
+      'Quem fica parado sem dar nenhum comando no meio dos inimigos não está mais seguro: depois de um aviso “MEXA-SE!”, o dano do enxame cresce, a regeneração pausa e o combate automático para — ficar parado cercado derruba em segundos. Quem joga, se mexe e esquiva não sente nada: qualquer comando zera a pressão na hora.',
+      'O dragão adulto cresceu na tela de jogo: filhote pequeno, jovem médio, adulto bem maior que o herói, ancestral e lendário ainda maiores, impondo respeito na batalha e no mundo aberto, sem tampar a tela.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Presença online sem duplicar: você aparece uma vez só',
     items: [
       'A tela Multiplayer Online não lista mais o mesmo caçador duas vezes: a mesma conta em duas abas ou aparelhos, ou com uma sessão antiga ainda aberta, agora conta uma vez só na lista e no contador de conectados — vale a sessão mais recente.',
