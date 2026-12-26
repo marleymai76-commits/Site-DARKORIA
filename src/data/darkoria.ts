@@ -1370,6 +1370,14 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Presença online sem duplicar: você aparece uma vez só',
+    items: [
+      'A tela Multiplayer Online não lista mais o mesmo caçador duas vezes: a mesma conta em duas abas ou aparelhos, ou com uma sessão antiga ainda aberta, agora conta uma vez só na lista e no contador de conectados — vale a sessão mais recente.',
+      'Sessão antiga sem sinal de vida também não fica contando como online.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Lobby com o rosto do herói livre: progresso numa faixa no rodapé',
     items: [
       'A Jornada do Dragão, o Objetivo do dia e o % explorado saíram de cima do personagem: antes ficavam empilhados sob o título, na testa do herói. Agora são uma faixa compacta de uma linha no rodapé do lobby, acima dos botões de jogar.',
