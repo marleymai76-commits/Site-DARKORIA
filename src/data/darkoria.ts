@@ -1370,6 +1370,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Sem cair no login ao descer o dedo — e você volta de onde estava',
+    items: [
+      'Descer o dedo no jogo não atualiza mais a página: o gesto de atualizar foi bloqueado durante a partida, sem quebrar joystick, botões nem a rolagem dos menus.',
+      'Se a página recarregar mesmo assim, você volta de onde estava: mesmo mapa e lugar, personagem, dragão, vida e progresso da sessão — sem cair na tela de login nem no lobby.',
+      'Botão grande CONTINUAR A JORNADA no topo da campanha, levando direto para a próxima fase, sem precisar procurar.',
+      'Tela em geral mais clara: lobby e jogo com mais luz e cor, personagens e botões mais legíveis, mantendo o clima sombrio de Darkoria.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Aetherion premium: asas batendo, brilho dourado e poderes que só ele tem',
     items: [
       'Todos os dragões agora batem as asas de verdade na batalha e no mundo aberto — parado, voando e montado. O Aetherion, dragão mítico e premium, bate mais amplo e mais rápido que os outros.',
