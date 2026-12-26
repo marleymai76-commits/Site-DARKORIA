@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Perfil e Heróis com arte pintada: sem modelo 3D feio na vitrine',
+    items: [
+      'A tela Perfil do Caçador e a tela de Heróis mostravam o modelo 3D procedural, de blocos, que não se parecia com a arte oficial. Agora a vitrine usa a mesma arte pintada do lobby, com o herói no círculo de invocação e o dragão negro atrás.',
+      'Arraste para girar o herói em 360° com as artes de ângulo, ou use os botões Frente, Lado, Costas e Girar 360°. O dragão ativo aparece em arte no selo da vitrine.',
+      'O 3D continua só dentro da batalha e do mundo aberto.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Mapas sem papéis brancos: calçamento de pedra, piso claro e árvores vivas',
     items: [
       'Terceira correção visual dos mapas, a partir da foto da cidade: as lajes soltas e claras que pareciam papéis brancos espalhados pelo chão viraram calçamento de pedra contínuo e alinhado nos caminhos, com tom médio de cada região.',
