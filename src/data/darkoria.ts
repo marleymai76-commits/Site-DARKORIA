@@ -1370,6 +1370,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Celular fraco mais leve: resolução que cai de verdade quando o jogo pesa',
+    items: [
+      'Corrigida a resolução adaptativa: em celular de tela muito nítida ela não baixava de verdade e o jogo travava mesmo na resolução baixa. Agora, se o FPS cai, a resolução cai junto até o jogo respirar — e volta a subir quando há folga.',
+      'Preset econômico mais leve: menos luzes e efeitos, textura do terreno menor, menos monstros e partículas ao mesmo tempo e HUD/minimapa mais espaçados.',
+      'O Aetherion continua brilhando no celular fraco, com partículas e auréola douradas.',
+      'No celular forte, o visual continua o mesmo.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Asas batendo de verdade, tela limpa montado e monstros com corpo',
     items: [
       'Os dragões agora batem as asas de verdade no jogo: parado no chão a batida é lenta e visível, andando é média e voando/montado é forte. O Aetherion bate mais amplo que os outros.',
