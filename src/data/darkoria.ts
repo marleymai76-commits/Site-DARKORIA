@@ -1370,6 +1370,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'A Jornada do Dragão: ache o ovo, choque, faça crescer e voe na Temporada 2',
+    items: [
+      'A estratégia do DARKORIA agora está no centro do jogo: na Temporada 1 você acha um ovo de dragão, choca, cuida e ajuda o dragão a crescer; na Temporada 2, com o dragão adulto, você voa com ele e destrói seus inimigos. No lobby e no Diário, a Jornada do Dragão mostra suas 5 etapas, o % e exatamente o que falta.',
+      'Novo Objetivo do dia, no topo da tela de Missões: 3 contratos curtos das cidades por dia, barra de 100 pontos com prêmios em 40, 70 e 100, e o Baú do Dragão, que acumula recompensas enquanto você está fora (até 12h). Perder um dia não pune: amanhã chegam contratos novos.',
+      'Tempo para chocar por raça, em dias: Ignar (Raro) 1 dia, Glacius e Sylvara (Épico) 3 dias, Noxar (Lendário) 7 dias e Aetherion (Mítico) 14 dias. A contagem aparece na tela dos ovos e no Diário, cuidar do ovo todo dia acelera -12h e perder um dia não pune. Quem já tinha ovo pronto ou ritual andando não perdeu nada.',
+      'Portal usado apaga: ao atravessar um portal de travessia, ele apaga para você por 3 horas e depois reacende sozinho. O jogo avisa antes de atravessar e mostra a contagem no portal apagado — volte pelo Zaap ou por outro portal. Nunca fica sem saída.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Portais de travessia modernizados: arco de pedra, runas e vórtice',
     items: [
       'Os portais entre regiões e cidades ganharam cara de portal mágico de verdade: arco de pedra com runas brilhantes e pedra-chave, pilares com cristal flutuante e plataforma em degraus — nada de círculo escuro com seta no chão.',
