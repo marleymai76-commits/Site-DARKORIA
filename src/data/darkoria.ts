@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'NPCs com corpo de personagem de verdade: sem cone nem anel gigante',
+    items: [
+      'O Lorde Valen e os outros NPCs deixaram de parecer um cone dourado com anel brilhante no chão. Agora têm corpo de personagem: pernas com botas, tronco com armadura e ombreiras, braços, cabeça com cabelo visível e a cor própria de cada um, na mesma altura do herói e em pé no chão, sem pedestal.',
+      'O anel no chão ficou discreto, do tamanho dos pés, e o nome flutua logo acima da cabeça. Cajado com lanterna agora é só do guia; mercador leva bolsa e os demais, espada na cintura.',
+      'Vale para Valen, Seraphina, Korgath, Lyra, Nyssa, Vaelor, Eldrin e todos os NPCs das cidades, na Temporada 1 e na Temporada 2. O quadro de missões ganhou cara de quadro, com postes e painel de madeira.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Obelisco Zaap modernizado: pedra alta, runas e feixe de luz',
     items: [
       'O portal Zaap deixou de ser um anel brilhante flutuando com um cone embaixo. Agora é um obelisco de verdade: base em degraus de pedra com filete dourado, fuste alto e pontudo com ponta dourada, runas brilhantes descendo pelas faces e um cristal flutuando no topo.',
