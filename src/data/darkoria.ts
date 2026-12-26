@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Portais de travessia modernizados: arco de pedra, runas e vórtice',
+    items: [
+      'Os portais entre regiões e cidades ganharam cara de portal mágico de verdade: arco de pedra com runas brilhantes e pedra-chave, pilares com cristal flutuante e plataforma em degraus — nada de círculo escuro com seta no chão.',
+      'No meio do arco gira um vórtice de energia na cor do destino, com partículas subindo e anel rúnico girando no chão, legível de cima e de lado. O nome do destino continua flutuando acima do arco.',
+      'Vale para todos os portais da Temporada 1 e da Temporada 2, leve no celular fraco: no preset econômico, menos partículas e runas.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Diário de Exploração: % por mapa, objetivo atual e prêmios por marco',
     items: [
       'Agora o jogo mostra quanto você já explorou de cada mapa: % geral e % por região da Temporada 1 e por território da Temporada 2, no botão DIÁRIO do lobby, aba Exploração.',
