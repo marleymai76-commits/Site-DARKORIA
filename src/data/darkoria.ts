@@ -1370,6 +1370,14 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '26 de dezembro de 2026',
+    title: 'Tela preta se recupera sozinha e pedra não some mais de perto',
+    items: [
+      'Se a tela apagar no meio da luta ou depois de derrotar um chefe, o jogo percebe em menos de meio segundo e se recupera sozinho: sai do efeito de brilho, restaura câmera, luzes e fundo e, se precisar, reconstrói o cenário — sem ficar preto por segundos.',
+      'A pedra grande só fica translúcida quando está de fato entre a câmera e o jogador tampando a vista. Chegar perto ou ficar ao lado dela não faz mais a pedra sumir.',
+    ],
+  },
+  {
+    date: '26 de dezembro de 2026',
     title: 'Chefe fora da pedra, sem tela preta, obelisco legível e caminho de pedra',
     items: [
       'O chefe territorial não entra mais dentro das rochas do cenário: rochas de obsidiana, picos, cristais de gelo, árvores e obeliscos da Temporada 2 agora têm colisão no mesmo ponto do visual, para chefe, monstros e jogador — deslizando pela borda, sem travar a perseguição.',
