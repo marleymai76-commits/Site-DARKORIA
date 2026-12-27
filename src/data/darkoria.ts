@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '27 de dezembro de 2026',
+    title: 'Loja e Mercado sem bagunça: cada um com seu papel',
+    items: [
+      'A palavra Mercado agora é só do mercado entre jogadores. A tela de itens do jogo é a Loja (preço fixo em ouro/cristais) e a premium virou Loja de Cristais.',
+      'Na Loja tem botão direto para o Mercado entre jogadores, e em Profissões tem botão direto para a Loja — com a explicação de cada um no topo da tela.',
+      'Nada foi removido: comprar, vender, forja, baús, heróis e bônus diário continuam na Loja; anunciar e comprar de outros jogadores continua no Mercado, só em ouro.',
+    ],
+  },
+  {
+    date: '27 de dezembro de 2026',
     title: 'Mercado entre jogadores: anuncie, venda e compre de outros jogadores',
     items: [
       'Chegou o mercado entre jogadores em Profissões: anuncie material ou item fabricado com o seu preço em ouro, com imagem do item, e outros jogadores compram de você.',
