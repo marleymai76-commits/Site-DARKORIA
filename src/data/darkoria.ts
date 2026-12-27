@@ -1370,12 +1370,21 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '27 de dezembro de 2026',
-    title: 'Evolução destravada: Aetherion alcançável e rituais mais baratos',
+    title: 'Mercado entre jogadores: anuncie, venda e compre de outros jogadores',
     items: [
-      'O Aetherion deixou de ser inalcançável: a curva de XP da conta ficou mais justa e o nível 25 agora cabe em dezenas de partidas, não em meses.',
-      'Ouro dos rituais dos dragões cortado em cerca de 60%: 2 mil, 6 mil, 8 mil, 15 mil e 40 mil — o ritual do Aetherion caiu de 120 mil para 40 mil de ouro.',
-      'Fontes de material de evolução agora são verdadeiras: elites, mini-chefes e chefes derrubam o item com o nome certo, e o Fragmento Ancestral não some mais da partida.',
-      'Telas de Heróis e Meus Dragões mostram quantos XP faltam para o próximo nível, a barra do lobby foi corrigida e o guia Como evoluir foi atualizado.',
+      'Chegou o mercado entre jogadores em Profissões: anuncie material ou item fabricado com o seu preço em ouro, com imagem do item, e outros jogadores compram de você.',
+      'O ouro da venda entra na sua conta mesmo se você estiver offline — ao entrar, o jogo avisa o que vendeu e por quanto. Anúncio dura 7 dias; cancelar ou expirar devolve o item.',
+      'Limites diários claros nas profissões para ninguém farmar ouro infinito: 30 coletas, 20 fabricações e 3.000 de ouro por dia na venda direta, resetando à meia-noite. Vender para outro jogador não tem teto de ouro.',
+      'Estoque, anúncios e limites são conferidos no servidor: ninguém duplica item nem ouro, e você não compra o próprio anúncio.',
+    ],
+  },
+  {
+    date: '27 de dezembro de 2026',
+    title: 'Evolução destravada: herói, dragões e Aetherion alcançáveis',
+    items: [
+      'A curva de XP da conta ficou justa: chegar ao nível 25 para o ritual do Aetherion agora cabe em dezenas de partidas, não em meses.',
+      'Ouro dos rituais dos dragões cortado em cerca de 60% (Aetherion de 120 mil para 40 mil) e as fontes dos materiais agora dizem a verdade: elites, mini-chefes e chefes.',
+      'Heróis e Meus Dragões mostram quantos XP faltam para o próximo nível; o guia Como evoluir em Missões foi corrigido e o fragmento de partida não some mais.',
     ],
   },
   {
