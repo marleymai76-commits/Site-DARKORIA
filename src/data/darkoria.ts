@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '27 de dezembro de 2026',
+    title: 'Imagens dos itens no mercado e nas profissões',
+    items: [
+      'Cada item do mercado agora tem imagem pintada dark fantasy: Lâmina Forjada, Armadura Forjada, Poção de Vida, Elixir do Dragão, Manto do Caçador e Sela de Dragão.',
+      'Os materiais também ganharam imagem: Minério Sombrio, Erva Lunar e Couro de Dragão, ao lado da quantidade que você tem.',
+      'Abra Profissões no lobby para ver os itens, fabricar e vender por ouro do jogo.',
+    ],
+  },
+  {
+    date: '27 de dezembro de 2026',
     title: 'Profissões e Mercado: ferreiro, alquimista e caçador',
     items: [
       'Chegaram as profissões: botão Profissões no lobby. Colete material, fabrique e venda no mercado por ouro do jogo.',
