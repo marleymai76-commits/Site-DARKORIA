@@ -1370,6 +1370,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '27 de dezembro de 2026',
+    title: 'Evolução destravada: Aetherion alcançável e rituais mais baratos',
+    items: [
+      'O Aetherion deixou de ser inalcançável: a curva de XP da conta ficou mais justa e o nível 25 agora cabe em dezenas de partidas, não em meses.',
+      'Ouro dos rituais dos dragões cortado em cerca de 60%: 2 mil, 6 mil, 8 mil, 15 mil e 40 mil — o ritual do Aetherion caiu de 120 mil para 40 mil de ouro.',
+      'Fontes de material de evolução agora são verdadeiras: elites, mini-chefes e chefes derrubam o item com o nome certo, e o Fragmento Ancestral não some mais da partida.',
+      'Telas de Heróis e Meus Dragões mostram quantos XP faltam para o próximo nível, a barra do lobby foi corrigida e o guia Como evoluir foi atualizado.',
+    ],
+  },
+  {
+    date: '27 de dezembro de 2026',
     title: 'Auditoria de uso: tudo que entrou, agora é usado de verdade',
     items: [
       'Profissões entraram no Objetivo do dia: contrato de oficina/feira na rotação diária — coletar, fabricar, usar ou vender avança pontos, XP do Passe e skins.',
