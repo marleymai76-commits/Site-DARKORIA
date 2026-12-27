@@ -1370,6 +1370,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '27 de dezembro de 2026',
+    title: 'Pipeline profissional 3D: auditoria e DARKORIA 3D Studio',
+    items: [
+      'Auditoria completa dos personagens e dragões 3D atuais: medimos os 26 modelos reais do jogo (formato, texturas, animações e desempenho no Android).',
+      'Novo padrão obrigatório dark fantasy realista: proibido visual de blocos; modelo novo só entra com anatomia realista, materiais PBR, skinning de verdade e todas as animações (incluindo esquiva do herói e rugido do dragão).',
+      'Painel 3D Studio para a equipe: importar modelo, girar e inspecionar por todos os lados, testar animações, comparar versões e aprovar ou reprovar com histórico — sem tocar em contas, progresso ou inventário.',
+      'Correção de modelos que às vezes não apareciam na primeira cena do jogo.',
+    ],
+  },
+  {
+    date: '27 de dezembro de 2026',
     title: 'Skins dos heróis e dragões + Passe de Batalha com sentido',
     items: [
       'Chegaram as skins: 3 para cada herói e 1 para cada dragão, mudando cor, brilho e detalhe — nunca corpo, rosto nem força. Skin é só visual, sem poder.',
