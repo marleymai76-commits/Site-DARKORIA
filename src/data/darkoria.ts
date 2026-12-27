@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '27 de dezembro de 2026',
+    title: 'Auditoria de uso: tudo que entrou, agora é usado de verdade',
+    items: [
+      'Profissões entraram no Objetivo do dia: contrato de oficina/feira na rotação diária — coletar, fabricar, usar ou vender avança pontos, XP do Passe e skins.',
+      'Item fabricado tem uso real: lâmina, armadura, manto e sela viram equipamento na mochila para equipar; poção e elixir são consumidos e dão XP da conta. Vender no mercado continua.',
+      'Lobby com o celular deitado: a lateral de botões não corta mais Missões e Campanha — agora rola e todos ficam alcançáveis.',
+    ],
+  },
+  {
+    date: '27 de dezembro de 2026',
     title: 'Imagens dos itens no mercado e nas profissões',
     items: [
       'Cada item do mercado agora tem imagem pintada dark fantasy: Lâmina Forjada, Armadura Forjada, Poção de Vida, Elixir do Dragão, Manto do Caçador e Sela de Dragão.',
