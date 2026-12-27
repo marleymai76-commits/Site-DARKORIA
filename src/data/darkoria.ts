@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '27 de dezembro de 2026',
+    title: 'Profissões e Mercado: ferreiro, alquimista e caçador',
+    items: [
+      'Chegaram as profissões: botão Profissões no lobby. Colete material, fabrique e venda no mercado por ouro do jogo.',
+      'Ferreiro minera e forja lâmina e armadura; Alquimista colhe ervas e faz poção e elixir do dragão; Caçador junta couro e fabrica manto e sela de dragão.',
+      'Cada profissão sobe de nível com XP de coletar e fabricar, liberando receitas melhores que vendem por mais ouro.',
+    ],
+  },
+  {
+    date: '27 de dezembro de 2026',
     title: 'Pipeline profissional 3D: auditoria e DARKORIA 3D Studio',
     items: [
       'Auditoria completa dos personagens e dragões 3D atuais: medimos os 26 modelos reais do jogo (formato, texturas, animações e desempenho no Android).',
