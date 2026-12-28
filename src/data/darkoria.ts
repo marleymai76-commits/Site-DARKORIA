@@ -1379,6 +1379,26 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Cada item com a arte certa e Conquistas viram O Relicário',
+    items: [
+      'Corrigido: Adagas Gêmeas do Véu e Arco Élfico das Névoas mostravam imagem de espada. Agora cada item da Loja, Inventário e Mercado tem arte pintada do tipo certo: adaga, arco, cajado, montante, escudo, elmo, botas, manoplas, manto, amuleto, anel, relíquia, calças, chave, escama, essência, pedra e selo.',
+      'Conquistas modernizadas com o conceito O Relicário, criado com ajuda do Claude: cada conquista é uma medalha-relíquia com pintura central, aro de ferro, bronze, prata ou ouro, selo de cera e fita na cor da categoria.',
+      'Títulos Equipáveis viraram placa gravada com selo de cera, e as recompensas das conquistas mostram ouro e cristal pintados.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
+    title: 'Multiplayer e Ranking novos, lobby Santuário do Eclipse e mapa que reacende',
+    items: [
+      'O menu Multiplayer foi modernizado por completo: as 5 abas aparecem todas na tela, sem cortar, cada uma com sua arte pintada.',
+      'O Ranking Global ficou bonito e claro, com pódio dourado para os 3 primeiros e retrato pintado de cada caçador. Nada de lixeira para jogador comum: remover entrada é só moderação do admin.',
+      'Lobby Santuário do Eclipse, conceito criado com ajuda do Claude: halo dourado atrás do herói, botão Jogar mais quente e com brilho forte, laterais discretas com moldura dourada e no máximo 3 alertas.',
+      'Mapa da campanha novo: o mundo corrompido reacende a cada capítulo concluído, com bioma pintado por região, rota curva dourada no que já foi vencido, névoa sobre o bloqueado e medalhões no lugar das bolinhas.',
+      'Os capítulos aparecem todos sem cortar e a dificuldade ganhou selo com cor própria.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Todos os menus modernizados com arte pintada',
     items: [
       'Varredura completa: Passe, Diário, Mapas, Campanha, Multiplayer, Crônicas, Bestiário, Santuário dos Dragões, Loja, Meus Dragões, Mapa do Mundo, Mochila, Profissões, Configurações e Convite ganharam banner pintado oficial.',
