@@ -1384,6 +1384,7 @@ export const PATCH_NOTES: PatchNote[] = [
       'Corrigido: Adagas Gêmeas do Véu e Arco Élfico das Névoas mostravam imagem de espada. Agora cada item da Loja, Inventário e Mercado tem arte pintada do tipo certo: adaga, arco, cajado, montante, escudo, elmo, botas, manoplas, manto, amuleto, anel, relíquia, calças, chave, escama, essência, pedra e selo.',
       'Conquistas modernizadas com o conceito O Relicário, criado com ajuda do Claude: cada conquista é uma medalha-relíquia com pintura central, aro de ferro, bronze, prata ou ouro, selo de cera e fita na cor da categoria.',
       'Títulos Equipáveis viraram placa gravada com selo de cera, e as recompensas das conquistas mostram ouro e cristal pintados.',
+      'Lobby deitado novo, ideia do Claude: herói protagonista ocupando quase toda a altura, sem faixas largas no meio, só o JOGAR grande e colorido, título com contraste, laterais discretas, vinheta e luz de contorno — sem perder nenhuma função.',
       'Santuário da Skin corrigido: herói e dragão agora ficam em par, lado a lado na mesma cena, sem quadro flutuando no canto sobre a arte.',
       'Diário de Exploração novo: cada região da Temporada 1 e cada território da Temporada 2 com imagem pintada própria, marcos com arte de ouro e cristal, e território bloqueado em cinza com selo.',
     ],
