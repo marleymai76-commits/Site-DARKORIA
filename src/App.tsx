@@ -32,6 +32,7 @@ import {
   GAME_SYSTEMS,
   GAME_URL,
   HEROES,
+  BETA_POSTER_ART,
   HERO_KEY_ART,
   PATCH_NOTES,
   STORY_CHAPTERS,
@@ -329,6 +330,124 @@ export default function App() {
                     </button>
                   </div>
                 </motion.div>
+              </div>
+            </section>
+
+            {/* 1B. POSTER OFICIAL DA FASE BETA */}
+            <section id="fase-beta" className="border-b border-[#c9a255]/18 bg-[#09080d] py-14 sm:py-20">
+              <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <div className="overflow-hidden rounded-sm border border-[#c9a255]/30 bg-[#060508]">
+                  <SafeImage
+                    src={BETA_POSTER_ART}
+                    alt="Poster oficial: DARKORIA em fase beta até a primavera de 2027 — jogue grátis no celular"
+                    fallbackTitle="DARKORIA — Fase Beta"
+                    className="aspect-[1200/630] w-full object-cover"
+                  />
+                  <div className="flex flex-col items-start gap-4 border-t border-[#c9a255]/18 bg-[#0c0b10] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+                    <div>
+                      <p className="text-xs font-semibold tracking-[0.22em] text-[#e2c583] uppercase">
+                        Fase beta até a primavera de 2027
+                      </p>
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#d4ccbe] sm:text-base">
+                        O DARKORIA já pode ser jogado grátis no celular, sem baixar.
+                        A previsão de término da fase beta é a{' '}
+                        <strong className="text-[#f3e4be]">primavera de 2027</strong> —
+                        até lá, jogue, explore e conte o que achou.
+                      </p>
+                    </div>
+                    <a
+                      href={GAME_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583] whitespace-nowrap"
+                    >
+                      Jogar grátis
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
+                  </div>
+                  <div className="border-t border-[#c9a255]/18 bg-[#09080d] p-5 sm:p-7">
+                    <h2 className="font-display text-xl font-semibold text-[#f5efe4] sm:text-2xl">
+                      O que esperar da fase beta
+                    </h2>
+                    <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                      <div className="rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-4">
+                        <h3 className="text-sm font-semibold tracking-[0.14em] text-[#e2c583] uppercase">
+                          Possíveis erros
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
+                          Personagens, dragões, mapas ou funcionalidades podem apresentar
+                          problemas temporários enquanto o jogo é testado e ajustado.
+                        </p>
+                      </div>
+                      <div className="rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-4">
+                        <h3 className="text-sm font-semibold tracking-[0.14em] text-[#e2c583] uppercase">
+                          Atualizações
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
+                          Correções e melhorias entram em atualizações contínuas durante
+                          toda a fase beta, até a primavera de 2027.
+                        </p>
+                      </div>
+                      <div className="rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-4">
+                        <h3 className="text-sm font-semibold tracking-[0.14em] text-[#e2c583] uppercase">
+                          Progresso protegido
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
+                          Trabalhamos para proteger o progresso dos jogadores e as
+                          manutenções serão comunicadas. Ainda assim, por ser uma fase
+                          beta, não prometemos preservação absoluta em todas as situações.
+                        </p>
+                      </div>
+                      <div className="rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-4">
+                        <h3 className="text-sm font-semibold tracking-[0.14em] text-[#e2c583] uppercase">
+                          Seu feedback importa
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
+                          Achou um erro ou tem uma ideia de melhoria? Conte para a gente —
+                          o retorno dos jogadores guia as próximas correções.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => navigate({ kind: 'support' })}
+                          className="mt-4 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#c9a255]/55 bg-[#c9a255]/10 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#f3e4be] uppercase transition-colors hover:bg-[#c9a255] hover:text-[#09080c] cursor-pointer"
+                        >
+                          Relatar erro ou sugerir melhoria
+                        </button>
+                      </div>
+                    </div>
+                    <h3 className="mt-7 text-sm font-semibold tracking-[0.14em] text-[#e2c583] uppercase">
+                      Etapas da apresentação
+                    </h3>
+                    <ol className="mt-3 grid gap-3 sm:grid-cols-3">
+                      <li className="rounded-sm border border-[#c9a255]/45 bg-[#c9a255]/10 p-4">
+                        <p className="font-display text-base font-semibold text-[#f3e4be]">
+                          1. Identificação <span className="text-[#e2c583]">(atual)</span>
+                        </p>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#d4ccbe]">
+                          O jogo se apresenta em fase beta, com poster, previsão até a
+                          primavera de 2027 e canal de feedback aberto.
+                        </p>
+                      </li>
+                      <li className="rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-4">
+                        <p className="font-display text-base font-semibold text-[#f5efe4]">
+                          2. Após validação
+                        </p>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#d4ccbe]">
+                          Com os testes e correções validados, a apresentação é atualizada
+                          para a etapa seguinte.
+                        </p>
+                      </li>
+                      <li className="rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-4">
+                        <p className="font-display text-base font-semibold text-[#f5efe4]">
+                          3. Lançamento oficial
+                        </p>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#d4ccbe]">
+                          Fim da fase beta e apresentação do DARKORIA como jogo lançado.
+                        </p>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
               </div>
             </section>
 
