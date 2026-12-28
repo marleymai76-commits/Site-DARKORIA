@@ -1379,6 +1379,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Calendário de 7 dias: O Despertar do Ovo',
+    items: [
+      'Novo calendário de login de 7 dias nas Missões, acima do Objetivo do dia: cada dia um prêmio fixo, visível desde o dia 1, sem sorte e sem pagar para ficar forte.',
+      'Conta dias jogados, não consecutivos: faltar um dia não zera nem pune — você continua de onde parou, e o ovo nunca morre.',
+      'Os prêmios ajudam no cuidado do ovo e nas profissões (Ferreiro, Alquimista e Caçador), com Ampulheta Astral para acelerar a eclosão.',
+      'No dia 7, o título Guardião do Primeiro Sopro, 1.000 de ouro, 25 cristais e 2 Ampulhetas. Um resgate por dia, validado no servidor.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Nova cara do site: a luz que resta',
     items: [
       'O site ganhou a identidade “a luz que resta”: fundo quase preto azulado, texto cor de osso, âmbar de brasa nos botões, violeta para a magia, névoa e brasas leves no topo e o símbolo do eclipse rachado.',
