@@ -17,7 +17,7 @@ export function HeroDetailPage({ hero, onBack, onSelectHero }: HeroDetailPagePro
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-[#ebe6dc]/20 px-4 py-2 text-xs font-medium tracking-[0.12em] text-[#ebe6dc] uppercase transition-colors hover:border-[#c9a255] hover:text-[#f3e4be] cursor-pointer"
+        className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-[#ece5d8]/20 px-4 py-2 text-xs font-medium tracking-[0.12em] text-[#ece5d8] uppercase transition-colors hover:border-[#e08a2e] hover:text-[#f6d9a8] cursor-pointer"
       >
         <ArrowLeft className="h-4 w-4" />
         Voltar à galeria
@@ -25,8 +25,8 @@ export function HeroDetailPage({ hero, onBack, onSelectHero }: HeroDetailPagePro
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
         {/* Exclusive Character Portrait Column */}
-        <div className="overflow-hidden rounded-sm border border-[#c9a255]/25 bg-[#0b0a0f] lg:col-span-5">
-          <div className="aspect-[3/4] w-full overflow-hidden bg-[#060508]">
+        <div className="overflow-hidden rounded-sm border border-[#e08a2e]/25 bg-[#080b14] lg:col-span-5">
+          <div className="aspect-[3/4] w-full overflow-hidden bg-[#05070d]">
             <SafeImage
               src={hero.image}
               alt={`${hero.name} — ${hero.title}`}
@@ -36,14 +36,14 @@ export function HeroDetailPage({ hero, onBack, onSelectHero }: HeroDetailPagePro
               className="h-full w-full object-cover object-top"
             />
           </div>
-          <div className="border-t border-[#c9a255]/15 bg-[#0f0d14] p-5 text-xs leading-relaxed text-[#a8a092]">
+          <div className="border-t border-[#e08a2e]/15 bg-[#0f0d14] p-5 text-xs leading-relaxed text-[#a8a092]">
             {hero.canonNote}
           </div>
         </div>
 
         {/* Lore & Kit Column */}
         <div className="space-y-10 lg:col-span-7">
-          <header className="border-b border-[#ebe6dc]/10 pb-8">
+          <header className="border-b border-[#ece5d8]/10 pb-8">
             <p
               className="text-xs font-semibold tracking-[0.2em] uppercase"
               style={{ color: hero.accentHex }}
@@ -53,30 +53,30 @@ export function HeroDetailPage({ hero, onBack, onSelectHero }: HeroDetailPagePro
             <h1 className="mt-3 font-display text-4xl font-semibold tracking-[0.12em] text-[#f5efe4] sm:text-5xl">
               {hero.name}
             </h1>
-            <p className="mt-2 font-display text-xl text-[#e2c583]">{hero.title}</p>
+            <p className="mt-2 font-display text-xl text-[#f2b25c]">{hero.title}</p>
             <p className="mt-4 text-base leading-relaxed text-[#d4cdc0]">
               {hero.shortSummary}
             </p>
           </header>
 
           <section>
-            <h2 className="font-display text-2xl font-semibold text-[#f3e4be]">
+            <h2 className="font-display text-2xl font-semibold text-[#f6d9a8]">
               História e Origem
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#ccc4b6]">{hero.story}</p>
           </section>
 
           <section className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <div className="rounded-sm border border-[#ebe6dc]/10 bg-[#0d0c12] p-5">
-              <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-[#e2c583] uppercase">
+            <div className="rounded-sm border border-[#ece5d8]/10 bg-[#0b101c] p-5">
+              <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-[#f2b25c] uppercase">
                 Personalidade
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#c2baab]">
                 {hero.personality}
               </p>
             </div>
-            <div className="rounded-sm border border-[#ebe6dc]/10 bg-[#0d0c12] p-5">
-              <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-[#e2c583] uppercase">
+            <div className="rounded-sm border border-[#ece5d8]/10 bg-[#0b101c] p-5">
+              <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-[#f2b25c] uppercase">
                 Ligação com os Dragões
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#c2baab]">
@@ -86,14 +86,14 @@ export function HeroDetailPage({ hero, onBack, onSelectHero }: HeroDetailPagePro
           </section>
 
           <section>
-            <h2 className="font-display text-2xl font-semibold text-[#f3e4be]">
+            <h2 className="font-display text-2xl font-semibold text-[#f6d9a8]">
               Habilidades
             </h2>
             <div className="mt-4 space-y-4">
               {hero.abilities.map((ab) => (
                 <div
                   key={ab.name}
-                  className="rounded-sm border border-[#ebe6dc]/10 bg-[#0d0c12] p-5"
+                  className="rounded-sm border border-[#ece5d8]/10 bg-[#0b101c] p-5"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="font-display text-lg font-semibold text-[#f5efe4]">
@@ -115,10 +115,10 @@ export function HeroDetailPage({ hero, onBack, onSelectHero }: HeroDetailPagePro
           </section>
 
           <section>
-            <h2 className="font-display text-2xl font-semibold text-[#f3e4be]">
+            <h2 className="font-display text-2xl font-semibold text-[#f6d9a8]">
               Equipamentos de Referência
             </h2>
-            <ul className="mt-4 divide-y divide-[#ebe6dc]/10 rounded-sm border border-[#ebe6dc]/10 bg-[#0d0c12] px-5">
+            <ul className="mt-4 divide-y divide-[#ece5d8]/10 rounded-sm border border-[#ece5d8]/10 bg-[#0b101c] px-5">
               {hero.equipment.map((eq) => (
                 <li key={eq.slot} className="flex items-start gap-4 py-4">
                   <Shield
@@ -137,12 +137,12 @@ export function HeroDetailPage({ hero, onBack, onSelectHero }: HeroDetailPagePro
             </ul>
           </section>
 
-          <div className="flex flex-col gap-4 border-t border-[#ebe6dc]/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 border-t border-[#ece5d8]/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
             <a
               href={GAME_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c]"
             >
               Jogar com {hero.name}
               <ExternalLink className="h-3.5 w-3.5" />
@@ -151,10 +151,10 @@ export function HeroDetailPage({ hero, onBack, onSelectHero }: HeroDetailPagePro
             <button
               type="button"
               onClick={() => onSelectHero(nextHero.id)}
-              className="inline-flex min-h-[44px] items-center gap-2 text-sm text-[#d4cdc0] transition-colors hover:text-[#f3e4be] cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm text-[#d4cdc0] transition-colors hover:text-[#f6d9a8] cursor-pointer"
             >
               Próximo herói: <strong className="font-display">{nextHero.name}</strong>
-              <ArrowRight className="h-4 w-4 text-[#c9a255]" />
+              <ArrowRight className="h-4 w-4 text-[#e08a2e]" />
             </button>
           </div>
         </div>

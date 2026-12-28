@@ -216,17 +216,17 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 pb-24 sm:px-6 lg:px-8">
-      <div className="border-b border-[#c9a255]/20 pb-8">
+      <div className="border-b border-[#e08a2e]/20 pb-8">
         <button
           type="button"
           onClick={onBack}
-          className="mb-6 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#c9a255] uppercase hover:text-[#f3e4be] cursor-pointer"
+          className="mb-6 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#e08a2e] uppercase hover:text-[#f6d9a8] cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" />
           Voltar ao início
         </button>
 
-        <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
+        <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
           Lançamento Oficial · Central do Jogador
         </p>
         <h1 className="mt-2 font-display text-3xl font-semibold text-[#f5efe4] sm:text-5xl">
@@ -250,8 +250,8 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                 onClick={() => setTab(item.id)}
                 className={`inline-flex min-h-[42px] items-center gap-2 rounded-sm border px-4 py-2 text-xs font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer whitespace-nowrap ${
                   active
-                    ? 'border-[#c9a255] bg-[#c9a255] text-[#09080c]'
-                    : 'border-[#ebe6dc]/18 bg-[#0c0b10] text-[#d4cdc0] hover:border-[#c9a255]/55 hover:text-[#f3e4be]'
+                    ? 'border-[#e08a2e] bg-[#e08a2e] text-[#09080c]'
+                    : 'border-[#ece5d8]/18 bg-[#0a0e18] text-[#d4cdc0] hover:border-[#e08a2e]/55 hover:text-[#f6d9a8]'
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -283,8 +283,8 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                 onClick={() => setNewsCategory(cat)}
                 className={`min-h-[38px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   newsCategory === cat
-                    ? 'border-[#c9a255] bg-[#c9a255]/15 text-[#f3e4be]'
-                    : 'border-[#ebe6dc]/15 bg-[#0c0b10] text-[#b4ac9f] hover:border-[#c9a255]/45'
+                    ? 'border-[#e08a2e] bg-[#e08a2e]/15 text-[#f6d9a8]'
+                    : 'border-[#ece5d8]/15 bg-[#0a0e18] text-[#b4ac9f] hover:border-[#e08a2e]/45'
                 }`}
               >
                 {cat}
@@ -296,11 +296,11 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
             {visibleNews.map((post) => (
               <article
                 key={post.id}
-                className="flex flex-col justify-between rounded-sm border border-[#ebe6dc]/12 bg-[#0d0c12] p-6"
+                className="flex flex-col justify-between rounded-sm border border-[#ece5d8]/12 bg-[#0b101c] p-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 text-xs">
-                    <span className="font-medium tracking-[0.12em] text-[#c9a255] uppercase">
+                    <span className="font-medium tracking-[0.12em] text-[#e08a2e] uppercase">
                       {post.category}
                     </span>
                     <span className="text-[#9a9285]">
@@ -337,9 +337,9 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {/* Active Game Link */}
-            <div className="flex flex-col justify-between rounded-sm border border-[#c9a255]/50 bg-[#121018] p-6">
+            <div className="flex flex-col justify-between rounded-sm border border-[#e08a2e]/50 bg-[#141126] p-6">
               <div>
-                <p className="text-xs font-semibold tracking-[0.14em] text-[#c9a255] uppercase">
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#e08a2e] uppercase">
                   Canal Ativo
                 </p>
                 <h3 className="mt-2 font-display text-xl font-semibold text-[#f5efe4]">
@@ -353,16 +353,16 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                 href={GAME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#e2c583]"
+                className="mt-6 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#f2b25c]"
               >
                 Abrir jogo
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
 
-            <div className="flex flex-col justify-between rounded-sm border border-[#c9a255]/50 bg-[#121018] p-6">
+            <div className="flex flex-col justify-between rounded-sm border border-[#e08a2e]/50 bg-[#141126] p-6">
               <div>
-                <p className="text-xs font-semibold tracking-[0.14em] text-[#c9a255] uppercase">
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#e08a2e] uppercase">
                   Canal Ativo
                 </p>
                 <h3 className="mt-2 font-display text-xl font-semibold text-[#f5efe4]">
@@ -377,16 +377,16 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#e2c583]"
+                className="mt-6 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#f2b25c]"
               >
                 Seguir {INSTAGRAM_HANDLE}
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
 
-            <div className="flex flex-col justify-between rounded-sm border border-[#c9a255]/50 bg-[#121018] p-6">
+            <div className="flex flex-col justify-between rounded-sm border border-[#e08a2e]/50 bg-[#141126] p-6">
               <div>
-                <p className="text-xs font-semibold tracking-[0.14em] text-[#c9a255] uppercase">
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#e08a2e] uppercase">
                   Canal Ativo
                 </p>
                 <h3 className="mt-2 font-display text-xl font-semibold text-[#f5efe4]">
@@ -401,7 +401,7 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                 href={ITCH_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#e2c583]"
+                className="mt-6 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#f2b25c]"
               >
                 Abrir no itch.io
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -428,7 +428,7 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
             ].map((channel) => (
               <div
                 key={channel.name}
-                className="flex flex-col justify-between rounded-sm border border-[#ebe6dc]/12 bg-[#0d0c12] p-6"
+                className="flex flex-col justify-between rounded-sm border border-[#ece5d8]/12 bg-[#0b101c] p-6"
               >
                 <div>
                   <p className="text-xs font-medium tracking-[0.12em] text-[#9b9386] uppercase">
@@ -439,7 +439,7 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#b2aa9c]">{channel.desc}</p>
                 </div>
-                <p className="mt-6 border-t border-[#ebe6dc]/8 pt-3 text-xs text-[#8f877b]">
+                <p className="mt-6 border-t border-[#ece5d8]/8 pt-3 text-xs text-[#8f877b]">
                   Nenhum endereço externo foi inventado. Insira o link oficial assim que o canal
                   for criado.
                 </p>
@@ -447,8 +447,8 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
             ))}
           </div>
 
-          <div className="rounded-sm border border-[#c9a255]/20 bg-[#0d0c12] p-6">
-            <h3 className="font-display text-lg font-semibold text-[#f3e4be]">
+          <div className="rounded-sm border border-[#e08a2e]/20 bg-[#0b101c] p-6">
+            <h3 className="font-display text-lg font-semibold text-[#f6d9a8]">
               Divulgar DARKORIA
             </h3>
             <p className="mt-1.5 text-sm text-[#bdb5a7]">
@@ -459,7 +459,7 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                 href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-[#c9a255]/40 px-4 py-2 text-xs font-medium text-[#f3e4be] hover:bg-[#c9a255]/10"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-[#e08a2e]/40 px-4 py-2 text-xs font-medium text-[#f6d9a8] hover:bg-[#e08a2e]/10"
               >
                 Compartilhar no WhatsApp
               </a>
@@ -467,7 +467,7 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                 href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-[#c9a255]/40 px-4 py-2 text-xs font-medium text-[#f3e4be] hover:bg-[#c9a255]/10"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-[#e08a2e]/40 px-4 py-2 text-xs font-medium text-[#f6d9a8] hover:bg-[#e08a2e]/10"
               >
                 <Share2 className="h-3.5 w-3.5" />
                 Compartilhar no X
@@ -475,7 +475,7 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-[#ebe6dc]/20 px-4 py-2 text-xs font-medium text-[#ebe6dc] hover:border-[#c9a255] cursor-pointer"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-[#ece5d8]/20 px-4 py-2 text-xs font-medium text-[#ece5d8] hover:border-[#e08a2e] cursor-pointer"
               >
                 {copied ? <Check className="h-3.5 w-3.5 text-[#4d9b6f]" /> : null}
                 {copied ? 'Link copiado' : 'Copiar endereço oficial'}
@@ -492,11 +492,11 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
             {PATCH_RELEASES.map((rel) => (
               <article
                 key={rel.version}
-                className="rounded-sm border border-[#ebe6dc]/12 bg-[#0d0c12] p-6 sm:p-7"
+                className="rounded-sm border border-[#ece5d8]/12 bg-[#0b101c] p-6 sm:p-7"
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#ebe6dc]/10 pb-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#ece5d8]/10 pb-4">
                   <div>
-                    <span className="font-mono text-xs font-semibold text-[#c9a255] tabular-nums">
+                    <span className="font-mono text-xs font-semibold text-[#e08a2e] tabular-nums">
                       {rel.version}
                     </span>
                     <h2 className="mt-1 font-display text-2xl font-semibold text-[#f5efe4]">
@@ -510,13 +510,13 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
 
                 <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3 text-sm">
                   <div>
-                    <h3 className="font-display text-xs font-semibold tracking-[0.14em] text-[#e2c583] uppercase">
+                    <h3 className="font-display text-xs font-semibold tracking-[0.14em] text-[#f2b25c] uppercase">
                       Novidades
                     </h3>
                     <ul className="mt-2.5 space-y-2 text-[#c4bcb0]">
                       {rel.novidades.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#c9a255]" />
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#e08a2e]" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -553,15 +553,15 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
             ))}
           </div>
 
-          <div className="rounded-sm border border-[#c9a255]/25 bg-[#121018] p-6 sm:p-7">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#e2c583] uppercase">
+          <div className="rounded-sm border border-[#e08a2e]/25 bg-[#141126] p-6 sm:p-7">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#f2b25c] uppercase">
               <Sparkles className="h-4 w-4" />
               Próximas Atualizações Planejadas
             </div>
             <ul className="mt-4 space-y-2.5 text-sm text-[#cfc7b9]">
               {UPCOMING_ROADMAP.map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#c9a255]" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#e08a2e]" />
                   <span>{item}</span>
                 </li>
               ))}

@@ -30,7 +30,7 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
   ];
 
   const getStatusColor = (status: WhitepaperSection['status']) => {
-    if (status === 'História Oficial') return '#e2c583';
+    if (status === 'História Oficial') return '#f2b25c';
     if (status === 'Base do Jogo') return '#5ea8d4';
     if (status === 'Em Andamento') return '#7fd08a';
     return '#9b8bb8';
@@ -39,17 +39,17 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 pb-24 sm:px-6 lg:px-8">
       {/* Header & Download Actions */}
-      <div className="no-print flex flex-col gap-6 border-b border-[#c9a255]/20 pb-10 lg:flex-row lg:items-end lg:justify-between">
+      <div className="no-print flex flex-col gap-6 border-b border-[#e08a2e]/20 pb-10 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <button
             type="button"
             onClick={onBack}
-            className="mb-6 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#c9a255] uppercase hover:text-[#f3e4be] cursor-pointer"
+            className="mb-6 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#e08a2e] uppercase hover:text-[#f6d9a8] cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
             Voltar ao início
           </button>
-          <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
+          <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
             Documento Oficial · Edição 2026
           </p>
           <h1 className="mt-2 font-display text-3xl font-semibold text-[#f5efe4] sm:text-5xl">
@@ -66,7 +66,7 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
           <button
             type="button"
             onClick={downloadWhitepaper}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583] cursor-pointer whitespace-nowrap"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c] cursor-pointer whitespace-nowrap"
           >
             <FileDown className="h-4 w-4" />
             Baixar PDF Oficial
@@ -74,7 +74,7 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#ebe6dc]/20 px-4 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#ebe6dc] uppercase transition-colors hover:border-[#c9a255] hover:text-[#f3e4be] cursor-pointer whitespace-nowrap"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#ece5d8]/20 px-4 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#ece5d8] uppercase transition-colors hover:border-[#e08a2e] hover:text-[#f6d9a8] cursor-pointer whitespace-nowrap"
           >
             <Printer className="h-4 w-4" />
             Imprimir
@@ -83,9 +83,9 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
       </div>
 
       {/* Filter Bar */}
-      <div className="no-print mt-8 flex flex-wrap items-center gap-2 border-b border-[#ebe6dc]/10 pb-6">
+      <div className="no-print mt-8 flex flex-wrap items-center gap-2 border-b border-[#ece5d8]/10 pb-6">
         <span className="mr-2 flex items-center gap-1.5 text-xs text-[#9c9487]">
-          <BookOpen className="h-3.5 w-3.5 text-[#c9a255]" />
+          <BookOpen className="h-3.5 w-3.5 text-[#e08a2e]" />
           Filtrar por natureza:
         </span>
         {filterOptions.map((opt) => (
@@ -95,8 +95,8 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
             onClick={() => setFilter(opt)}
             className={`min-h-[38px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
               filter === opt
-                ? 'border-[#c9a255] bg-[#c9a255]/15 text-[#f3e4be]'
-                : 'border-[#ebe6dc]/15 bg-[#0c0b10] text-[#b4ac9f] hover:border-[#c9a255]/45 hover:text-[#ebe6dc]'
+                ? 'border-[#e08a2e] bg-[#e08a2e]/15 text-[#f6d9a8]'
+                : 'border-[#ece5d8]/15 bg-[#0a0e18] text-[#b4ac9f] hover:border-[#e08a2e]/45 hover:text-[#ece5d8]'
             }`}
           >
             {opt}
@@ -108,8 +108,8 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
       <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
         {/* Sticky Table of Contents */}
         <aside className="no-print lg:col-span-3">
-          <div className="rounded-sm border border-[#ebe6dc]/10 bg-[#0b0a0f] p-5 lg:sticky lg:top-24">
-            <h2 className="font-display text-xs font-semibold tracking-[0.18em] text-[#c9a255] uppercase">
+          <div className="rounded-sm border border-[#ece5d8]/10 bg-[#080b14] p-5 lg:sticky lg:top-24">
+            <h2 className="font-display text-xs font-semibold tracking-[0.18em] text-[#e08a2e] uppercase">
               Índice do Documento
             </h2>
             <nav className="mt-4 flex flex-col gap-1" aria-label="Índice do Whitepaper">
@@ -117,7 +117,7 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
                 <a
                   key={sec.id}
                   href={`#wp-${sec.id}`}
-                  className="flex items-baseline gap-2.5 py-1.5 text-xs text-[#bcb4a6] transition-colors hover:text-[#f3e4be]"
+                  className="flex items-baseline gap-2.5 py-1.5 text-xs text-[#bcb4a6] transition-colors hover:text-[#f6d9a8]"
                 >
                   <span className="font-mono text-[#8e8578] tabular-nums">{sec.number}.</span>
                   <span>{sec.title}</span>
@@ -133,10 +133,10 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
             <section
               key={section.id}
               id={`wp-${section.id}`}
-              className="scroll-mt-24 border-b border-[#ebe6dc]/10 pb-12 last:border-b-0"
+              className="scroll-mt-24 border-b border-[#ece5d8]/10 pb-12 last:border-b-0"
             >
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                <span className="font-mono font-medium text-[#c9a255] tabular-nums">
+                <span className="font-mono font-medium text-[#e08a2e] tabular-nums">
                   {section.number}
                 </span>
                 <span aria-hidden="true" className="text-[#5c564e]">
@@ -168,7 +168,7 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
                 <ul className="mt-5 max-w-3xl space-y-2.5 text-sm leading-relaxed text-[#cbc3b5]">
                   {section.bullets.map((b) => (
                     <li key={b} className="flex items-start gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#c9a255]" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#e08a2e]" />
                       <span>{b}</span>
                     </li>
                   ))}
@@ -176,21 +176,21 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
               )}
 
               {section.table && (
-                <div className="mt-6 overflow-x-auto rounded-sm border border-[#ebe6dc]/12">
+                <div className="mt-6 overflow-x-auto rounded-sm border border-[#ece5d8]/12">
                   <table className="w-full min-w-[540px] border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#c9a255]/25 bg-[#110f17]">
+                      <tr className="border-b border-[#e08a2e]/25 bg-[#110f17]">
                         {section.table.headers.map((h) => (
                           <th
                             key={h}
-                            className="px-4 py-3 font-display text-xs font-semibold tracking-[0.12em] text-[#e2c583] uppercase"
+                            className="px-4 py-3 font-display text-xs font-semibold tracking-[0.12em] text-[#f2b25c] uppercase"
                           >
                             {h}
                           </th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#ebe6dc]/8 bg-[#0b0a0f]">
+                    <tbody className="divide-y divide-[#ece5d8]/8 bg-[#080b14]">
                       {section.table.rows.map((row, rIdx) => (
                         <tr key={rIdx}>
                           {row.map((cell, cIdx) => (

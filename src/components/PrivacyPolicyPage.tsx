@@ -13,14 +13,14 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
       <button
         type="button"
         onClick={() => onNavigate({ kind: 'home' })}
-        className="mb-8 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#c9a255] uppercase hover:text-[#f3e4be] cursor-pointer"
+        className="mb-8 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#e08a2e] uppercase hover:text-[#f6d9a8] cursor-pointer"
       >
         <ArrowLeft className="h-4 w-4" />
         Voltar ao início
       </button>
 
-      <header className="border-b border-[#c9a255]/20 pb-8">
-        <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
+      <header className="border-b border-[#e08a2e]/20 pb-8">
+        <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
           Documento Legal · Última atualização: Dezembro de 2026
         </p>
         <h1 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
@@ -35,7 +35,7 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
 
       <div className="mt-10 space-y-10 text-sm leading-relaxed text-[#ccc4b6] sm:text-base">
         <section>
-          <h2 className="font-display text-xl font-semibold text-[#f3e4be]">
+          <h2 className="font-display text-xl font-semibold text-[#f6d9a8]">
             1. Dados que podem ser utilizados
           </h2>
           <p className="mt-3">
@@ -45,7 +45,7 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
           </p>
           <ul className="mt-3 space-y-2.5 text-[#c2baab]">
             <li className="flex items-start gap-3">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#c9a255]" />
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#e08a2e]" />
               <span>
                 <strong className="text-[#f0e9dc]">Autenticação e conta:</strong> endereço de
                 e-mail, identificador de usuário ou nome de exibição usados para criar e acessar a
@@ -53,14 +53,14 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#c9a255]" />
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#e08a2e]" />
               <span>
                 <strong className="text-[#f0e9dc]">Progresso de jogo:</strong> personagens,
                 níveis, inventário, missões concluídas, conquistas e configurações salvas.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#c9a255]" />
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#e08a2e]" />
               <span>
                 <strong className="text-[#f0e9dc]">Recursos online e técnicos:</strong> registros
                 técnicos essenciais (como tipo de navegador e data/hora de acesso) necessários
@@ -70,10 +70,10 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
           </ul>
         </section>
 
-        <section className="border-t border-[#ebe6dc]/10 pt-8">
-          <div className="flex items-center gap-2 text-[#c9a255]">
+        <section className="border-t border-[#ece5d8]/10 pt-8">
+          <div className="flex items-center gap-2 text-[#e08a2e]">
             <ShieldCheck className="h-5 w-5" />
-            <h2 className="font-display text-xl font-semibold text-[#f3e4be]">
+            <h2 className="font-display text-xl font-semibold text-[#f6d9a8]">
               2. Como protegemos suas informações
             </h2>
           </div>
@@ -86,8 +86,8 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
           </p>
         </section>
 
-        <section className="border-t border-[#ebe6dc]/10 pt-8">
-          <h2 className="font-display text-xl font-semibold text-[#f3e4be]">
+        <section className="border-t border-[#ece5d8]/10 pt-8">
+          <h2 className="font-display text-xl font-semibold text-[#f6d9a8]">
             3. Tempo de armazenamento
           </h2>
           <p className="mt-3">
@@ -100,8 +100,8 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
           </p>
         </section>
 
-        <section className="border-t border-[#ebe6dc]/10 pt-8">
-          <h2 className="font-display text-xl font-semibold text-[#f3e4be]">
+        <section className="border-t border-[#ece5d8]/10 pt-8">
+          <h2 className="font-display text-xl font-semibold text-[#f6d9a8]">
             4. Como solicitar a exclusão de conta e dados
           </h2>
           <p className="mt-3">
@@ -112,15 +112,15 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
           <button
             type="button"
             onClick={() => onNavigate({ kind: 'delete-account' })}
-            className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#c9a255]/55 bg-[#c9a255]/10 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#f3e4be] uppercase transition-colors hover:bg-[#c9a255] hover:text-[#09080c] cursor-pointer"
+            className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#e08a2e]/55 bg-[#e08a2e]/10 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e] hover:text-[#09080c] cursor-pointer"
           >
             <Trash2 className="h-4 w-4" />
             Acessar página de Exclusão de Conta
           </button>
         </section>
 
-        <section className="border-t border-[#ebe6dc]/10 pt-8">
-          <h2 className="font-display text-xl font-semibold text-[#f3e4be]">
+        <section className="border-t border-[#ece5d8]/10 pt-8">
+          <h2 className="font-display text-xl font-semibold text-[#f6d9a8]">
             5. Contato para assuntos de privacidade
           </h2>
           <p className="mt-3">
@@ -129,7 +129,7 @@ export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
           </p>
           <a
             href={`mailto:${PRIVACY_EMAIL}?subject=${encodeURIComponent('Privacidade — DARKORIA')}`}
-            className="mt-3 inline-flex min-h-[44px] items-center gap-2.5 rounded-sm border border-[#ebe6dc]/18 bg-[#0d0c12] px-4 py-2.5 text-sm font-medium text-[#e2c583] transition-colors hover:border-[#c9a255]"
+            className="mt-3 inline-flex min-h-[44px] items-center gap-2.5 rounded-sm border border-[#ece5d8]/18 bg-[#0b101c] px-4 py-2.5 text-sm font-medium text-[#f2b25c] transition-colors hover:border-[#e08a2e]"
           >
             <Mail className="h-4 w-4 shrink-0" />
             {PRIVACY_EMAIL}

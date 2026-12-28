@@ -15,7 +15,7 @@ export function SafeImage({
   alt,
   className = '',
   fallbackTitle,
-  accentHex = '#c9a255',
+  accentHex = '#e08a2e',
   loading = 'lazy',
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
@@ -26,7 +26,7 @@ export function SafeImage({
   if (failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#14121a] via-[#0c0b10] to-[#060508] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#14121a] via-[#0a0e18] to-[#05070d] p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >

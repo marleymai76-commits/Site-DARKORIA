@@ -276,7 +276,7 @@ export const DRAGONS: DragonData[] = [
     name: 'NOXAR',
     title: 'O Vigia do Eclipse e das Fendas Silenciosas',
     element: 'Sombras',
-    accentHex: '#8b5fbf',
+    accentHex: '#8b5cf6',
     surfaceTint: 'rgba(139, 95, 191, 0.08)',
     image: '/src/assets/images/dragon_noxar_shadow_1797327959226.webp',
     shortSummary:
@@ -496,7 +496,7 @@ export const HEROES: HeroData[] = [
     name: 'MORVAN',
     title: 'O Cronista das Sombras',
     archetype: 'Mago · Arcano & Sombra',
-    accentHex: '#8b5fbf',
+    accentHex: '#8b5cf6',
     image: '/src/assets/images/hero_morvan_mage_1797328455692.webp',
     origin: 'Arredores da Floresta Sombria',
     shortSummary:
@@ -640,7 +640,7 @@ export const HEROES: HeroData[] = [
     name: 'THERON',
     title: 'O Bastião de Ferro',
     archetype: 'Tanque · Vanguarda Blindada',
-    accentHex: '#c9a255',
+    accentHex: '#e08a2e',
     image: '/src/assets/images/hero_theron_tank_1797340411411.webp',
     origin: 'Muralhas da Fortaleza Antiga',
     shortSummary:
@@ -764,7 +764,7 @@ export const REGIONS: RegionData[] = [
     name: 'Região de Noxar',
     dragonName: 'NOXAR',
     element: 'Sombras',
-    accentHex: '#8b5fbf',
+    accentHex: '#8b5cf6',
     climate: 'Sombrio, enevoado e marcado por eclipses recorrentes',
     narrative:
       'A cicatriz mais próxima da dimensão proibida. Catedrais quebradas erguem-se sobre o abismo enquanto a névoa violeta testa a sanidade dos exploradores.',
@@ -873,7 +873,7 @@ export const BESTIARY: BestiaryEntry[] = [
     classification: 'Chefe Supremo',
     region: 'Fenda das Sombras (Dimensão Proibida)',
     element: 'Vazio / Sombras Profanas',
-    accentHex: '#8b5fbf',
+    accentHex: '#8b5cf6',
     threatLevel: 'Extremo',
     description:
       'Antagonista supremo de Darkoria. Alimenta-se da energia vital do mundo e corrompe regiões inteiras mesmo ainda parcialmente aprisionado.',
@@ -934,7 +934,7 @@ export const BESTIARY: BestiaryEntry[] = [
     classification: 'Criatura Ancestral',
     region: 'Cidade dos Mortos',
     element: 'Sombras',
-    accentHex: '#8b5fbf',
+    accentHex: '#8b5cf6',
     threatLevel: 'Elevado',
     description:
       'Comandante espectral que ergue soldados caídos das ruínas para impedir que mortais alcancem a Fenda.',
@@ -1377,6 +1377,15 @@ export interface PatchNote {
 }
 
 export const PATCH_NOTES: PatchNote[] = [
+  {
+    date: '28 de dezembro de 2026',
+    title: 'Nova cara do site: a luz que resta',
+    items: [
+      'O site ganhou a identidade “a luz que resta”: fundo quase preto azulado, texto cor de osso, âmbar de brasa nos botões, violeta para a magia, névoa e brasas leves no topo e o símbolo do eclipse rachado.',
+      '“A última luz não vai se salvar sozinha.” — a página abre com o vídeo de 60 segundos e o botão Jogar agora, e segue na ordem: o que você faz no jogo, o mundo, os heróis, os dragões e as novidades.',
+      'Nada se perdeu: fase beta até a primavera de 2027, links oficiais, perguntas frequentes e novidades continuam no site. No fim, a chamada: “A noite já começou. Você vem?”',
+    ],
+  },
   {
     date: '28 de dezembro de 2026',
     title: 'Página inicial nova: vídeo, frase e botões grandes',

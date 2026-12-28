@@ -6,29 +6,32 @@
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #060508;
-  --color-charcoal: #0c0b10;
-  --color-surface: #131118;
-  --color-gold: #c9a255;
-  --color-gold-light: #e2c583;
+  --color-obsidian: #05070d;
+  --color-charcoal: #0a0e18;
+  --color-surface: #101625;
+  --color-gold: #e08a2e;
+  --color-bone: #ece5d8;
+  --color-ember: #e08a2e;
+  --color-magic: #8b5cf6;
+  --color-gold-light: #f2b25c;
   --color-ignar: #c43e2b;
   --color-glacius: #5ea8d4;
-  --color-noxar: #8b5fbf;
+  --color-noxar: #8b5cf6;
   --color-sylvara: #4d9b6f;
   --color-aetherion: #dfc07e;
 }
 
 @layer base {
   html {
-    background-color: #060508;
-    color: #ebe6dc;
+    background-color: #05070d;
+    color: #ece5d8;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #060508;
+    background-color: #05070d;
   }
 
   h1,
@@ -41,15 +44,15 @@
 }
 
 .hairline-gold {
-  border-color: rgba(201, 162, 85, 0.18);
+  border-color: rgba(224, 138, 46, 0.18);
 }
 
 .hairline-subtle {
-  border-color: rgba(235, 230, 220, 0.08);
+  border-color: rgba(236, 229, 216, 0.08);
 }
 
 .text-gold-gradient {
-  background: linear-gradient(180deg, #f3e4be 0%, #c9a255 58%, #987332 100%);
+  background: linear-gradient(180deg, #f6d9a8 0%, #e08a2e 58%, #a85a1d 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -57,8 +60,8 @@
 
 .hero-vignette {
   background:
-    radial-gradient(ellipse 85% 65% at 60% 35%, rgba(6, 5, 8, 0.08) 0%, rgba(6, 5, 8, 0.72) 72%, #060508 100%),
-    linear-gradient(180deg, rgba(6, 5, 8, 0.65) 0%, rgba(6, 5, 8, 0.15) 38%, rgba(6, 5, 8, 0.78) 82%, #060508 100%);
+    radial-gradient(ellipse 85% 65% at 60% 35%, rgba(5, 7, 13, 0.08) 0%, rgba(5, 7, 13, 0.72) 72%, #05070d 100%),
+    linear-gradient(180deg, rgba(5, 7, 13, 0.65) 0%, rgba(5, 7, 13, 0.15) 38%, rgba(5, 7, 13, 0.78) 82%, #05070d 100%);
 }
 
 @keyframes subtleZoom {
@@ -82,6 +85,33 @@
   .animate-ken-burns {
     animation: none;
   }
+}
+
+
+/* A luz que resta — névoa e brasas leves, só CSS, sem pesar no celular */
+.luz-nevoa {
+  position: absolute; inset: auto -10% -18% -10%; height: 46%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 70% at 22% 80%, rgba(139, 92, 246, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 75% at 78% 85%, rgba(236, 229, 216, 0.08), transparent 72%);
+  filter: blur(18px);
+  animation: luzNevoa 18s ease-in-out infinite alternate;
+}
+.luz-brasas {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
+  background-image:
+    radial-gradient(circle at 12% 78%, rgba(242,178,92,.85) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 28% 62%, rgba(224,138,46,.7) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 71% 72%, rgba(242,178,92,.75) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 86% 48%, rgba(139,92,246,.65) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 55% 86%, rgba(224,138,46,.8) 0 1.3px, transparent 2.3px);
+  animation: luzBrasas 11s ease-in-out infinite alternate;
+}
+@keyframes luzNevoa { from { transform: translate3d(-1.5%,0,0); } to { transform: translate3d(1.5%,-2%,0); } }
+@keyframes luzBrasas { from { transform: translate3d(0,6px,0); opacity:.35; } to { transform: translate3d(0,-10px,0); opacity:.6; } }
+@media (prefers-reduced-motion: reduce) {
+  .luz-nevoa, .luz-brasas { animation: none; }
 }
 
 @media print {

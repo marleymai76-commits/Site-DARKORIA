@@ -29,14 +29,14 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="no-print border-t border-[#c9a255]/18 bg-[#07060a]">
+    <footer className="no-print border-t border-[#e08a2e]/18 bg-[#07060a]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <button
               type="button"
               onClick={() => onNavigate({ kind: 'home' })}
-              className="font-display text-2xl font-semibold tracking-[0.22em] text-[#f3e4be] cursor-pointer"
+              className="font-display text-2xl font-semibold tracking-[0.22em] text-[#f6d9a8] cursor-pointer"
             >
               DARKORIA
             </button>
@@ -46,13 +46,13 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
             <p className="mt-4 text-xs leading-relaxed text-[#857e73]">
               Este portal distingue claramente o cânone oficial da narrativa, a base jogável em{' '}
-              <span className="text-[#c9a255]">darkoria-rpg.vercel.app</span> e as expansões
+              <span className="text-[#e08a2e]">darkoria-rpg.vercel.app</span> e as expansões
               previstas para o futuro.
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="font-display text-sm font-semibold tracking-[0.16em] text-[#e2c583] uppercase">
+            <h3 className="font-display text-sm font-semibold tracking-[0.16em] text-[#f2b25c] uppercase">
               Navegação
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#c4bcb0]">
@@ -141,7 +141,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="font-display text-sm font-semibold tracking-[0.16em] text-[#e2c583] uppercase">
+            <h3 className="font-display text-sm font-semibold tracking-[0.16em] text-[#f2b25c] uppercase">
               Acesso e Compartilhamento
             </h3>
             <div className="mt-4 flex flex-col gap-3">
@@ -149,7 +149,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href={GAME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583]"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c]"
               >
                 Jogar DARKORIA
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -159,7 +159,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#c9a255]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f3e4be] uppercase transition-colors hover:bg-[#c9a255]/10"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#e08a2e]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e]/10"
               >
                 <Instagram className="h-4 w-4" />
                 Instagram {INSTAGRAM_HANDLE}
@@ -169,7 +169,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href={ITCH_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#c9a255]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f3e4be] uppercase transition-colors hover:bg-[#c9a255]/10"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#e08a2e]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e]/10"
               >
                 <Gamepad2 className="h-4 w-4" />
                 Jogar no itch.io
@@ -178,7 +178,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <button
                 type="button"
                 onClick={downloadWhitepaper}
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#c9a255]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f3e4be] uppercase transition-colors hover:bg-[#c9a255]/10 cursor-pointer"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#e08a2e]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e]/10 cursor-pointer"
               >
                 <FileDown className="h-4 w-4" />
                 Baixar Whitepaper (PDF)
@@ -189,7 +189,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[#ebe6dc]/15 px-3 py-1.5 text-[#c9c1b4] hover:border-[#c9a255]/50 hover:text-[#f5efe4]"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[#ece5d8]/15 px-3 py-1.5 text-[#c9c1b4] hover:border-[#e08a2e]/50 hover:text-[#f5efe4]"
                 >
                   <Share2 className="h-3.5 w-3.5" />
                   Compartilhar no X
@@ -198,14 +198,14 @@ export function Footer({ onNavigate }: FooterProps) {
                   href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[#ebe6dc]/15 px-3 py-1.5 text-[#c9c1b4] hover:border-[#c9a255]/50 hover:text-[#f5efe4]"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[#ece5d8]/15 px-3 py-1.5 text-[#c9c1b4] hover:border-[#e08a2e]/50 hover:text-[#f5efe4]"
                 >
                   WhatsApp
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[#ebe6dc]/15 px-3 py-1.5 text-[#c9c1b4] hover:border-[#c9a255]/50 hover:text-[#f5efe4] cursor-pointer"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[#ece5d8]/15 px-3 py-1.5 text-[#c9c1b4] hover:border-[#e08a2e]/50 hover:text-[#f5efe4] cursor-pointer"
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-[#4d9b6f]" /> : null}
                   {copied ? 'Link copiado' : 'Copiar link'}
@@ -215,7 +215,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[#ebe6dc]/8 pt-6 text-xs text-[#8d8579] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-[#ece5d8]/8 pt-6 text-xs text-[#8d8579] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p>© 2026 DARKORIA. Todos os direitos reservados.</p>
             <span aria-hidden="true" className="hidden text-[#504a42] sm:inline">
@@ -227,7 +227,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 e.preventDefault();
                 onNavigate({ kind: 'privacy' });
               }}
-              className="text-[#9e9689] transition-colors hover:text-[#e2c583]"
+              className="text-[#9e9689] transition-colors hover:text-[#f2b25c]"
             >
               Política de Privacidade
             </a>
@@ -240,7 +240,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 e.preventDefault();
                 onNavigate({ kind: 'terms' });
               }}
-              className="text-[#9e9689] transition-colors hover:text-[#e2c583]"
+              className="text-[#9e9689] transition-colors hover:text-[#f2b25c]"
             >
               Termos de Uso
             </a>
@@ -253,7 +253,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 e.preventDefault();
                 onNavigate({ kind: 'support' });
               }}
-              className="text-[#9e9689] transition-colors hover:text-[#e2c583]"
+              className="text-[#9e9689] transition-colors hover:text-[#f2b25c]"
             >
               Suporte
             </a>
@@ -266,7 +266,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 e.preventDefault();
                 onNavigate({ kind: 'delete-account' });
               }}
-              className="text-[#9e9689] transition-colors hover:text-[#e2c583]"
+              className="text-[#9e9689] transition-colors hover:text-[#f2b25c]"
             >
               Excluir Conta
             </a>
@@ -277,7 +277,7 @@ export function Footer({ onNavigate }: FooterProps) {
               href={GAME_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#c9a255] hover:underline"
+              className="text-[#e08a2e] hover:underline"
             >
               darkoria-rpg.vercel.app
             </a>

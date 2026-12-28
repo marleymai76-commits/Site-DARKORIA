@@ -100,9 +100,9 @@ export function TrailerReel() {
   };
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-sm border border-[#c9a255]/20 bg-zinc-950">
+    <div className="flex flex-col overflow-hidden rounded-sm border border-[#e08a2e]/20 bg-zinc-950">
       {/* Clean unobstructed image on top */}
-      <div className="relative aspect-video w-full overflow-hidden bg-[#060508]">
+      <div className="relative aspect-video w-full overflow-hidden bg-[#05070d]">
         <AnimatePresence mode="wait">
           <motion.div
             key={index}
@@ -123,8 +123,8 @@ export function TrailerReel() {
       </div>
 
       {/* Text block below image */}
-      <div className="border-t border-[#c9a255]/15 bg-zinc-950 p-5 sm:p-7 md:p-8">
-        <p className="text-xs font-medium tracking-[0.18em] text-[#e2c583] uppercase">
+      <div className="border-t border-[#e08a2e]/15 bg-zinc-950 p-5 sm:p-7 md:p-8">
+        <p className="text-xs font-medium tracking-[0.18em] text-[#f2b25c] uppercase">
           {current.chapter} <span aria-hidden="true">·</span> {current.timecode}{' '}
           <span aria-hidden="true">·</span> Trailer Oficial (Conceito)
         </p>
@@ -137,12 +137,12 @@ export function TrailerReel() {
       </div>
 
       {/* Controls bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#ebe6dc]/10 bg-[#0c0b10] px-4 py-3 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#ece5d8]/10 bg-[#0a0e18] px-4 py-3 sm:px-6">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-[#c9a255]/35 px-3.5 py-1.5 text-xs font-medium tracking-wider text-[#f3e4be] uppercase transition-colors hover:border-[#c9a255] hover:bg-[#c9a255]/10 cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-[#e08a2e]/35 px-3.5 py-1.5 text-xs font-medium tracking-wider text-[#f6d9a8] uppercase transition-colors hover:border-[#e08a2e] hover:bg-[#e08a2e]/10 cursor-pointer whitespace-nowrap shrink-0"
           >
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             {playing ? 'Pausar' : 'Reproduzir'}
@@ -152,7 +152,7 @@ export function TrailerReel() {
             type="button"
             onClick={goPrev}
             aria-label="Cena anterior"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#ebe6dc]/15 text-[#d9d2c5] transition-colors hover:border-[#c9a255]/60 hover:text-[#f3e4be] cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#ece5d8]/15 text-[#d9d2c5] transition-colors hover:border-[#e08a2e]/60 hover:text-[#f6d9a8] cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -160,7 +160,7 @@ export function TrailerReel() {
             type="button"
             onClick={goNext}
             aria-label="Próxima cena"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#ebe6dc]/15 text-[#d9d2c5] transition-colors hover:border-[#c9a255]/60 hover:text-[#f3e4be] cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#ece5d8]/15 text-[#d9d2c5] transition-colors hover:border-[#e08a2e]/60 hover:text-[#f6d9a8] cursor-pointer"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -168,9 +168,9 @@ export function TrailerReel() {
           <button
             type="button"
             onClick={() => setShowScript((prev) => !prev)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-sm border border-[#ebe6dc]/15 px-3 py-1.5 text-xs font-medium text-[#d4cdc0] transition-colors hover:border-[#c9a255]/60 hover:text-[#f3e4be] cursor-pointer whitespace-nowrap"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-sm border border-[#ece5d8]/15 px-3 py-1.5 text-xs font-medium text-[#d4cdc0] transition-colors hover:border-[#e08a2e]/60 hover:text-[#f6d9a8] cursor-pointer whitespace-nowrap"
           >
-            <FileText className="h-3.5 w-3.5 text-[#c9a255]" />
+            <FileText className="h-3.5 w-3.5 text-[#e08a2e]" />
             {showScript ? 'Ocultar roteiro' : 'Ver roteiro completo'}
           </button>
         </div>
@@ -184,8 +184,8 @@ export function TrailerReel() {
               aria-label={`Ir para ${scene.chapter}: ${scene.title}`}
               className={`h-1.5 transition-all cursor-pointer ${
                 idx === index
-                  ? 'w-8 bg-[#c9a255]'
-                  : 'w-2.5 bg-[#ebe6dc]/20 hover:bg-[#ebe6dc]/45'
+                  ? 'w-8 bg-[#e08a2e]'
+                  : 'w-2.5 bg-[#ece5d8]/20 hover:bg-[#ece5d8]/45'
               }`}
             />
           ))}
@@ -202,23 +202,23 @@ export function TrailerReel() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-[#c9a255]/15 bg-[#09080d]"
+            className="overflow-hidden border-t border-[#e08a2e]/15 bg-[#070a12]"
           >
             <div className="p-5 sm:p-7">
-              <p className="text-xs font-semibold tracking-[0.18em] text-[#c9a255] uppercase">
+              <p className="text-xs font-semibold tracking-[0.18em] text-[#e08a2e] uppercase">
                 Roteiro Cinematográfico Oficial · 7 Atos (2m05s)
               </p>
-              <div className="mt-4 divide-y divide-[#ebe6dc]/8">
+              <div className="mt-4 divide-y divide-[#ece5d8]/8">
                 {REEL_SCENES.map((scene, idx) => (
                   <button
                     key={scene.chapter}
                     type="button"
                     onClick={() => setIndex(idx)}
                     className={`flex w-full flex-col gap-1 py-3.5 text-left transition-colors sm:flex-row sm:items-start sm:gap-6 cursor-pointer ${
-                      idx === index ? 'text-[#f5efe4]' : 'text-[#bdb5a7] hover:text-[#ebe6dc]'
+                      idx === index ? 'text-[#f5efe4]' : 'text-[#bdb5a7] hover:text-[#ece5d8]'
                     }`}
                   >
-                    <span className="font-mono text-xs text-[#c9a255] tabular-nums sm:w-28 sm:shrink-0">
+                    <span className="font-mono text-xs text-[#e08a2e] tabular-nums sm:w-28 sm:shrink-0">
                       {scene.timecode}
                     </span>
                     <div className="flex-1">
