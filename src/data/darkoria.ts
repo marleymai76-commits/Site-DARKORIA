@@ -1379,6 +1379,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Telas mais claras: arte visível e texto legível',
+    items: [
+      'A Oficina do Ferreiro, a Loja, as Missões, as Profissões e o Inventário ficaram mais claros, mantendo o clima dark fantasy: fundo um tom acima e texto fácil de ler no celular.',
+      'A imagem de cada item ganhou halo de luz e brilho — espada, armadura, poção e materiais aparecem de verdade, sem sumir no fundo escuro.',
+      'Na oficina, a arte de cada receita ficou maior e a descrição legível, para escolher o que forjar sem forçar a vista.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Skins renovadas e coleção Juramentos Quebrados',
     items: [
       'Nenhuma skin aparece mais como ícone genérico nem retângulo colorido: na Loja e na tela de Skins, cada skin mostra a arte pintada oficial do herói ou do dragão vestindo as cores dela, com aura do tema e moldura da raridade.',
