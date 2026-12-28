@@ -1379,11 +1379,12 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
-    title: 'Cada item com a arte certa e Conquistas viram O Relicário',
+    title: 'Cada item com a arte certa, Conquistas viram O Relicário e Exploração com pintura das regiões',
     items: [
       'Corrigido: Adagas Gêmeas do Véu e Arco Élfico das Névoas mostravam imagem de espada. Agora cada item da Loja, Inventário e Mercado tem arte pintada do tipo certo: adaga, arco, cajado, montante, escudo, elmo, botas, manoplas, manto, amuleto, anel, relíquia, calças, chave, escama, essência, pedra e selo.',
       'Conquistas modernizadas com o conceito O Relicário, criado com ajuda do Claude: cada conquista é uma medalha-relíquia com pintura central, aro de ferro, bronze, prata ou ouro, selo de cera e fita na cor da categoria.',
       'Títulos Equipáveis viraram placa gravada com selo de cera, e as recompensas das conquistas mostram ouro e cristal pintados.',
+      'Diário de Exploração novo: cada região da Temporada 1 e cada território da Temporada 2 com imagem pintada própria, marcos com arte de ouro e cristal, e território bloqueado em cinza com selo.',
     ],
   },
   {
