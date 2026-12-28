@@ -1379,6 +1379,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Tela de batalha organizada em pé e deitado',
+    items: [
+      'Em pé: os botões do dragão (ATQ, habilidade, TURBO, SALTO, VOAR e APEIA) agora ficam numa grade compacta no canto inferior direito, sem amontoar no meio da tela; o botão MONTAR fica colado logo acima dos botões de ataque.',
+      'Deitado: os botões do dragão viram uma fileira só encostada embaixo, aproveitando a largura da tela e deixando o centro livre para ver a luta.',
+      'O aviso Como jogar virou um botãozinho que abre e recolhe, sem ocupar o topo; o Chat saiu do caminho do joystick nos dois sentidos e os botões ficaram maiores para o dedo, sem perder nenhum botão ou função.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Monte no dragão em qualquer lugar',
     items: [
       'Correção da montaria: masmorra, câmara fechada e santuário da campanha não bloqueiam mais o botão MONTAR, e a zona segura não força mais pouso.',
