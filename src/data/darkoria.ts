@@ -7,6 +7,7 @@ export const HERO_KEY_ART = '/src/assets/images/hero_darkoria_dragon_17973279576
 export const ANCIENT_WAR_ART = '/src/assets/images/scene_ancient_war_1797328457751.webp';
 export const AZRAK_BOSS_ART = '/src/assets/images/boss_azrak_devourer_1797328457425.webp';
 export const WORLD_ATLAS_ART = '/src/assets/images/world_darkoria_atlas_1797328457408.webp';
+export const BETA_POSTER_ART = '/src/assets/images/poster_beta_primavera_2027.svg';
 
 export type DragonId = 'ignar' | 'glacius' | 'noxar' | 'sylvara' | 'aetherion';
 export type HeroId = 'kael' | 'morvan' | 'lunara' | 'ryker' | 'theron';
@@ -1368,6 +1369,15 @@ export interface PatchNote {
 }
 
 export const PATCH_NOTES: PatchNote[] = [
+  {
+    date: '28 de dezembro de 2026',
+    title: 'DARKORIA em fase beta até a primavera de 2027',
+    items: [
+      'O jogo está em fase beta: já dá para jogar grátis no celular, sem baixar, e o progresso conquistado fica guardado na conta.',
+      'A previsão de término da fase beta é a primavera de 2027. Até lá, o jogo continua recebendo atualizações e correções a partir do retorno dos jogadores.',
+      'O poster oficial da fase beta entrou na página inicial do site, com o selo FASE BETA e a previsão até a primavera de 2027.',
+    ],
+  },
   {
     date: '28 de dezembro de 2026',
     title: 'Dragão soltando fogo pela boca — e botão MONTAR de volta',

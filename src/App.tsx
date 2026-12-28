@@ -32,6 +32,7 @@ import {
   GAME_SYSTEMS,
   GAME_URL,
   HEROES,
+  BETA_POSTER_ART,
   HERO_KEY_ART,
   PATCH_NOTES,
   STORY_CHAPTERS,
@@ -329,6 +330,42 @@ export default function App() {
                     </button>
                   </div>
                 </motion.div>
+              </div>
+            </section>
+
+            {/* 1B. POSTER OFICIAL DA FASE BETA */}
+            <section id="fase-beta" className="border-b border-[#c9a255]/18 bg-[#09080d] py-14 sm:py-20">
+              <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <div className="overflow-hidden rounded-sm border border-[#c9a255]/30 bg-[#060508]">
+                  <SafeImage
+                    src={BETA_POSTER_ART}
+                    alt="Poster oficial: DARKORIA em fase beta até a primavera de 2027 — jogue grátis no celular"
+                    fallbackTitle="DARKORIA — Fase Beta"
+                    className="aspect-[1200/630] w-full object-cover"
+                  />
+                  <div className="flex flex-col items-start gap-4 border-t border-[#c9a255]/18 bg-[#0c0b10] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+                    <div>
+                      <p className="text-xs font-semibold tracking-[0.22em] text-[#e2c583] uppercase">
+                        Fase beta até a primavera de 2027
+                      </p>
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#d4ccbe] sm:text-base">
+                        O DARKORIA já pode ser jogado grátis no celular, sem baixar.
+                        A previsão de término da fase beta é a{' '}
+                        <strong className="text-[#f3e4be]">primavera de 2027</strong> —
+                        até lá, jogue, explore e conte o que achou.
+                      </p>
+                    </div>
+                    <a
+                      href={GAME_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583] whitespace-nowrap"
+                    >
+                      Jogar grátis
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
+                  </div>
+                </div>
               </div>
             </section>
 
