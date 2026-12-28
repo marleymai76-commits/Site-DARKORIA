@@ -1379,6 +1379,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Palco 3D no lobby com a skin aplicada',
+    items: [
+      'O lobby principal agora mostra a skin aplicada: placa com o nome da skin equipada sobre a arte pintada e botão Palco 3D.',
+      'No Palco 3D, herói e dragão aparecem em 3D vestindo a skin (a do dragão em par quando houver), com giro 360 e ações de vitrine.',
+      'A arte pintada aprovada e o giro 360 do lobby continuam os mesmos — o palco abre por cima e fecha de volta para a arte.',
+      'Nas Missões, cada recompensa ganhou arte pintada própria: moedas, cristais, XP, essência e fragmentos, com baú pintado no botão Resgatar.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Telas mais claras: arte visível e texto legível',
     items: [
       'A Oficina do Ferreiro, a Loja, as Missões, as Profissões e o Inventário ficaram mais claros, mantendo o clima dark fantasy: fundo um tom acima e texto fácil de ler no celular.',
