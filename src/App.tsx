@@ -31,7 +31,13 @@ import {
   GALLERY_ITEMS,
   GAME_SYSTEMS,
   GAME_URL,
+  GAMEJOLT_URL,
   HEROES,
+  IGDB_URL,
+  INDIEDB_URL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  ITCH_URL,
   BETA_POSTER_ART,
   HERO_KEY_ART,
   PATCH_NOTES,
@@ -447,6 +453,69 @@ export default function App() {
                       </li>
                     </ol>
                   </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 1C. TAMBÉM ESTAMOS NESSES LUGARES */}
+            <section id="canais-oficiais" className="border-b border-[#c9a255]/18 bg-[#0c0b10] py-14 sm:py-20">
+              <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <p className="text-xs font-semibold tracking-[0.22em] text-[#e2c583] uppercase">
+                  Canais oficiais
+                </p>
+                <h2 className="mt-2 font-display text-2xl font-semibold text-[#f5efe4] sm:text-3xl">
+                  Também estamos nesses lugares
+                </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#d4ccbe] sm:text-base">
+                  O DARKORIA está crescendo como jogo e como marca. Siga, jogue e
+                  acompanhe a fase beta também nestes lugares:
+                </p>
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {[
+                    {
+                      name: 'Game Jolt',
+                      detail: 'Página do jogo — conheça e jogue por lá',
+                      href: GAMEJOLT_URL,
+                    },
+                    {
+                      name: 'IndieDB',
+                      detail: 'O diretório clássico dos jogos indie',
+                      href: INDIEDB_URL,
+                    },
+                    {
+                      name: 'IGDB',
+                      detail: 'O banco de dados que alimenta outros sites de jogos',
+                      href: IGDB_URL,
+                    },
+                    {
+                      name: 'itch.io',
+                      detail: 'Mais um lugar para conhecer e jogar o DARKORIA',
+                      href: ITCH_URL,
+                    },
+                    {
+                      name: `Instagram ${INSTAGRAM_HANDLE}`,
+                      detail: 'Artes, bastidores e avisos rápidos, todo dia',
+                      href: INSTAGRAM_URL,
+                    },
+                  ].map((channel) => (
+                    <a
+                      key={channel.name}
+                      href={channel.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group rounded-sm border border-[#ebe6dc]/12 bg-[#09080d] p-5 transition-colors hover:border-[#c9a255]/55"
+                    >
+                      <span className="flex items-center justify-between gap-3">
+                        <span className="font-display text-lg font-semibold text-[#f3e4be]">
+                          {channel.name}
+                        </span>
+                        <ExternalLink className="h-4 w-4 shrink-0 text-[#c9a255] transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                      <span className="mt-2 block text-sm leading-relaxed text-[#d4ccbe]">
+                        {channel.detail}
+                      </span>
+                    </a>
+                  ))}
                 </div>
               </div>
             </section>

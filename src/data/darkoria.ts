@@ -2,6 +2,11 @@ export const GAME_URL = 'https://darkoria-rpg.vercel.app/';
 export const INSTAGRAM_URL = 'https://www.instagram.com/darkoria.rpg/';
 export const INSTAGRAM_HANDLE = '@darkoria.rpg';
 export const ITCH_URL = 'https://darkoria.itch.io/';
+export const GAMEJOLT_URL = 'https://gamejolt.com/games/darkoria/1139830';
+export const INDIEDB_URL =
+  'https://www.indiedb.com/games/darkoria-a-lenda-dos-5-dragoes';
+export const IGDB_URL =
+  'https://www.igdb.com/games/darkoria-a-lenda-dos-5-dragoes';
 
 export const HERO_KEY_ART = '/src/assets/images/hero_darkoria_dragon_1797327957640.webp';
 export const ANCIENT_WAR_ART = '/src/assets/images/scene_ancient_war_1797328457751.webp';
@@ -1369,6 +1374,16 @@ export interface PatchNote {
 }
 
 export const PATCH_NOTES: PatchNote[] = [
+  {
+    date: '28 de dezembro de 2026',
+    title: 'DARKORIA também no Game Jolt, IndieDB e IGDB',
+    items: [
+      'O DARKORIA ganhou página no Game Jolt: gamejolt.com/games/darkoria/1139830 — dá para conhecer e jogar por lá também, em fase beta.',
+      'Também estamos no IndieDB (indiedb.com/games/darkoria-a-lenda-dos-5-dragoes) e no IGDB (igdb.com/games/darkoria-a-lenda-dos-5-dragoes), os diretórios onde o mundo descobre jogos novos.',
+      'E continuamos no itch.io (darkoria.itch.io) e no Instagram @darkoria.rpg, com artes, bastidores e avisos rápidos.',
+      'Todos os links oficiais estão na página inicial do site, na seção “Também estamos nesses lugares”.',
+    ],
+  },
   {
     date: '28 de dezembro de 2026',
     title: 'DARKORIA em fase beta até a primavera de 2027',
