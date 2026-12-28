@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Dragão soltando fogo pela boca — e botão MONTAR de volta',
+    items: [
+      'O dragão voltou a atacar de verdade: sopro em leque saindo da boca, na cor de cada raça, acompanhando no chão, montado no chão e voando.',
+      'Botão ATQ montado com mira no inimigo mais próximo e cone de dano maior; segurando o ATQ, o sopro repete. Cada raça aplica seu efeito: Ignar queima, Glacius gela, Sylvara envenena, Noxar marca e Aetherion sopra luz dourada.',
+      'O botão MONTAR ficou maior e sempre visível com dragão adulto, no mundo aberto e na batalha, acima dos outros botões — sem sumir atrás do arco de habilidades.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Conquista nunca volta: heróis e progresso protegidos no salvamento',
     items: [
       'Corrigido o salvamento que podia apagar heróis desbloqueados: nuvem antiga ou aparelho atrasado não sobrescreve mais o que você já conquistou.',
