@@ -1379,6 +1379,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Todo baú agora paga pela raridade: ouro, cristais e chance de skin',
+    items: [
+      'Regra nova em todos os baús do jogo: ao abrir qualquer baú, você recebe ouro e cristais (diamantes) garantidos e uma chance de skin, de acordo com a raridade do baú — quanto mais raro, mais ouro, mais cristais e mais chance.',
+      'Vale para o Baú do Caçador (raro), Baú Arcano (lendário), baús do Passe de Batalha, Baú Dracônico de endgame (épico), Baú do Dragão do objetivo do dia (fica mais raro conforme as horas acumuladas) e Cofre Sombrio.',
+      'A skin sorteada é só visual, nunca dá poder, e sai das skins que se ganham jogando. Se você já tiver todas, o prêmio vira cristais extras.',
+      'Lobby deitado corrigido: a arte do herói agora preenche a tela inteira atrás dos botões, com o herói grande, sem vazio dos lados.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Bestiário com retrato pintado de cada monstro',
     items: [
       'Cada monstro e chefe do Bestiário agora tem retrato pintado próprio, grande no cartão: das aranhas de lava e cristal aos chefes regionais e às criaturas clássicas como goblin, esqueleto e lobo sombrio.',
