@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Montaria da Temporada 2 corrigida: herói sobre a sela',
+    items: [
+      'A sela agora só aparece quando você está montado ou voando — desmontado, o dragão fica sem sela, como deve ser.',
+      'Ao montar, o herói fica sobre a sela, no dorso do dragão, e não mais dentro dele.',
+      'Botão MONTAR sem toque perdido: monta, voa, ataca soprando e desce com APEIA.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Dragão soltando fogo pela boca — e botão MONTAR de volta',
     items: [
       'O dragão voltou a atacar de verdade: sopro em leque saindo da boca, na cor de cada raça, acompanhando no chão, montado no chão e voando.',
