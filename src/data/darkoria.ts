@@ -1379,6 +1379,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Arte pintada nas recompensas e nos itens',
+    items: [
+      'Começou a troca de ícone e emoji por desenho pintado: ouro e cristal do topo agora são arte dark fantasy, não símbolo.',
+      'Cada dia do Calendário de 7 dias ganhou sua imagem (ovo, poção, armadura, ampulheta, espada, pergaminho e baú), e o Baú do Dragão aparece desenhado nas Missões.',
+      'Prêmios do Passe de Batalha e recompensas do fim da partida também ganharam arte própria.',
+      'Na Loja e no Inventário, os itens passaram a usar desenho pintado por tipo — espada, armadura, poção, baú, cristal e mais. É o primeiro pacote; os próximos trazem retratos do Bestiário, imagens das regiões e arte das skins.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Calendário de 7 dias: O Despertar do Ovo',
     items: [
       'Novo calendário de login de 7 dias nas Missões, acima do Objetivo do dia: cada dia um prêmio fixo, visível desde o dia 1, sem sorte e sem pagar para ficar forte.',
