@@ -1379,6 +1379,14 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Bestiário com retrato pintado de cada monstro',
+    items: [
+      'Cada monstro e chefe do Bestiário agora tem retrato pintado próprio, grande no cartão: das aranhas de lava e cristal aos chefes regionais e às criaturas clássicas como goblin, esqueleto e lobo sombrio.',
+      'Varredura dos menus: os últimos emojis de moeda, ovo e presente viraram arte pintada ou texto claro.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Jornada do dragão e Treinamento de Atributos com arte pintada',
     items: [
       'A Jornada do seu dragão saiu do só texto: cada etapa tem arte pintada própria — achar o ovo, chocar, ajudar a crescer, voar montado e destruir os inimigos montado, com selo de concluída e de você está aqui.',
