@@ -1379,11 +1379,11 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
-    title: 'Palco 3D no lobby com a skin aplicada',
+    title: 'Santuário da Skin no lobby — arte pintada em destaque',
     items: [
-      'O lobby principal agora mostra a skin aplicada: placa com o nome da skin equipada sobre a arte pintada e botão Palco 3D.',
-      'No Palco 3D, herói e dragão aparecem em 3D vestindo a skin (a do dragão em par quando houver), com giro 360 e ações de vitrine.',
-      'A arte pintada aprovada e o giro 360 do lobby continuam os mesmos — o palco abre por cima e fecha de volta para a arte.',
+      'O lobby principal mostra a skin aplicada: placa com o nome da skin equipada sobre a arte pintada e botão Ver skin.',
+      'O botão abre o Santuário 2.5D: a pintura oficial do herói vestindo a skin em altar ritual, com halo e aura na cor da skin, brasas e respiração sutil — quanto maior a raridade, mais forte o brilho. O dragão em par aparece em arte pintada ao lado.',
+      'Nada de modelo 3D blocado no lobby: a arte pintada aprovada e o giro 360 continuam os mesmos, e o santuário fecha de volta para a arte.',
       'Nas Missões, cada recompensa ganhou arte pintada própria: moedas, cristais, XP, essência e fragmentos, com baú pintado no botão Resgatar.',
     ],
   },
