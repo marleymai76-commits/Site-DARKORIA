@@ -1379,6 +1379,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Skins renovadas e coleção Juramentos Quebrados',
+    items: [
+      'Nenhuma skin aparece mais como ícone genérico nem retângulo colorido: na Loja e na tela de Skins, cada skin mostra a arte pintada oficial do herói ou do dragão vestindo as cores dela, com aura do tema e moldura da raridade.',
+      'Nova coleção Juramentos Quebrados, criada com ajuda do Claude: Kael Regente das Cinzas, Lunara Viúva do Eclipse, Morvan Sineiro dos Sem Nome, Ryker Corsário da Maré Morta e Theron Santo Estilhaçado.',
+      'Cada herói vem em par com um dragão de mesma cor e forma-chave — Ignar, Noxar, Sylvara, Glacius e Aetherion. Comprar a skin do herói libera a do dragão em par.',
+      'Compra direta na Loja de Cristais, sem caixa de sorte. Skin é só visual, nunca poder — rosto, corpo e força ficam iguais.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Arte pintada nas recompensas e nos itens',
     items: [
       'Começou a troca de ícone e emoji por desenho pintado: ouro e cristal do topo agora são arte dark fantasy, não símbolo.',
