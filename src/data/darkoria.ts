@@ -1369,6 +1369,15 @@ export interface PatchNote {
 
 export const PATCH_NOTES: PatchNote[] = [
   {
+    date: '28 de dezembro de 2026',
+    title: 'Conquista nunca volta: heróis e progresso protegidos no salvamento',
+    items: [
+      'Corrigido o salvamento que podia apagar heróis desbloqueados: nuvem antiga ou aparelho atrasado não sobrescreve mais o que você já conquistou.',
+      'Heróis, dragões, ovos, nível, campanha, exploração, skins, passe de batalha e profissões agora só avançam ao mesclar aparelho e nuvem — conquista nunca volta para trás.',
+      'Desbloqueio feito pelo admin fica guardado no banco do servidor e só é confirmado depois de aplicado ao perfil.',
+    ],
+  },
+  {
     date: '27 de dezembro de 2026',
     title: 'Loja unificada: agora são só 2 comércios',
     items: [
