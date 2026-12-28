@@ -301,7 +301,7 @@ export default function App() {
           <>
             {/* 1. CINEMATIC HERO — Clean unobstructed artwork above dark title block */}
             <section className="relative overflow-hidden border-b border-[#e08a2e]/18 bg-[#05070d]">
-              <div aria-hidden="true" className="absolute inset-0 opacity-35">
+              <div aria-hidden="true" className="absolute inset-0 opacity-90">
                 <SafeImage
                   src={HERO_KEY_ART}
                   alt=""
@@ -312,7 +312,7 @@ export default function App() {
               </div>
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-b from-[#05070d]/70 via-[#05070d]/85 to-[#05070d]"
+                className="absolute inset-0 bg-gradient-to-b from-[#05070d]/35 via-[#05070d]/55 to-[#05070d]"
               />
               <div aria-hidden="true" className="luz-nevoa" />
               <div aria-hidden="true" className="luz-brasas" />
@@ -327,8 +327,8 @@ export default function App() {
                   <div className="flex items-center gap-3">
                     <EclipseRachado className="h-11 w-11 shrink-0" />
                     <p className="text-xs font-medium tracking-[0.26em] text-[#f2b25c] uppercase">
-                      A luz que resta <span aria-hidden="true">·</span> Fase beta{' '}
-                      <span aria-hidden="true">·</span> Jogue grátis no celular, sem baixar
+                      Fase beta <span aria-hidden="true">·</span> Jogue grátis no celular, sem
+                      baixar
                     </p>
                   </div>
                   <h1 className="text-gold-gradient mt-4 font-display text-5xl font-bold tracking-[0.16em] sm:text-7xl lg:text-[5.25rem]">
@@ -338,9 +338,6 @@ export default function App() {
                     A Lenda dos Cinco Dragões
                   </p>
                   <p className="mt-6 max-w-xl font-display text-3xl font-semibold leading-snug text-[#f5efe4] sm:text-4xl">
-                    A última luz não vai se salvar sozinha.
-                  </p>
-                  <p className="mt-3 max-w-xl font-display text-xl font-semibold leading-snug text-[#b79cff] sm:text-2xl">
                     Ache o ovo. Crie seu dragão. Voe montado nele.
                   </p>
                   <p className="mt-4 max-w-xl text-base leading-relaxed text-[#e0d9cc] sm:text-lg">
