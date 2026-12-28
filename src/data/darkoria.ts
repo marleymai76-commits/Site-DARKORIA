@@ -1384,6 +1384,7 @@ export const PATCH_NOTES: PatchNote[] = [
       'O lobby principal mostra a skin aplicada: placa com o nome da skin equipada sobre a arte pintada e botão Ver skin.',
       'O botão abre o Santuário 2.5D: a pintura oficial do herói vestindo a skin em altar ritual, com halo e aura na cor da skin, brasas e respiração sutil — quanto maior a raridade, mais forte o brilho. O dragão em par aparece em arte pintada ao lado.',
       'Nada de modelo 3D blocado no lobby: a arte pintada aprovada e o giro 360 continuam os mesmos, e o santuário fecha de volta para a arte.',
+      'A pintura está viva, com movimentos suaves nos dois: herói respirando, luz de capa e cabelo, brilho da arma, aura pulsando, brasas subindo e o dragão respirando ao lado — sem deformar a arte.',
       'Nas Missões, cada recompensa ganhou arte pintada própria: moedas, cristais, XP, essência e fragmentos, com baú pintado no botão Resgatar.',
     ],
   },
