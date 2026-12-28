@@ -12,7 +12,7 @@ function BackButton({ onNavigate }: LegalPageProps) {
     <button
       type="button"
       onClick={() => onNavigate({ kind: 'home' })}
-      className="mb-8 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#c9a255] uppercase hover:text-[#f3e4be] cursor-pointer"
+      className="mb-8 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#e08a2e] uppercase hover:text-[#f6d9a8] cursor-pointer"
     >
       <ArrowLeft className="h-4 w-4" />
       Voltar ao início
@@ -22,8 +22,8 @@ function BackButton({ onNavigate }: LegalPageProps) {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="border-t border-[#ebe6dc]/10 pt-8 first:border-t-0 first:pt-0">
-      <h2 className="font-display text-xl font-semibold text-[#f3e4be]">{title}</h2>
+    <section className="border-t border-[#ece5d8]/10 pt-8 first:border-t-0 first:pt-0">
+      <h2 className="font-display text-xl font-semibold text-[#f6d9a8]">{title}</h2>
       <div className="mt-3 space-y-3">{children}</div>
     </section>
   );
@@ -33,8 +33,8 @@ export function TermsPage({ onNavigate }: LegalPageProps) {
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 pb-24 sm:px-6 lg:px-8">
       <BackButton onNavigate={onNavigate} />
-      <header className="border-b border-[#c9a255]/20 pb-8">
-        <p className="flex items-center gap-2 text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
+      <header className="border-b border-[#e08a2e]/20 pb-8">
+        <p className="flex items-center gap-2 text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
           <ScrollText className="h-4 w-4" />
           Documento Legal · Última atualização: Dezembro de 2026
         </p>
@@ -99,7 +99,7 @@ export function TermsPage({ onNavigate }: LegalPageProps) {
             <button
               type="button"
               onClick={() => onNavigate({ kind: 'privacy' })}
-              className="text-[#e2c583] underline hover:text-[#f3e4be] cursor-pointer"
+              className="text-[#f2b25c] underline hover:text-[#f6d9a8] cursor-pointer"
             >
               Política de Privacidade
             </button>
@@ -107,7 +107,7 @@ export function TermsPage({ onNavigate }: LegalPageProps) {
             <button
               type="button"
               onClick={() => onNavigate({ kind: 'delete-account' })}
-              className="text-[#e2c583] underline hover:text-[#f3e4be] cursor-pointer"
+              className="text-[#f2b25c] underline hover:text-[#f6d9a8] cursor-pointer"
             >
               Exclusão de Conta
             </button>
@@ -129,8 +129,8 @@ export function SupportPage({ onNavigate }: LegalPageProps) {
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 pb-24 sm:px-6 lg:px-8">
       <BackButton onNavigate={onNavigate} />
-      <header className="border-b border-[#c9a255]/20 pb-8">
-        <p className="flex items-center gap-2 text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
+      <header className="border-b border-[#e08a2e]/20 pb-8">
+        <p className="flex items-center gap-2 text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
           <LifeBuoy className="h-4 w-4" />
           Ajuda ao jogador
         </p>
@@ -168,7 +168,7 @@ export function SupportPage({ onNavigate }: LegalPageProps) {
           <button
             type="button"
             onClick={() => onNavigate({ kind: 'delete-account' })}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#c9a255]/55 bg-[#c9a255]/10 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#f3e4be] uppercase transition-colors hover:bg-[#c9a255] hover:text-[#09080c] cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#e08a2e]/55 bg-[#e08a2e]/10 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e] hover:text-[#09080c] cursor-pointer"
           >
             <Trash2 className="h-4 w-4" />
             Excluir Conta
@@ -182,7 +182,7 @@ export function SupportPage({ onNavigate }: LegalPageProps) {
           </p>
           <a
             href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Suporte — DARKORIA')}`}
-            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-sm border border-[#ebe6dc]/18 bg-[#0d0c12] px-4 py-2.5 text-sm font-medium text-[#e2c583] transition-colors hover:border-[#c9a255]"
+            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-sm border border-[#ece5d8]/18 bg-[#0b101c] px-4 py-2.5 text-sm font-medium text-[#f2b25c] transition-colors hover:border-[#e08a2e]"
           >
             <Mail className="h-4 w-4 shrink-0" />
             {CONTACT_EMAIL}

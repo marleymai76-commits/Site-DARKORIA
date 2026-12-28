@@ -48,7 +48,7 @@ const TIMELINE_ERAS: TimelineEra[] = [
     period: 'A Queda da Primeira Luz',
     title: 'O Surgimento de Azrak, o Devorador de Almas',
     status: 'História Oficial',
-    accentHex: '#8b5fbf',
+    accentHex: '#8b5cf6',
     image: AZRAK_BOSS_ART,
     summary:
       'Da dimensão proibida emerge uma entidade faminta pela energia vital de todo o mundo.',
@@ -116,7 +116,7 @@ const TIMELINE_ERAS: TimelineEra[] = [
     period: 'Era Presente',
     title: 'O Selo Enfraquece',
     status: 'Era Presente',
-    accentHex: '#c9a255',
+    accentHex: '#e08a2e',
     image: DRAGONS[2].image,
     summary:
       'Monstros retornam, regiões são corrompidas e os heróis iniciam a busca pelos ovos.',
@@ -132,7 +132,7 @@ const TIMELINE_ERAS: TimelineEra[] = [
     period: 'Horizonte Futuro',
     title: 'O Despertar dos Dragões e o Confronto Final',
     status: 'Horizonte Futuro',
-    accentHex: '#e2c583',
+    accentHex: '#f2b25c',
     image: DRAGONS[4].image,
     summary:
       'Capítulo previsto: incubação, nascimento e evolução dos cinco dragões para enfrentar Azrak.',
@@ -156,17 +156,17 @@ export function TimelinePage({ onBack, onNavigate }: TimelinePageProps) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 pb-24 sm:px-6 lg:px-8">
-      <div className="border-b border-[#c9a255]/18 pb-10">
+      <div className="border-b border-[#e08a2e]/18 pb-10">
         <button
           type="button"
           onClick={onBack}
-          className="mb-6 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#c9a255] uppercase hover:text-[#f3e4be] cursor-pointer"
+          className="mb-6 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#e08a2e] uppercase hover:text-[#f6d9a8] cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" />
           Voltar ao início
         </button>
 
-        <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
+        <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
           Enciclopédia Oficial · Linha do Tempo
         </p>
         <h1 className="mt-2 font-display text-3xl font-semibold text-[#f5efe4] sm:text-5xl">
@@ -181,7 +181,7 @@ export function TimelinePage({ onBack, onNavigate }: TimelinePageProps) {
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Vertical interactive timeline list */}
         <div className="lg:col-span-5">
-          <div className="relative space-y-2 border-l border-[#c9a255]/25 pl-5">
+          <div className="relative space-y-2 border-l border-[#e08a2e]/25 pl-5">
             {TIMELINE_ERAS.map((era) => {
               const isSelected = era.id === selectedId;
               return (
@@ -191,19 +191,19 @@ export function TimelinePage({ onBack, onNavigate }: TimelinePageProps) {
                   onClick={() => setSelectedId(era.id)}
                   className={`relative block w-full rounded-sm border p-4 text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? 'border-[#c9a255]/75 bg-[#131118]'
-                      : 'border-[#ebe6dc]/10 bg-[#0b0a0f] hover:border-[#c9a255]/35'
+                      ? 'border-[#e08a2e]/75 bg-[#101625]'
+                      : 'border-[#ece5d8]/10 bg-[#080b14] hover:border-[#e08a2e]/35'
                   }`}
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[26px] top-5 h-2.5 w-2.5 rotate-45 border border-[#060508]"
+                    className="absolute -left-[26px] top-5 h-2.5 w-2.5 rotate-45 border border-[#05070d]"
                     style={{
                       backgroundColor: isSelected ? era.accentHex : '#4b453c',
                     }}
                   />
                   <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="font-mono text-[#c9a255] tabular-nums">
+                    <span className="font-mono text-[#e08a2e] tabular-nums">
                       {era.order} · {era.period}
                     </span>
                     <span className="text-[#9a9285]">{era.status}</span>
@@ -219,9 +219,9 @@ export function TimelinePage({ onBack, onNavigate }: TimelinePageProps) {
 
         {/* Active Era Detail Card */}
         <div className="lg:col-span-7">
-          <div className="overflow-hidden rounded-sm border border-[#c9a255]/22 bg-[#0c0b10] lg:sticky lg:top-24">
+          <div className="overflow-hidden rounded-sm border border-[#e08a2e]/22 bg-[#0a0e18] lg:sticky lg:top-24">
             {activeEra.image && (
-              <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#c9a255]/15 bg-[#060508]">
+              <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#e08a2e]/15 bg-[#05070d]">
                 <SafeImage
                   src={activeEra.image}
                   alt={activeEra.title}
@@ -260,8 +260,8 @@ export function TimelinePage({ onBack, onNavigate }: TimelinePageProps) {
                 ))}
               </div>
 
-              <div className="mt-6 border-t border-[#ebe6dc]/10 pt-5">
-                <p className="text-xs font-semibold tracking-[0.14em] text-[#c9a255] uppercase">
+              <div className="mt-6 border-t border-[#ece5d8]/10 pt-5">
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#e08a2e] uppercase">
                   Figuras Centrais
                 </p>
                 <p className="mt-2 text-sm text-[#d4cdc0]">
@@ -275,7 +275,7 @@ export function TimelinePage({ onBack, onNavigate }: TimelinePageProps) {
                   onClick={() =>
                     onNavigate({ kind: 'dragon', id: activeEra.relatedDragonId! })
                   }
-                  className="mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-[#c9a255]/50 px-5 py-2 text-xs font-semibold tracking-[0.14em] text-[#f3e4be] uppercase transition-colors hover:bg-[#c9a255] hover:text-[#09080c] cursor-pointer"
+                  className="mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-[#e08a2e]/50 px-5 py-2 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e] hover:text-[#09080c] cursor-pointer"
                 >
                   Abrir ficha relacionada
                   <ArrowRight className="h-4 w-4" />

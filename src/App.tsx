@@ -129,6 +129,19 @@ function resolveInitialView(): PageView {
   return { kind: 'home' };
 }
 
+
+function EclipseRachado({ className = 'h-10 w-10' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
+      <circle cx="32" cy="32" r="21" fill="none" stroke="#e08a2e" strokeWidth="2.5" />
+      <circle cx="38" cy="29" r="19" fill="#05070d" />
+      <path d="M32 8 L28 24 L36 31 L27 43 L33 57" fill="none" stroke="#8b5cf6" strokeWidth="2" strokeLinejoin="round" />
+      <circle cx="17" cy="20" r="1.8" fill="#f2b25c" />
+      <circle cx="48" cy="47" r="1.4" fill="#e08a2e" />
+    </svg>
+  );
+}
+
 type BestiaryFilter =
   | 'Todos'
   | 'Chefe Supremo'
@@ -234,7 +247,7 @@ export default function App() {
   const openHero = (id: HeroId) => navigate({ kind: 'hero', id });
 
   return (
-    <div className="min-h-screen bg-[#060508] text-[#ebe6dc]">
+    <div className="min-h-screen bg-[#05070d] text-[#ece5d8]">
       <Navbar currentView={view} onNavigate={navigate} />
 
       <main>
@@ -287,7 +300,7 @@ export default function App() {
         {view.kind === 'home' && (
           <>
             {/* 1. CINEMATIC HERO — Clean unobstructed artwork above dark title block */}
-            <section className="relative overflow-hidden border-b border-[#c9a255]/18 bg-[#060508]">
+            <section className="relative overflow-hidden border-b border-[#e08a2e]/18 bg-[#05070d]">
               <div aria-hidden="true" className="absolute inset-0 opacity-35">
                 <SafeImage
                   src={HERO_KEY_ART}
@@ -299,8 +312,10 @@ export default function App() {
               </div>
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-b from-[#060508]/70 via-[#060508]/85 to-[#060508]"
+                className="absolute inset-0 bg-gradient-to-b from-[#05070d]/70 via-[#05070d]/85 to-[#05070d]"
               />
+              <div aria-hidden="true" className="luz-nevoa" />
+              <div aria-hidden="true" className="luz-brasas" />
 
               <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_auto] lg:px-8">
                 <motion.div
@@ -309,17 +324,23 @@ export default function App() {
                   transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                   className="max-w-3xl"
                 >
-                  <p className="text-xs font-medium tracking-[0.26em] text-[#e2c583] uppercase">
-                    Fase beta <span aria-hidden="true">·</span> Jogue grátis no celular, sem
-                    baixar
-                  </p>
+                  <div className="flex items-center gap-3">
+                    <EclipseRachado className="h-11 w-11 shrink-0" />
+                    <p className="text-xs font-medium tracking-[0.26em] text-[#f2b25c] uppercase">
+                      A luz que resta <span aria-hidden="true">·</span> Fase beta{' '}
+                      <span aria-hidden="true">·</span> Jogue grátis no celular, sem baixar
+                    </p>
+                  </div>
                   <h1 className="text-gold-gradient mt-4 font-display text-5xl font-bold tracking-[0.16em] sm:text-7xl lg:text-[5.25rem]">
                     DARKORIA
                   </h1>
-                  <p className="mt-2 font-display text-base font-semibold tracking-[0.26em] text-[#e2c583] uppercase sm:text-xl lg:text-2xl">
+                  <p className="mt-2 font-display text-base font-semibold tracking-[0.26em] text-[#f2b25c] uppercase sm:text-xl lg:text-2xl">
                     A Lenda dos Cinco Dragões
                   </p>
-                  <p className="mt-6 max-w-xl font-display text-2xl font-semibold leading-snug text-[#f5efe4] sm:text-3xl">
+                  <p className="mt-6 max-w-xl font-display text-3xl font-semibold leading-snug text-[#f5efe4] sm:text-4xl">
+                    A última luz não vai se salvar sozinha.
+                  </p>
+                  <p className="mt-3 max-w-xl font-display text-xl font-semibold leading-snug text-[#b79cff] sm:text-2xl">
                     Ache o ovo. Crie seu dragão. Voe montado nele.
                   </p>
                   <p className="mt-4 max-w-xl text-base leading-relaxed text-[#e0d9cc] sm:text-lg">
@@ -333,16 +354,16 @@ export default function App() {
                       href={GAME_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-[60px] items-center justify-center gap-3 rounded-sm bg-[#c9a255] px-7 py-4 text-sm font-bold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583]"
+                      className="flex min-h-[60px] items-center justify-center gap-3 rounded-sm bg-[#e08a2e] px-7 py-4 text-sm font-bold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c]"
                     >
                       <Play className="h-5 w-5" />
-                      Jogar grátis no navegador
+                      Jogar agora — grátis no navegador
                     </a>
                     <a
                       href={GAME_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-[60px] items-center justify-center gap-3 rounded-sm border border-[#e2c583]/55 bg-[#0d0c12]/90 px-7 py-4 text-sm font-bold tracking-[0.16em] text-[#f3e4be] uppercase transition-colors hover:border-[#e2c583] hover:bg-[#c9a255]/15"
+                      className="flex min-h-[60px] items-center justify-center gap-3 rounded-sm border border-[#f2b25c]/55 bg-[#0b101c]/90 px-7 py-4 text-sm font-bold tracking-[0.16em] text-[#f6d9a8] uppercase transition-colors hover:border-[#f2b25c] hover:bg-[#e08a2e]/15"
                     >
                       <Smartphone className="h-5 w-5" />
                       Android — instalar como aplicativo
@@ -351,7 +372,7 @@ export default function App() {
                       href={INSTAGRAM_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-[60px] items-center justify-center gap-3 rounded-sm border border-[#ebe6dc]/25 bg-[#0d0c12]/70 px-7 py-4 text-sm font-bold tracking-[0.16em] text-[#e0d9cc] uppercase transition-colors hover:border-[#c9a255]/60 hover:text-[#f3e4be]"
+                      className="flex min-h-[60px] items-center justify-center gap-3 rounded-sm border border-[#ece5d8]/25 bg-[#0b101c]/70 px-7 py-4 text-sm font-bold tracking-[0.16em] text-[#e0d9cc] uppercase transition-colors hover:border-[#e08a2e]/60 hover:text-[#f6d9a8]"
                     >
                       <Monitor className="h-5 w-5" />
                       PC — lista de espera
@@ -364,7 +385,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigate({ kind: 'whitepaper' })}
-                      className="inline-flex min-h-[44px] items-center gap-2 self-start text-xs font-semibold tracking-[0.16em] text-[#e2c583] uppercase transition-colors hover:text-[#f3e4be] cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center gap-2 self-start text-xs font-semibold tracking-[0.16em] text-[#f2b25c] uppercase transition-colors hover:text-[#f6d9a8] cursor-pointer"
                     >
                       <BookOpen className="h-4 w-4" />
                       Ler Whitepaper
@@ -373,7 +394,7 @@ export default function App() {
                 </motion.div>
 
                 <figure className="mx-auto w-full max-w-[340px]">
-                  <div className="overflow-hidden rounded-sm border border-[#c9a255]/40 bg-[#060508] shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+                  <div className="overflow-hidden rounded-sm border border-[#e08a2e]/40 bg-[#05070d] shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
                     <iframe
                       src={VIDEO_60S_EMBED_URL}
                       title="Vídeo de 60 segundos do DARKORIA — ache o ovo, crie seu dragão, voe montado nele"
@@ -389,7 +410,7 @@ export default function App() {
                       href={VIDEO_60S_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-[#e2c583] underline-offset-4 hover:underline"
+                      className="font-semibold text-[#f2b25c] underline-offset-4 hover:underline"
                     >
                       Assistir no Instagram
                     </a>
@@ -398,25 +419,698 @@ export default function App() {
               </div>
             </section>
 
+            {/* 9B. SISTEMAS DO JOGO */}
+            <section id="sistemas" className="border-t border-[#e08a2e]/12 bg-[#070a12] py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
+                    Jogue Darkoria · Sistemas
+                  </p>
+                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
+                    O Que Você Faz no Jogo
+                  </h2>
+                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
+                    Além da crônica, Darkoria é um RPG de ação 3D jogável no navegador, com
+                    sistemas completos de progressão, cooperação e competição.
+                  </p>
+                </div>
+
+                <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {GAME_SYSTEMS.map((system) => {
+                    const Icon = SYSTEM_ICONS[system.id] ?? Sparkles;
+                    return (
+                      <article
+                        key={system.id}
+                        className="rounded-sm border border-[#e08a2e]/18 bg-[#0a0e18] p-6"
+                      >
+                        <Icon className="h-6 w-6 text-[#e08a2e]" aria-hidden="true" />
+                        <h3 className="mt-4 font-display text-lg font-semibold text-[#f5efe4]">
+                          {system.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#bcb4a6]">
+                          {system.description}
+                        </p>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+
+            {/* 2. TRAILER / PRÉVIA CINEMATOGRÁFICA */}
+            <section className="py-20 sm:py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
+                      Apresentação do Universo
+                    </p>
+                    <h2 className="mt-2 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
+                      Prévia Cinematográfica
+                    </h2>
+                  </div>
+                  <p className="max-w-md text-sm text-[#ada598]">
+                    Uma travessia visual pelos cinco domínios elementais e pelo juramento que
+                    manteve Azrak selado por milênios.
+                  </p>
+                </div>
+
+                <TrailerReel />
+              </div>
+            </section>
+
+            {/* 3. A GUERRA ANCESTRAL & HISTÓRIA OFICIAL */}
+            <section id="historia" className="border-t border-[#e08a2e]/12 py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55 }}
+                  className="max-w-2xl"
+                >
+                  <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
+                    Crônica Oficial · 4 Capítulos
+                  </p>
+                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
+                    A Guerra Ancestral
+                  </h2>
+                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
+                    Percorra a origem de Azrak, o Devorador de Almas, a batalha dos cinco
+                    dragões e o sacrifício que espalhou seus ovos pelo continente de Darkoria.
+                  </p>
+                </motion.div>
+
+                {/* Full-width cinematic mural of the Ancient War — clean art + caption below */}
+                <motion.div
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.6 }}
+                  className="mt-10 flex flex-col overflow-hidden rounded-sm border border-[#e08a2e]/25 bg-zinc-950"
+                >
+                  <div className="aspect-video w-full overflow-hidden bg-[#05070d]">
+                    <SafeImage
+                      src={ANCIENT_WAR_ART}
+                      alt="A Guerra Ancestral: os cinco dragões unindo seus poderes para selar Azrak"
+                      fallbackTitle="A Guerra Ancestral"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="border-t border-[#e08a2e]/15 bg-zinc-950 p-5 sm:p-8">
+                    <p className="text-xs font-medium tracking-[0.18em] text-[#f2b25c] uppercase">
+                      Há dez mil anos
+                    </p>
+                    <p className="mt-1.5 max-w-2xl font-display text-lg font-semibold text-[#f5efe4] sm:text-2xl">
+                      O sacrifício dos cinco guardiões partiu o céu e selou a dimensão
+                      proibida.
+                    </p>
+                  </div>
+                </motion.div>
+
+                <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+                  {/* Chapter tabs */}
+                  <div className="flex flex-col gap-2 lg:col-span-4">
+                    {STORY_CHAPTERS.map((chap, idx) => {
+                      const active = idx === activeChapter;
+                      return (
+                        <button
+                          key={chap.number}
+                          type="button"
+                          onClick={() => setActiveChapter(idx)}
+                          className={`flex min-h-[72px] flex-col justify-center rounded-sm border px-5 py-4 text-left transition-colors cursor-pointer ${
+                            active
+                              ? 'border-[#e08a2e]/70 bg-[#101625]'
+                              : 'border-[#ece5d8]/10 bg-[#080b14] hover:border-[#e08a2e]/35'
+                          }`}
+                        >
+                          <span className="text-xs font-medium tracking-[0.14em] text-[#e08a2e] uppercase">
+                            {chap.number} <span aria-hidden="true">·</span> {chap.era}
+                          </span>
+                          <span className="mt-1 font-display text-lg font-semibold text-[#f3ece0]">
+                            {chap.title}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Active chapter prose */}
+                  <div className="rounded-sm border border-[#e08a2e]/20 bg-[#0a0e18] p-6 sm:p-10 lg:col-span-8">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeChapter}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.25 }}
+                      >
+                        <p className="text-xs font-medium tracking-[0.18em] text-[#e08a2e] uppercase">
+                          {STORY_CHAPTERS[activeChapter].number} ·{' '}
+                          {STORY_CHAPTERS[activeChapter].era}
+                        </p>
+                        <h3 className="mt-3 font-display text-2xl font-semibold text-[#f5efe4] sm:text-3xl">
+                          {STORY_CHAPTERS[activeChapter].title}
+                        </h3>
+                        <p className="mt-4 text-base font-medium leading-relaxed text-[#e3dcd0]">
+                          {STORY_CHAPTERS[activeChapter].summary}
+                        </p>
+                        <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#beb6a8] sm:text-base">
+                          {STORY_CHAPTERS[activeChapter].paragraphs.map((p, i) => (
+                            <p key={i}>{p}</p>
+                          ))}
+                        </div>
+
+                        <blockquote className="mt-8 rounded-sm border border-[#e08a2e]/22 bg-[#141126] p-5 sm:p-6">
+                          <p className="font-display text-base italic leading-relaxed text-[#f6d9a8] sm:text-lg">
+                            “{STORY_CHAPTERS[activeChapter].dialogue.line}”
+                          </p>
+                          <footer className="mt-3 text-xs tracking-[0.14em] text-[#a9a093] uppercase">
+                            — {STORY_CHAPTERS[activeChapter].dialogue.speaker}
+                          </footer>
+                        </blockquote>
+
+                        <button
+                          type="button"
+                          onClick={() => navigate({ kind: 'timeline' })}
+                          className="mt-6 inline-flex min-h-[42px] items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#f2b25c] uppercase hover:text-[#f5efe4] cursor-pointer"
+                        >
+                          Explorar Cronologia Oficial interativa
+                          <ArrowRight className="h-4 w-4" />
+                        </button>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 7. MAPA INTERATIVO DO MUNDO */}
+            <WorldMapSection onOpenDragon={openDragon} />
+
+            {/* 8. BESTIÁRIO DE MONSTROS E CHEFES */}
+            <section id="bestiario" className="border-t border-[#e08a2e]/12 bg-[#070a12] py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+                  <div className="max-w-2xl">
+                    <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
+                      Registro de Ameaças
+                    </p>
+                    <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
+                      Bestiário de Monstros e Chefes
+                    </h2>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {(
+                      [
+                        'Todos',
+                        'Chefe Supremo',
+                        'Guardião Corrompido',
+                        'Criatura Ancestral',
+                      ] as BestiaryFilter[]
+                    ).map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setBestiaryFilter(cat)}
+                        className={`min-h-[38px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                          bestiaryFilter === cat
+                            ? 'border-[#e08a2e] bg-[#e08a2e]/15 text-[#f6d9a8]'
+                            : 'border-[#ece5d8]/15 bg-[#0a0e18] text-[#b4ac9f] hover:border-[#e08a2e]/45'
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Azrak Boss Spotlight — clean artwork above dark block */}
+                <motion.div
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.55 }}
+                  className="mt-10 flex flex-col overflow-hidden rounded-sm border border-[#8b5cf6]/45 bg-zinc-950"
+                >
+                  <div className="aspect-video w-full overflow-hidden bg-[#05070d]">
+                    <SafeImage
+                      src={AZRAK_BOSS_ART}
+                      alt="Azrak, o Devorador de Almas emergindo da Fenda das Sombras"
+                      fallbackTitle="AZRAK, o Devorador de Almas"
+                      accentHex="#8b5cf6"
+                      className="h-full w-full object-cover object-center"
+                    />
+                  </div>
+                  <div className="border-t border-[#8b5cf6]/30 bg-zinc-950 p-6 sm:p-10">
+                    <div className="max-w-2xl">
+                      <p className="text-xs font-semibold tracking-[0.2em] text-[#b79cff] uppercase">
+                        Chefe Supremo <span aria-hidden="true">·</span> Dimensão Proibida
+                      </p>
+                      <h3 className="mt-2 font-display text-2xl font-semibold text-[#f5efe4] sm:text-4xl">
+                        AZRAK, o Devorador de Almas
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#d4ccdc] sm:text-base">
+                        Preso há dez mil anos pelo sacrifício dos cinco dragões. Agora o selo
+                        racha, e suas emanações corrompem cada canto de Darkoria.
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+
+                <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                  {filteredBestiary.map((entry) => (
+                    <article
+                      key={entry.id}
+                      className={`flex flex-col justify-between rounded-sm border p-6 ${
+                        entry.id === 'azrak'
+                          ? 'border-[#8b5cf6]/55 bg-[#17102a] md:col-span-2 lg:col-span-1'
+                          : 'border-[#ece5d8]/12 bg-[#0b101c]'
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-3">
+                          <span
+                            className="text-xs font-medium tracking-[0.12em] uppercase"
+                            style={{ color: entry.accentHex }}
+                          >
+                            {entry.classification}
+                          </span>
+                          <Skull
+                            className="h-4 w-4 shrink-0 opacity-70"
+                            style={{ color: entry.accentHex }}
+                          />
+                        </div>
+                        <h3 className="mt-2 font-display text-xl font-semibold text-[#f5efe4]">
+                          {entry.name}
+                        </h3>
+                        <p className="mt-1 text-xs text-[#9c9487]">
+                          {entry.region} <span aria-hidden="true">·</span> {entry.element}
+                        </p>
+                        <p className="mt-3 text-sm leading-relaxed text-[#c2baab]">
+                          {entry.description}
+                        </p>
+                      </div>
+                      <div className="mt-5 border-t border-[#ece5d8]/8 pt-4 text-xs text-[#a59d90]">
+                        <span className="font-medium text-[#f2b25c]">Ameaça:</span>{' '}
+                        {entry.threatLevel} <span aria-hidden="true">·</span> {entry.loreOrigin}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* 6. GALERIA DOS HERÓIS */}
+            <section id="herois" className="border-t border-[#e08a2e]/12 bg-[#070a12] py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
+                    Protagonistas de Darkoria
+                  </p>
+                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
+                    Galeria dos Heróis
+                  </h2>
+                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
+                    Conheça Kael, Morvan, Lunara, Ryker e Theron — os cinco heróis jogáveis
+                    oficiais na luta contra o enfraquecimento do selo. Selecione um herói para
+                    abrir seu dossiê completo.
+                  </p>
+                </div>
+
+                <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {HEROES.map((hero, idx) => (
+                    <motion.button
+                      key={hero.id}
+                      type="button"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{ duration: 0.5, delay: idx * 0.08 }}
+                      onClick={() => openHero(hero.id)}
+                      className="group flex flex-col overflow-hidden rounded-sm border border-[#ece5d8]/12 bg-[#0b101c] text-left transition-colors hover:border-[#e08a2e]/65 cursor-pointer"
+                    >
+                      <div className="aspect-[3/4] w-full overflow-hidden bg-[#05070d]">
+                        <SafeImage
+                          src={hero.image}
+                          alt={`${hero.name} — ${hero.title}`}
+                          fallbackTitle={hero.name}
+                          accentHex={hero.accentHex}
+                          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="flex flex-1 flex-col justify-between border-t border-[#ece5d8]/10 bg-zinc-950 p-6">
+                        <div>
+                          <p
+                            className="text-xs font-medium tracking-[0.16em] uppercase"
+                            style={{ color: hero.accentHex }}
+                          >
+                            {hero.archetype}
+                          </p>
+                          <h3 className="mt-1 font-display text-2xl font-semibold tracking-[0.1em] text-[#f5efe4]">
+                            {hero.name}
+                          </h3>
+                          <p className="mt-1 text-xs text-[#9e9688]">{hero.origin}</p>
+                          <p className="mt-1 font-display text-base font-semibold text-[#f2b25c]">
+                            {hero.title}
+                          </p>
+                          <p className="mt-2.5 text-sm leading-relaxed text-[#b9b1a3]">
+                            {hero.shortSummary}
+                          </p>
+                        </div>
+                        <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-[#f2b25c] uppercase">
+                          Ver ficha completa
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                        </span>
+                      </div>
+                    </motion.button>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* 4. OS CINCO OVOS PERDIDOS */}
+            <section className="border-t border-[#e08a2e]/12 bg-[#070a12] py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
+                    A Dispersão Mágica
+                  </p>
+                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
+                    Os Cinco Ovos Perdidos
+                  </h2>
+                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
+                    No instante do sacrifício, a explosão do selo lançou cinco relíquias vivas
+                    aos extremos do continente. Cada ovo guarda a semente de um dragão ancestral.
+                  </p>
+                </div>
+
+                <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+                  {DRAGONS.map((dragon, idx) => (
+                    <motion.button
+                      key={`egg-${dragon.id}`}
+                      type="button"
+                      initial={{ opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{ duration: 0.45, delay: idx * 0.06 }}
+                      onClick={() => openDragon(dragon.id)}
+                      className="group relative flex flex-col justify-between overflow-hidden rounded-sm border border-[#ece5d8]/14 bg-[#0b101c] text-left transition-colors hover:border-[#e08a2e]/65 cursor-pointer"
+                    >
+                      {/* Clean unobstructed artwork above card body */}
+                      <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#ece5d8]/10 bg-[#05070d]">
+                        <SafeImage
+                          src={dragon.image}
+                          alt={`Ovo ${dragon.eggTitle} de ${dragon.name}`}
+                          fallbackTitle={dragon.eggTitle}
+                          accentHex={dragon.accentHex}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+
+                      <div className="flex flex-1 flex-col justify-between p-5">
+                        <div>
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-mono text-[#8e8679] tabular-nums">
+                              0{idx + 1}
+                            </span>
+                            <span
+                              className="font-medium tracking-[0.12em] uppercase"
+                              style={{ color: dragon.accentHex }}
+                            >
+                              {dragon.element}
+                            </span>
+                          </div>
+                          <h3 className="mt-2 font-display text-lg font-semibold text-[#f5efe4]">
+                            {dragon.eggTitle}
+                          </h3>
+                          <p className="mt-0.5 text-xs font-medium text-[#d8c7a3]">
+                            Ovo de {dragon.name}
+                          </p>
+                          <p className="mt-2 text-xs leading-relaxed text-[#b2aa9c]">
+                            {dragon.eggRegion}
+                          </p>
+                          <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#9a9285]">
+                            {dragon.eggLore}
+                          </p>
+                        </div>
+
+                        <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#f2b25c]">
+                          Explorar relicário
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                        </span>
+                      </div>
+                    </motion.button>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* 5. GALERIA DOS CINCO DRAGÕES */}
+            <section id="dragoes" className="border-t border-[#e08a2e]/12 py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                  <div className="max-w-2xl">
+                    <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
+                      Panteão Elemental
+                    </p>
+                    <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
+                      Os Cinco Dragões Ancestrais
+                    </h2>
+                    <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
+                      Clique em qualquer dragão para abrir sua página individual completa com
+                      origem, poderes, habilidades, incubação e estágios evolutivos.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Asymmetric editorial grid (2 prominent + 3 balanced) */}
+                <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-6">
+                  {DRAGONS.map((dragon, idx) => {
+                    const spanClass = idx < 2 ? 'md:col-span-3' : 'md:col-span-2';
+                    return (
+                      <button
+                        key={dragon.id}
+                        type="button"
+                        onClick={() => openDragon(dragon.id)}
+                        className={`group overflow-hidden rounded-sm border border-[#ece5d8]/12 bg-[#0a0e18] text-left transition-colors hover:border-[#e08a2e]/65 cursor-pointer ${spanClass}`}
+                      >
+                        <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#ece5d8]/10 bg-[#05070d]">
+                          <SafeImage
+                            src={dragon.image}
+                            alt={`${dragon.name} — ${dragon.element}`}
+                            fallbackTitle={dragon.name}
+                            accentHex={dragon.accentHex}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </div>
+
+                        <div className="p-6">
+                          <p
+                            className="text-xs font-medium tracking-[0.18em] uppercase"
+                            style={{ color: dragon.accentHex }}
+                          >
+                            Elemento {dragon.element}
+                          </p>
+                          <h3 className="mt-1.5 font-display text-2xl font-semibold tracking-[0.08em] text-[#f5efe4]">
+                            {dragon.name}
+                          </h3>
+                          <p className="mt-1 text-xs font-medium text-[#d7c6a0]">
+                            {dragon.title}
+                          </p>
+                          <p className="mt-3 text-sm leading-relaxed text-[#b8b0a2]">
+                            {dragon.shortSummary}
+                          </p>
+                          <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-[#f2b25c] uppercase">
+                            Abrir página do dragão
+                            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+
+            {/* 9. SISTEMA DE EVOLUÇÃO DOS DRAGÕES */}
+            <section className="border-t border-[#e08a2e]/12 py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
+                    Progressão Draconiana · Já no Jogo
+                  </p>
+                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
+                    Sistema de Evolução dos Dragões
+                  </h2>
+                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
+                    Do ovo adormecido até a forma ancestral completa: os cinco estágios já
+                    estão no jogo, com modelos 3D dos dragões nas formas base, adulta e
+                    ancestral — e dos heróis e NPCs que cruzam o seu caminho.
+                  </p>
+                </div>
+
+                <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                  {EVOLUTION_STAGES.map((stage) => (
+                    <div
+                      key={stage.index}
+                      className="flex flex-col justify-between rounded-sm border border-[#e08a2e]/18 bg-[#0a0e18] p-6"
+                    >
+                      <div>
+                        <span className="font-mono text-xs font-medium tracking-[0.14em] text-[#e08a2e] tabular-nums">
+                          0{stage.index} · {stage.phase.toUpperCase()}
+                        </span>
+                        <h3 className="mt-3 font-display text-lg font-semibold text-[#f5efe4]">
+                          {stage.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#bcb4a6]">
+                          {stage.description}
+                        </p>
+                      </div>
+                      <div className="mt-5 border-t border-[#ece5d8]/8 pt-4 text-xs text-[#9c9487]">
+                        <span className="block text-[#f2b25c]">{stage.requirement}</span>
+                        <span className="mt-1 block">{stage.visualTransformation}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+
+            {/* 10. GALERIA OFICIAL DO UNIVERSO */}
+            <section className="border-t border-[#e08a2e]/12 bg-[#070a12] py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+                  <div>
+                    <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
+                      Acervo Visual · {GALLERY_ITEMS.length} Obras Exclusivas
+                    </p>
+                    <h2 className="mt-2 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
+                      Galeria Cinematográfica
+                    </h2>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {(
+                      ['Todas', 'Dragões', 'Heróis', 'Cenários & Guerra', 'Chefes'] as const
+                    ).map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setGalleryCategory(cat)}
+                        className={`min-h-[38px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                          galleryCategory === cat
+                            ? 'border-[#e08a2e] bg-[#e08a2e]/15 text-[#f6d9a8]'
+                            : 'border-[#ece5d8]/15 bg-[#0a0e18] text-[#b4ac9f] hover:border-[#e08a2e]/45'
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredGallery.map((item) => (
+                    <button
+                      key={item.title}
+                      type="button"
+                      onClick={() => setLightboxImage(item)}
+                      className="group relative overflow-hidden rounded-sm border border-[#ece5d8]/12 bg-[#05070d] text-left cursor-pointer"
+                    >
+                      <div className="aspect-[16/10] w-full overflow-hidden">
+                        <SafeImage
+                          src={item.image}
+                          alt={item.title}
+                          fallbackTitle={item.title}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="flex items-center justify-between gap-3 border-t border-[#ece5d8]/8 bg-[#0a0e18] px-4 py-3">
+                        <div className="min-w-0">
+                          <h3 className="truncate font-display text-sm font-semibold text-[#f3ece0]">
+                            {item.title}
+                          </h3>
+                          <p className="truncate text-xs text-[#9e9688]">{item.caption}</p>
+                        </div>
+                        <Maximize2 className="h-4 w-4 shrink-0 text-[#e08a2e] opacity-70 transition-opacity group-hover:opacity-100" />
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+
+            {/* 10B. ATUALIZAÇÕES DO JOGO */}
+            <section id="novidades" className="border-t border-[#e08a2e]/12 py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
+                    Crônica do Reino · Atualizações
+                  </p>
+                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
+                    Novidades de Darkoria
+                  </h2>
+                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
+                    O jogo continua evoluindo. Veja o que entrou nas atualizações mais
+                    recentes.
+                  </p>
+                </div>
+
+                <div className="mt-12 flex flex-col gap-4">
+                  {PATCH_NOTES.map((note) => (
+                    <article
+                      key={`${note.date}-${note.title}`}
+                      className="rounded-sm border border-[#e08a2e]/18 bg-[#0a0e18] p-6 sm:p-8"
+                    >
+                      <p className="font-mono text-xs font-medium tracking-[0.14em] text-[#e08a2e] uppercase">
+                        {note.date}
+                      </p>
+                      <h3 className="mt-3 font-display text-xl font-semibold text-[#f5efe4]">
+                        {note.title}
+                      </h3>
+                      <ul className="mt-4 flex flex-col gap-2.5">
+                        {note.items.map((item) => (
+                          <li
+                            key={item}
+                            className="flex gap-3 text-sm leading-relaxed text-[#bcb4a6]"
+                          >
+                            <Sparkles
+                              className="mt-0.5 h-4 w-4 shrink-0 text-[#e08a2e]"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+
             {/* 1B. POSTER OFICIAL DA FASE BETA */}
-            <section id="fase-beta" className="border-b border-[#c9a255]/18 bg-[#09080d] py-14 sm:py-20">
+            <section id="fase-beta" className="border-b border-[#e08a2e]/18 bg-[#070a12] py-14 sm:py-20">
               <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-                <div className="overflow-hidden rounded-sm border border-[#c9a255]/30 bg-[#060508]">
+                <div className="overflow-hidden rounded-sm border border-[#e08a2e]/30 bg-[#05070d]">
                   <SafeImage
                     src={BETA_POSTER_ART}
                     alt="Poster oficial: DARKORIA em fase beta até a primavera de 2027 — jogue grátis no celular"
                     fallbackTitle="DARKORIA — Fase Beta"
                     className="aspect-[1200/630] w-full object-cover"
                   />
-                  <div className="flex flex-col items-start gap-4 border-t border-[#c9a255]/18 bg-[#0c0b10] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+                  <div className="flex flex-col items-start gap-4 border-t border-[#e08a2e]/18 bg-[#0a0e18] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
                     <div>
-                      <p className="text-xs font-semibold tracking-[0.22em] text-[#e2c583] uppercase">
+                      <p className="text-xs font-semibold tracking-[0.22em] text-[#f2b25c] uppercase">
                         Fase beta até a primavera de 2027
                       </p>
                       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#d4ccbe] sm:text-base">
                         O DARKORIA já pode ser jogado grátis no celular, sem baixar.
                         A previsão de término da fase beta é a{' '}
-                        <strong className="text-[#f3e4be]">primavera de 2027</strong> —
+                        <strong className="text-[#f6d9a8]">primavera de 2027</strong> —
                         até lá, jogue, explore e conte o que achou.
                       </p>
                     </div>
@@ -424,19 +1118,19 @@ export default function App() {
                       href={GAME_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583] whitespace-nowrap"
+                      className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c] whitespace-nowrap"
                     >
                       Jogar grátis
                       <ExternalLink className="h-4 w-4" />
                     </a>
                   </div>
-                  <div className="border-t border-[#c9a255]/18 bg-[#09080d] p-5 sm:p-7">
+                  <div className="border-t border-[#e08a2e]/18 bg-[#070a12] p-5 sm:p-7">
                     <h2 className="font-display text-xl font-semibold text-[#f5efe4] sm:text-2xl">
                       O que esperar da fase beta
                     </h2>
                     <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                      <div className="rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-4">
-                        <h3 className="text-sm font-semibold tracking-[0.14em] text-[#e2c583] uppercase">
+                      <div className="rounded-sm border border-[#ece5d8]/12 bg-[#0a0e18] p-4">
+                        <h3 className="text-sm font-semibold tracking-[0.14em] text-[#f2b25c] uppercase">
                           Possíveis erros
                         </h3>
                         <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
@@ -444,8 +1138,8 @@ export default function App() {
                           problemas temporários enquanto o jogo é testado e ajustado.
                         </p>
                       </div>
-                      <div className="rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-4">
-                        <h3 className="text-sm font-semibold tracking-[0.14em] text-[#e2c583] uppercase">
+                      <div className="rounded-sm border border-[#ece5d8]/12 bg-[#0a0e18] p-4">
+                        <h3 className="text-sm font-semibold tracking-[0.14em] text-[#f2b25c] uppercase">
                           Atualizações
                         </h3>
                         <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
@@ -453,8 +1147,8 @@ export default function App() {
                           toda a fase beta, até a primavera de 2027.
                         </p>
                       </div>
-                      <div className="rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-4">
-                        <h3 className="text-sm font-semibold tracking-[0.14em] text-[#e2c583] uppercase">
+                      <div className="rounded-sm border border-[#ece5d8]/12 bg-[#0a0e18] p-4">
+                        <h3 className="text-sm font-semibold tracking-[0.14em] text-[#f2b25c] uppercase">
                           Progresso protegido
                         </h3>
                         <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
@@ -463,8 +1157,8 @@ export default function App() {
                           beta, não prometemos preservação absoluta em todas as situações.
                         </p>
                       </div>
-                      <div className="rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-4">
-                        <h3 className="text-sm font-semibold tracking-[0.14em] text-[#e2c583] uppercase">
+                      <div className="rounded-sm border border-[#ece5d8]/12 bg-[#0a0e18] p-4">
+                        <h3 className="text-sm font-semibold tracking-[0.14em] text-[#f2b25c] uppercase">
                           Seu feedback importa
                         </h3>
                         <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
@@ -474,26 +1168,26 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => navigate({ kind: 'support' })}
-                          className="mt-4 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#c9a255]/55 bg-[#c9a255]/10 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#f3e4be] uppercase transition-colors hover:bg-[#c9a255] hover:text-[#09080c] cursor-pointer"
+                          className="mt-4 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#e08a2e]/55 bg-[#e08a2e]/10 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e] hover:text-[#09080c] cursor-pointer"
                         >
                           Relatar erro ou sugerir melhoria
                         </button>
                       </div>
                     </div>
-                    <h3 className="mt-7 text-sm font-semibold tracking-[0.14em] text-[#e2c583] uppercase">
+                    <h3 className="mt-7 text-sm font-semibold tracking-[0.14em] text-[#f2b25c] uppercase">
                       Etapas da apresentação
                     </h3>
                     <ol className="mt-3 grid gap-3 sm:grid-cols-3">
-                      <li className="rounded-sm border border-[#c9a255]/45 bg-[#c9a255]/10 p-4">
-                        <p className="font-display text-base font-semibold text-[#f3e4be]">
-                          1. Identificação <span className="text-[#e2c583]">(atual)</span>
+                      <li className="rounded-sm border border-[#e08a2e]/45 bg-[#e08a2e]/10 p-4">
+                        <p className="font-display text-base font-semibold text-[#f6d9a8]">
+                          1. Identificação <span className="text-[#f2b25c]">(atual)</span>
                         </p>
                         <p className="mt-1.5 text-sm leading-relaxed text-[#d4ccbe]">
                           O jogo se apresenta em fase beta, com poster, previsão até a
                           primavera de 2027 e canal de feedback aberto.
                         </p>
                       </li>
-                      <li className="rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-4">
+                      <li className="rounded-sm border border-[#ece5d8]/12 bg-[#0a0e18] p-4">
                         <p className="font-display text-base font-semibold text-[#f5efe4]">
                           2. Após validação
                         </p>
@@ -502,7 +1196,7 @@ export default function App() {
                           para a etapa seguinte.
                         </p>
                       </li>
-                      <li className="rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-4">
+                      <li className="rounded-sm border border-[#ece5d8]/12 bg-[#0a0e18] p-4">
                         <p className="font-display text-base font-semibold text-[#f5efe4]">
                           3. Lançamento oficial
                         </p>
@@ -517,9 +1211,9 @@ export default function App() {
             </section>
 
             {/* 1C. TAMBÉM ESTAMOS NESSES LUGARES */}
-            <section id="canais-oficiais" className="border-b border-[#c9a255]/18 bg-[#0c0b10] py-14 sm:py-20">
+            <section id="canais-oficiais" className="border-b border-[#e08a2e]/18 bg-[#0a0e18] py-14 sm:py-20">
               <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-                <p className="text-xs font-semibold tracking-[0.22em] text-[#e2c583] uppercase">
+                <p className="text-xs font-semibold tracking-[0.22em] text-[#f2b25c] uppercase">
                   Canais oficiais
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-semibold text-[#f5efe4] sm:text-3xl">
@@ -562,13 +1256,13 @@ export default function App() {
                       href={channel.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group rounded-sm border border-[#ebe6dc]/12 bg-[#09080d] p-5 transition-colors hover:border-[#c9a255]/55"
+                      className="group rounded-sm border border-[#ece5d8]/12 bg-[#070a12] p-5 transition-colors hover:border-[#e08a2e]/55"
                     >
                       <span className="flex items-center justify-between gap-3">
-                        <span className="font-display text-lg font-semibold text-[#f3e4be]">
+                        <span className="font-display text-lg font-semibold text-[#f6d9a8]">
                           {channel.name}
                         </span>
-                        <ExternalLink className="h-4 w-4 shrink-0 text-[#c9a255] transition-transform group-hover:translate-x-0.5" />
+                        <ExternalLink className="h-4 w-4 shrink-0 text-[#e08a2e] transition-transform group-hover:translate-x-0.5" />
                       </span>
                       <span className="mt-2 block text-sm leading-relaxed text-[#d4ccbe]">
                         {channel.detail}
@@ -580,9 +1274,9 @@ export default function App() {
             </section>
 
             {/* 1D. PERGUNTAS FREQUENTES — BETA E PLATAFORMAS */}
-            <section id="perguntas" className="border-b border-[#c9a255]/18 bg-[#09080d] py-14 sm:py-20">
+            <section id="perguntas" className="border-b border-[#e08a2e]/18 bg-[#070a12] py-14 sm:py-20">
               <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-                <p className="text-xs font-semibold tracking-[0.22em] text-[#e2c583] uppercase">
+                <p className="text-xs font-semibold tracking-[0.22em] text-[#f2b25c] uppercase">
                   Perguntas frequentes
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-semibold text-[#f5efe4] sm:text-3xl">
@@ -592,7 +1286,7 @@ export default function App() {
                   {[
                     {
                       q: 'O DARKORIA é grátis? Preciso baixar?',
-                      a: 'É grátis e não precisa baixar: jogue direto no navegador do celular ou do computador pelo botão Jogar grátis. No Android, dá para instalar como aplicativo na tela inicial, também grátis.',
+                      a: 'É grátis e não precisa baixar: jogue direto no navegador do celular ou do computador pelo botão Jogar agora. No Android, dá para instalar como aplicativo na tela inicial, também grátis.',
                     },
                     {
                       q: 'Até quando vai a fase beta?',
@@ -621,9 +1315,9 @@ export default function App() {
                   ].map((item) => (
                     <details
                       key={item.q}
-                      className="group rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-5"
+                      className="group rounded-sm border border-[#ece5d8]/12 bg-[#0a0e18] p-5"
                     >
-                      <summary className="cursor-pointer font-display text-base font-semibold text-[#f3e4be] marker:text-[#c9a255]">
+                      <summary className="cursor-pointer font-display text-base font-semibold text-[#f6d9a8] marker:text-[#e08a2e]">
                         {item.q}
                       </summary>
                       <p className="mt-3 text-sm leading-relaxed text-[#d4ccbe] sm:text-base">
@@ -635,702 +1329,30 @@ export default function App() {
               </div>
             </section>
 
-            {/* 2. TRAILER / PRÉVIA CINEMATOGRÁFICA */}
-            <section className="py-20 sm:py-24">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                  <div>
-                    <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
-                      Apresentação do Universo
-                    </p>
-                    <h2 className="mt-2 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
-                      Prévia Cinematográfica
-                    </h2>
-                  </div>
-                  <p className="max-w-md text-sm text-[#ada598]">
-                    Uma travessia visual pelos cinco domínios elementais e pelo juramento que
-                    manteve Azrak selado por milênios.
-                  </p>
-                </div>
-
-                <TrailerReel />
-              </div>
-            </section>
-
-            {/* 3. A GUERRA ANCESTRAL & HISTÓRIA OFICIAL */}
-            <section id="historia" className="border-t border-[#c9a255]/12 py-24">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.55 }}
-                  className="max-w-2xl"
-                >
-                  <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
-                    Crônica Oficial · 4 Capítulos
-                  </p>
-                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
-                    A Guerra Ancestral
-                  </h2>
-                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
-                    Percorra a origem de Azrak, o Devorador de Almas, a batalha dos cinco
-                    dragões e o sacrifício que espalhou seus ovos pelo continente de Darkoria.
-                  </p>
-                </motion.div>
-
-                {/* Full-width cinematic mural of the Ancient War — clean art + caption below */}
-                <motion.div
-                  initial={{ opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.6 }}
-                  className="mt-10 flex flex-col overflow-hidden rounded-sm border border-[#c9a255]/25 bg-zinc-950"
-                >
-                  <div className="aspect-video w-full overflow-hidden bg-[#060508]">
-                    <SafeImage
-                      src={ANCIENT_WAR_ART}
-                      alt="A Guerra Ancestral: os cinco dragões unindo seus poderes para selar Azrak"
-                      fallbackTitle="A Guerra Ancestral"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="border-t border-[#c9a255]/15 bg-zinc-950 p-5 sm:p-8">
-                    <p className="text-xs font-medium tracking-[0.18em] text-[#e2c583] uppercase">
-                      Há dez mil anos
-                    </p>
-                    <p className="mt-1.5 max-w-2xl font-display text-lg font-semibold text-[#f5efe4] sm:text-2xl">
-                      O sacrifício dos cinco guardiões partiu o céu e selou a dimensão
-                      proibida.
-                    </p>
-                  </div>
-                </motion.div>
-
-                <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-                  {/* Chapter tabs */}
-                  <div className="flex flex-col gap-2 lg:col-span-4">
-                    {STORY_CHAPTERS.map((chap, idx) => {
-                      const active = idx === activeChapter;
-                      return (
-                        <button
-                          key={chap.number}
-                          type="button"
-                          onClick={() => setActiveChapter(idx)}
-                          className={`flex min-h-[72px] flex-col justify-center rounded-sm border px-5 py-4 text-left transition-colors cursor-pointer ${
-                            active
-                              ? 'border-[#c9a255]/70 bg-[#131118]'
-                              : 'border-[#ebe6dc]/10 bg-[#0b0a0f] hover:border-[#c9a255]/35'
-                          }`}
-                        >
-                          <span className="text-xs font-medium tracking-[0.14em] text-[#c9a255] uppercase">
-                            {chap.number} <span aria-hidden="true">·</span> {chap.era}
-                          </span>
-                          <span className="mt-1 font-display text-lg font-semibold text-[#f3ece0]">
-                            {chap.title}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Active chapter prose */}
-                  <div className="rounded-sm border border-[#c9a255]/20 bg-[#0c0b10] p-6 sm:p-10 lg:col-span-8">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={activeChapter}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        transition={{ duration: 0.25 }}
-                      >
-                        <p className="text-xs font-medium tracking-[0.18em] text-[#c9a255] uppercase">
-                          {STORY_CHAPTERS[activeChapter].number} ·{' '}
-                          {STORY_CHAPTERS[activeChapter].era}
-                        </p>
-                        <h3 className="mt-3 font-display text-2xl font-semibold text-[#f5efe4] sm:text-3xl">
-                          {STORY_CHAPTERS[activeChapter].title}
-                        </h3>
-                        <p className="mt-4 text-base font-medium leading-relaxed text-[#e3dcd0]">
-                          {STORY_CHAPTERS[activeChapter].summary}
-                        </p>
-                        <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#beb6a8] sm:text-base">
-                          {STORY_CHAPTERS[activeChapter].paragraphs.map((p, i) => (
-                            <p key={i}>{p}</p>
-                          ))}
-                        </div>
-
-                        <blockquote className="mt-8 rounded-sm border border-[#c9a255]/22 bg-[#121018] p-5 sm:p-6">
-                          <p className="font-display text-base italic leading-relaxed text-[#f3e4be] sm:text-lg">
-                            “{STORY_CHAPTERS[activeChapter].dialogue.line}”
-                          </p>
-                          <footer className="mt-3 text-xs tracking-[0.14em] text-[#a9a093] uppercase">
-                            — {STORY_CHAPTERS[activeChapter].dialogue.speaker}
-                          </footer>
-                        </blockquote>
-
-                        <button
-                          type="button"
-                          onClick={() => navigate({ kind: 'timeline' })}
-                          className="mt-6 inline-flex min-h-[42px] items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#e2c583] uppercase hover:text-[#f5efe4] cursor-pointer"
-                        >
-                          Explorar Cronologia Oficial interativa
-                          <ArrowRight className="h-4 w-4" />
-                        </button>
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* 4. OS CINCO OVOS PERDIDOS */}
-            <section className="border-t border-[#c9a255]/12 bg-[#09080d] py-24">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="max-w-2xl">
-                  <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
-                    A Dispersão Mágica
-                  </p>
-                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
-                    Os Cinco Ovos Perdidos
-                  </h2>
-                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
-                    No instante do sacrifício, a explosão do selo lançou cinco relíquias vivas
-                    aos extremos do continente. Cada ovo guarda a semente de um dragão ancestral.
-                  </p>
-                </div>
-
-                <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-                  {DRAGONS.map((dragon, idx) => (
-                    <motion.button
-                      key={`egg-${dragon.id}`}
-                      type="button"
-                      initial={{ opacity: 0, y: 18 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.15 }}
-                      transition={{ duration: 0.45, delay: idx * 0.06 }}
-                      onClick={() => openDragon(dragon.id)}
-                      className="group relative flex flex-col justify-between overflow-hidden rounded-sm border border-[#ebe6dc]/14 bg-[#0d0c12] text-left transition-colors hover:border-[#c9a255]/65 cursor-pointer"
-                    >
-                      {/* Clean unobstructed artwork above card body */}
-                      <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#ebe6dc]/10 bg-[#060508]">
-                        <SafeImage
-                          src={dragon.image}
-                          alt={`Ovo ${dragon.eggTitle} de ${dragon.name}`}
-                          fallbackTitle={dragon.eggTitle}
-                          accentHex={dragon.accentHex}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </div>
-
-                      <div className="flex flex-1 flex-col justify-between p-5">
-                        <div>
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-mono text-[#8e8679] tabular-nums">
-                              0{idx + 1}
-                            </span>
-                            <span
-                              className="font-medium tracking-[0.12em] uppercase"
-                              style={{ color: dragon.accentHex }}
-                            >
-                              {dragon.element}
-                            </span>
-                          </div>
-                          <h3 className="mt-2 font-display text-lg font-semibold text-[#f5efe4]">
-                            {dragon.eggTitle}
-                          </h3>
-                          <p className="mt-0.5 text-xs font-medium text-[#d8c7a3]">
-                            Ovo de {dragon.name}
-                          </p>
-                          <p className="mt-2 text-xs leading-relaxed text-[#b2aa9c]">
-                            {dragon.eggRegion}
-                          </p>
-                          <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#9a9285]">
-                            {dragon.eggLore}
-                          </p>
-                        </div>
-
-                        <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#e2c583]">
-                          Explorar relicário
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                        </span>
-                      </div>
-                    </motion.button>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* 5. GALERIA DOS CINCO DRAGÕES */}
-            <section id="dragoes" className="border-t border-[#c9a255]/12 py-24">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                  <div className="max-w-2xl">
-                    <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
-                      Panteão Elemental
-                    </p>
-                    <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
-                      Os Cinco Dragões Ancestrais
-                    </h2>
-                    <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
-                      Clique em qualquer dragão para abrir sua página individual completa com
-                      origem, poderes, habilidades, incubação e estágios evolutivos.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Asymmetric editorial grid (2 prominent + 3 balanced) */}
-                <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-6">
-                  {DRAGONS.map((dragon, idx) => {
-                    const spanClass = idx < 2 ? 'md:col-span-3' : 'md:col-span-2';
-                    return (
-                      <button
-                        key={dragon.id}
-                        type="button"
-                        onClick={() => openDragon(dragon.id)}
-                        className={`group overflow-hidden rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] text-left transition-colors hover:border-[#c9a255]/65 cursor-pointer ${spanClass}`}
-                      >
-                        <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#ebe6dc]/10 bg-[#060508]">
-                          <SafeImage
-                            src={dragon.image}
-                            alt={`${dragon.name} — ${dragon.element}`}
-                            fallbackTitle={dragon.name}
-                            accentHex={dragon.accentHex}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        </div>
-
-                        <div className="p-6">
-                          <p
-                            className="text-xs font-medium tracking-[0.18em] uppercase"
-                            style={{ color: dragon.accentHex }}
-                          >
-                            Elemento {dragon.element}
-                          </p>
-                          <h3 className="mt-1.5 font-display text-2xl font-semibold tracking-[0.08em] text-[#f5efe4]">
-                            {dragon.name}
-                          </h3>
-                          <p className="mt-1 text-xs font-medium text-[#d7c6a0]">
-                            {dragon.title}
-                          </p>
-                          <p className="mt-3 text-sm leading-relaxed text-[#b8b0a2]">
-                            {dragon.shortSummary}
-                          </p>
-                          <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-[#e2c583] uppercase">
-                            Abrir página do dragão
-                            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
-
-            {/* 6. GALERIA DOS HERÓIS */}
-            <section id="herois" className="border-t border-[#c9a255]/12 bg-[#09080d] py-24">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="max-w-2xl">
-                  <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
-                    Protagonistas de Darkoria
-                  </p>
-                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
-                    Galeria dos Heróis
-                  </h2>
-                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
-                    Conheça Kael, Morvan, Lunara, Ryker e Theron — os cinco heróis jogáveis
-                    oficiais na luta contra o enfraquecimento do selo. Selecione um herói para
-                    abrir seu dossiê completo.
-                  </p>
-                </div>
-
-                <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {HEROES.map((hero, idx) => (
-                    <motion.button
-                      key={hero.id}
-                      type="button"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.15 }}
-                      transition={{ duration: 0.5, delay: idx * 0.08 }}
-                      onClick={() => openHero(hero.id)}
-                      className="group flex flex-col overflow-hidden rounded-sm border border-[#ebe6dc]/12 bg-[#0d0c12] text-left transition-colors hover:border-[#c9a255]/65 cursor-pointer"
-                    >
-                      <div className="aspect-[3/4] w-full overflow-hidden bg-[#060508]">
-                        <SafeImage
-                          src={hero.image}
-                          alt={`${hero.name} — ${hero.title}`}
-                          fallbackTitle={hero.name}
-                          accentHex={hero.accentHex}
-                          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="flex flex-1 flex-col justify-between border-t border-[#ebe6dc]/10 bg-zinc-950 p-6">
-                        <div>
-                          <p
-                            className="text-xs font-medium tracking-[0.16em] uppercase"
-                            style={{ color: hero.accentHex }}
-                          >
-                            {hero.archetype}
-                          </p>
-                          <h3 className="mt-1 font-display text-2xl font-semibold tracking-[0.1em] text-[#f5efe4]">
-                            {hero.name}
-                          </h3>
-                          <p className="mt-1 text-xs text-[#9e9688]">{hero.origin}</p>
-                          <p className="mt-1 font-display text-base font-semibold text-[#e2c583]">
-                            {hero.title}
-                          </p>
-                          <p className="mt-2.5 text-sm leading-relaxed text-[#b9b1a3]">
-                            {hero.shortSummary}
-                          </p>
-                        </div>
-                        <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-[#e2c583] uppercase">
-                          Ver ficha completa
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                        </span>
-                      </div>
-                    </motion.button>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* 7. MAPA INTERATIVO DO MUNDO */}
-            <WorldMapSection onOpenDragon={openDragon} />
-
-            {/* 8. BESTIÁRIO DE MONSTROS E CHEFES */}
-            <section id="bestiario" className="border-t border-[#c9a255]/12 bg-[#09080d] py-24">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-                  <div className="max-w-2xl">
-                    <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
-                      Registro de Ameaças
-                    </p>
-                    <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
-                      Bestiário de Monstros e Chefes
-                    </h2>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {(
-                      [
-                        'Todos',
-                        'Chefe Supremo',
-                        'Guardião Corrompido',
-                        'Criatura Ancestral',
-                      ] as BestiaryFilter[]
-                    ).map((cat) => (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => setBestiaryFilter(cat)}
-                        className={`min-h-[38px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                          bestiaryFilter === cat
-                            ? 'border-[#c9a255] bg-[#c9a255]/15 text-[#f3e4be]'
-                            : 'border-[#ebe6dc]/15 bg-[#0c0b10] text-[#b4ac9f] hover:border-[#c9a255]/45'
-                        }`}
-                      >
-                        {cat}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Azrak Boss Spotlight — clean artwork above dark block */}
-                <motion.div
-                  initial={{ opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.55 }}
-                  className="mt-10 flex flex-col overflow-hidden rounded-sm border border-[#8b5fbf]/45 bg-zinc-950"
-                >
-                  <div className="aspect-video w-full overflow-hidden bg-[#060508]">
-                    <SafeImage
-                      src={AZRAK_BOSS_ART}
-                      alt="Azrak, o Devorador de Almas emergindo da Fenda das Sombras"
-                      fallbackTitle="AZRAK, o Devorador de Almas"
-                      accentHex="#8b5fbf"
-                      className="h-full w-full object-cover object-center"
-                    />
-                  </div>
-                  <div className="border-t border-[#8b5fbf]/30 bg-zinc-950 p-6 sm:p-10">
-                    <div className="max-w-2xl">
-                      <p className="text-xs font-semibold tracking-[0.2em] text-[#a77ed6] uppercase">
-                        Chefe Supremo <span aria-hidden="true">·</span> Dimensão Proibida
-                      </p>
-                      <h3 className="mt-2 font-display text-2xl font-semibold text-[#f5efe4] sm:text-4xl">
-                        AZRAK, o Devorador de Almas
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#d4ccdc] sm:text-base">
-                        Preso há dez mil anos pelo sacrifício dos cinco dragões. Agora o selo
-                        racha, e suas emanações corrompem cada canto de Darkoria.
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-
-                <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                  {filteredBestiary.map((entry) => (
-                    <article
-                      key={entry.id}
-                      className={`flex flex-col justify-between rounded-sm border p-6 ${
-                        entry.id === 'azrak'
-                          ? 'border-[#8b5fbf]/55 bg-[#120e19] md:col-span-2 lg:col-span-1'
-                          : 'border-[#ebe6dc]/12 bg-[#0d0c12]'
-                      }`}
-                    >
-                      <div>
-                        <div className="flex items-start justify-between gap-3">
-                          <span
-                            className="text-xs font-medium tracking-[0.12em] uppercase"
-                            style={{ color: entry.accentHex }}
-                          >
-                            {entry.classification}
-                          </span>
-                          <Skull
-                            className="h-4 w-4 shrink-0 opacity-70"
-                            style={{ color: entry.accentHex }}
-                          />
-                        </div>
-                        <h3 className="mt-2 font-display text-xl font-semibold text-[#f5efe4]">
-                          {entry.name}
-                        </h3>
-                        <p className="mt-1 text-xs text-[#9c9487]">
-                          {entry.region} <span aria-hidden="true">·</span> {entry.element}
-                        </p>
-                        <p className="mt-3 text-sm leading-relaxed text-[#c2baab]">
-                          {entry.description}
-                        </p>
-                      </div>
-                      <div className="mt-5 border-t border-[#ebe6dc]/8 pt-4 text-xs text-[#a59d90]">
-                        <span className="font-medium text-[#e2c583]">Ameaça:</span>{' '}
-                        {entry.threatLevel} <span aria-hidden="true">·</span> {entry.loreOrigin}
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* 9. SISTEMA DE EVOLUÇÃO DOS DRAGÕES */}
-            <section className="border-t border-[#c9a255]/12 py-24">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="max-w-2xl">
-                  <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
-                    Progressão Draconiana · Já no Jogo
-                  </p>
-                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
-                    Sistema de Evolução dos Dragões
-                  </h2>
-                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
-                    Do ovo adormecido até a forma ancestral completa: os cinco estágios já
-                    estão no jogo, com modelos 3D dos dragões nas formas base, adulta e
-                    ancestral — e dos heróis e NPCs que cruzam o seu caminho.
-                  </p>
-                </div>
-
-                <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                  {EVOLUTION_STAGES.map((stage) => (
-                    <div
-                      key={stage.index}
-                      className="flex flex-col justify-between rounded-sm border border-[#c9a255]/18 bg-[#0c0b10] p-6"
-                    >
-                      <div>
-                        <span className="font-mono text-xs font-medium tracking-[0.14em] text-[#c9a255] tabular-nums">
-                          0{stage.index} · {stage.phase.toUpperCase()}
-                        </span>
-                        <h3 className="mt-3 font-display text-lg font-semibold text-[#f5efe4]">
-                          {stage.title}
-                        </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed text-[#bcb4a6]">
-                          {stage.description}
-                        </p>
-                      </div>
-                      <div className="mt-5 border-t border-[#ebe6dc]/8 pt-4 text-xs text-[#9c9487]">
-                        <span className="block text-[#e2c583]">{stage.requirement}</span>
-                        <span className="mt-1 block">{stage.visualTransformation}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-
-            {/* 9B. SISTEMAS DO JOGO */}
-            <section id="sistemas" className="border-t border-[#c9a255]/12 bg-[#09080d] py-24">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="max-w-2xl">
-                  <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
-                    Jogue Darkoria · Sistemas
-                  </p>
-                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
-                    O Que Você Faz no Jogo
-                  </h2>
-                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
-                    Além da crônica, Darkoria é um RPG de ação 3D jogável no navegador, com
-                    sistemas completos de progressão, cooperação e competição.
-                  </p>
-                </div>
-
-                <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {GAME_SYSTEMS.map((system) => {
-                    const Icon = SYSTEM_ICONS[system.id] ?? Sparkles;
-                    return (
-                      <article
-                        key={system.id}
-                        className="rounded-sm border border-[#c9a255]/18 bg-[#0c0b10] p-6"
-                      >
-                        <Icon className="h-6 w-6 text-[#c9a255]" aria-hidden="true" />
-                        <h3 className="mt-4 font-display text-lg font-semibold text-[#f5efe4]">
-                          {system.title}
-                        </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed text-[#bcb4a6]">
-                          {system.description}
-                        </p>
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
-
-            {/* 10. GALERIA OFICIAL DO UNIVERSO */}
-            <section className="border-t border-[#c9a255]/12 bg-[#09080d] py-24">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-                  <div>
-                    <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
-                      Acervo Visual · {GALLERY_ITEMS.length} Obras Exclusivas
-                    </p>
-                    <h2 className="mt-2 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
-                      Galeria Cinematográfica
-                    </h2>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {(
-                      ['Todas', 'Dragões', 'Heróis', 'Cenários & Guerra', 'Chefes'] as const
-                    ).map((cat) => (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => setGalleryCategory(cat)}
-                        className={`min-h-[38px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                          galleryCategory === cat
-                            ? 'border-[#c9a255] bg-[#c9a255]/15 text-[#f3e4be]'
-                            : 'border-[#ebe6dc]/15 bg-[#0c0b10] text-[#b4ac9f] hover:border-[#c9a255]/45'
-                        }`}
-                      >
-                        {cat}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredGallery.map((item) => (
-                    <button
-                      key={item.title}
-                      type="button"
-                      onClick={() => setLightboxImage(item)}
-                      className="group relative overflow-hidden rounded-sm border border-[#ebe6dc]/12 bg-[#060508] text-left cursor-pointer"
-                    >
-                      <div className="aspect-[16/10] w-full overflow-hidden">
-                        <SafeImage
-                          src={item.image}
-                          alt={item.title}
-                          fallbackTitle={item.title}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="flex items-center justify-between gap-3 border-t border-[#ebe6dc]/8 bg-[#0c0b10] px-4 py-3">
-                        <div className="min-w-0">
-                          <h3 className="truncate font-display text-sm font-semibold text-[#f3ece0]">
-                            {item.title}
-                          </h3>
-                          <p className="truncate text-xs text-[#9e9688]">{item.caption}</p>
-                        </div>
-                        <Maximize2 className="h-4 w-4 shrink-0 text-[#c9a255] opacity-70 transition-opacity group-hover:opacity-100" />
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-
-            {/* 10B. ATUALIZAÇÕES DO JOGO */}
-            <section id="novidades" className="border-t border-[#c9a255]/12 py-24">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="max-w-2xl">
-                  <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
-                    Crônica do Reino · Atualizações
-                  </p>
-                  <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
-                    Novidades de Darkoria
-                  </h2>
-                  <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
-                    O jogo continua evoluindo. Veja o que entrou nas atualizações mais
-                    recentes.
-                  </p>
-                </div>
-
-                <div className="mt-12 flex flex-col gap-4">
-                  {PATCH_NOTES.map((note) => (
-                    <article
-                      key={`${note.date}-${note.title}`}
-                      className="rounded-sm border border-[#c9a255]/18 bg-[#0c0b10] p-6 sm:p-8"
-                    >
-                      <p className="font-mono text-xs font-medium tracking-[0.14em] text-[#c9a255] uppercase">
-                        {note.date}
-                      </p>
-                      <h3 className="mt-3 font-display text-xl font-semibold text-[#f5efe4]">
-                        {note.title}
-                      </h3>
-                      <ul className="mt-4 flex flex-col gap-2.5">
-                        {note.items.map((item) => (
-                          <li
-                            key={item}
-                            className="flex gap-3 text-sm leading-relaxed text-[#bcb4a6]"
-                          >
-                            <Sparkles
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[#c9a255]"
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            </section>
-
             {/* 11. BAIXAR / INSTALAR O JOGO — DISTRIBUIÇÃO */}
             <section
               id="baixar"
-              className="border-t border-[#c9a255]/25 bg-[#09080d] py-20 sm:py-28"
+              className="border-t border-[#e08a2e]/25 bg-[#070a12] py-20 sm:py-28"
             >
               <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-                <p className="text-xs font-medium tracking-[0.22em] text-[#e2c583] uppercase">
+                <EclipseRachado className="mx-auto h-16 w-16" />
+                <p className="mt-5 text-xs font-medium tracking-[0.22em] text-[#f2b25c] uppercase">
                   O Chamado Está Feito
                 </p>
                 <h2 className="mt-4 font-display text-3xl font-semibold text-[#f5efe4] sm:text-5xl">
-                  Baixar / Instalar o jogo
+                  A noite já começou. Você vem?
                 </h2>
                 <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#d4ccbe]">
                   Encontre os cinco ovos e desperte os dragões. Abra o DARKORIA no
                   celular e toque em{' '}
-                  <strong className="text-[#f3e4be]">“Instalar o jogo”</strong> para ele
+                  <strong className="text-[#f6d9a8]">“Instalar o jogo”</strong> para ele
                   virar um aplicativo na sua tela inicial, com ícone próprio e tela
                   cheia.
                 </p>
 
                 <div className="mx-auto mt-8 grid max-w-2xl gap-3 text-left sm:grid-cols-2">
-                  <div className="rounded-sm border border-[#c9a255]/25 bg-[#060508]/70 p-4">
-                    <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#e2c583] uppercase">
+                  <div className="rounded-sm border border-[#e08a2e]/25 bg-[#05070d]/70 p-4">
+                    <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#f2b25c] uppercase">
                       <Smartphone className="h-4 w-4" /> Android
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
@@ -1338,8 +1360,8 @@ export default function App() {
                       DARKORIA aparece na tela inicial.
                     </p>
                   </div>
-                  <div className="rounded-sm border border-[#c9a255]/25 bg-[#060508]/70 p-4">
-                    <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#e2c583] uppercase">
+                  <div className="rounded-sm border border-[#e08a2e]/25 bg-[#05070d]/70 p-4">
+                    <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#f2b25c] uppercase">
                       <Smartphone className="h-4 w-4" /> iPhone
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
@@ -1355,7 +1377,7 @@ export default function App() {
                     href={GAME_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-[#e2c583] underline decoration-[#c9a255]/50 underline-offset-4 hover:text-[#f3e4be]"
+                    className="font-semibold text-[#f2b25c] underline decoration-[#e08a2e]/50 underline-offset-4 hover:text-[#f6d9a8]"
                   >
                     darkoria-rpg.vercel.app
                   </a>
@@ -1366,7 +1388,7 @@ export default function App() {
                     href={GAME_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-8 py-3 text-xs font-semibold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583]"
+                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-8 py-3 text-xs font-semibold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c]"
                   >
                     <Download className="h-4 w-4" />
                     Baixar / Instalar o jogo
@@ -1375,7 +1397,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={shareGameLink}
-                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-sm border border-[#e2c583]/55 bg-[#060508]/60 px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[#f3e4be] uppercase backdrop-blur-sm transition-colors hover:bg-[#c9a255]/15 cursor-pointer"
+                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-sm border border-[#f2b25c]/55 bg-[#05070d]/60 px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[#f6d9a8] uppercase backdrop-blur-sm transition-colors hover:bg-[#e08a2e]/15 cursor-pointer"
                   >
                     {gameLinkCopied ? (
                       <Check className="h-4 w-4" />
@@ -1387,7 +1409,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={downloadWhitepaper}
-                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-sm border border-[#e2c583]/35 bg-transparent px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[#d4ccbe] uppercase transition-colors hover:bg-[#c9a255]/10 cursor-pointer"
+                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-sm border border-[#f2b25c]/35 bg-transparent px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[#d4ccbe] uppercase transition-colors hover:bg-[#e08a2e]/10 cursor-pointer"
                   >
                     <FileDown className="h-4 w-4" />
                     Baixar Whitepaper (PDF)
@@ -1408,7 +1430,7 @@ export default function App() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="no-print fixed inset-0 z-[100] flex items-center justify-center bg-[#040306]/92 p-4 backdrop-blur-sm"
+            className="no-print fixed inset-0 z-[100] flex items-center justify-center bg-[#03050a]/92 p-4 backdrop-blur-sm"
             onClick={() => setLightboxImage(null)}
             role="dialog"
             aria-modal="true"
@@ -1418,18 +1440,18 @@ export default function App() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="relative max-w-5xl w-full overflow-hidden rounded-sm border border-[#c9a255]/30 bg-[#0c0b10]"
+              className="relative max-w-5xl w-full overflow-hidden rounded-sm border border-[#e08a2e]/30 bg-[#0a0e18]"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setLightboxImage(null)}
                 aria-label="Fechar imagem"
-                className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#ebe6dc]/25 bg-[#060508]/80 text-[#f5efe4] hover:border-[#c9a255] cursor-pointer"
+                className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#ece5d8]/25 bg-[#05070d]/80 text-[#f5efe4] hover:border-[#e08a2e] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
-              <div className="max-h-[76vh] overflow-hidden bg-[#060508]">
+              <div className="max-h-[76vh] overflow-hidden bg-[#05070d]">
                 <SafeImage
                   src={lightboxImage.image}
                   alt={lightboxImage.title}
@@ -1437,7 +1459,7 @@ export default function App() {
                   className="mx-auto max-h-[76vh] w-full object-contain"
                 />
               </div>
-              <div className="border-t border-[#c9a255]/15 px-5 py-4">
+              <div className="border-t border-[#e08a2e]/15 px-5 py-4">
                 <h3 className="font-display text-lg font-semibold text-[#f5efe4]">
                   {lightboxImage.title}
                 </h3>

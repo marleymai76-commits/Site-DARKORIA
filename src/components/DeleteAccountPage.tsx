@@ -60,14 +60,14 @@ export function DeleteAccountPage({ onNavigate }: DeleteAccountPageProps) {
       <button
         type="button"
         onClick={() => onNavigate({ kind: 'home' })}
-        className="mb-8 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#c9a255] uppercase hover:text-[#f3e4be] cursor-pointer"
+        className="mb-8 inline-flex min-h-[40px] items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#e08a2e] uppercase hover:text-[#f6d9a8] cursor-pointer"
       >
         <ArrowLeft className="h-4 w-4" />
         Voltar ao início
       </button>
 
-      <header className="border-b border-[#c9a255]/20 pb-8">
-        <p className="text-xs font-medium tracking-[0.2em] text-[#c9a255] uppercase">
+      <header className="border-b border-[#e08a2e]/20 pb-8">
+        <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
           Solicitação de Privacidade · Acesso Público
         </p>
         <h1 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
@@ -82,8 +82,8 @@ export function DeleteAccountPage({ onNavigate }: DeleteAccountPageProps) {
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Explanation Column */}
         <div className="space-y-6 text-sm leading-relaxed text-[#ccc4b6] lg:col-span-5">
-          <div className="rounded-sm border border-[#ebe6dc]/12 bg-[#0d0c12] p-5">
-            <h2 className="font-display text-base font-semibold text-[#f3e4be]">
+          <div className="rounded-sm border border-[#ece5d8]/12 bg-[#0b101c] p-5">
+            <h2 className="font-display text-base font-semibold text-[#f6d9a8]">
               Como funciona o processo
             </h2>
             <ol className="mt-3 space-y-2.5 text-xs leading-relaxed text-[#bfb7a8] list-decimal pl-4">
@@ -112,7 +112,7 @@ export function DeleteAccountPage({ onNavigate }: DeleteAccountPageProps) {
             <button
               type="button"
               onClick={() => onNavigate({ kind: 'privacy' })}
-              className="text-[#e2c583] underline hover:text-[#f5efe4] cursor-pointer"
+              className="text-[#f2b25c] underline hover:text-[#f5efe4] cursor-pointer"
             >
               Política de Privacidade
             </button>
@@ -126,7 +126,7 @@ export function DeleteAccountPage({ onNavigate }: DeleteAccountPageProps) {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-sm border border-[#c9a255]/25 bg-[#0d0c12] p-6 sm:p-8"
+              className="rounded-sm border border-[#e08a2e]/25 bg-[#0b101c] p-6 sm:p-8"
             >
               <h2 className="font-display text-xl font-semibold text-[#f5efe4]">
                 Solicitar exclusão permanente
@@ -139,7 +139,7 @@ export function DeleteAccountPage({ onNavigate }: DeleteAccountPageProps) {
                 <div>
                   <label
                     htmlFor="delete-account-email"
-                    className="block text-xs font-semibold tracking-[0.1em] text-[#e2c583] uppercase"
+                    className="block text-xs font-semibold tracking-[0.1em] text-[#f2b25c] uppercase"
                   >
                     E-mail da conta *
                   </label>
@@ -153,7 +153,7 @@ export function DeleteAccountPage({ onNavigate }: DeleteAccountPageProps) {
                       if (error) setError('');
                     }}
                     placeholder="voce@exemplo.com"
-                    className="mt-2 min-h-[46px] w-full rounded-sm border border-[#ebe6dc]/20 bg-[#07060a] px-4 py-2.5 text-sm text-[#f5efe4] placeholder-[#6e675d] focus:border-[#c9a255] focus:outline-none focus:ring-1 focus:ring-[#c9a255]"
+                    className="mt-2 min-h-[46px] w-full rounded-sm border border-[#ece5d8]/20 bg-[#07060a] px-4 py-2.5 text-sm text-[#f5efe4] placeholder-[#6e675d] focus:border-[#e08a2e] focus:outline-none focus:ring-1 focus:ring-[#e08a2e]"
                   />
                   {error && (
                     <p className="mt-2 text-xs font-medium text-[#e07a6c]" role="alert">
@@ -165,7 +165,7 @@ export function DeleteAccountPage({ onNavigate }: DeleteAccountPageProps) {
                 <div>
                   <label
                     htmlFor="delete-account-reason"
-                    className="block text-xs font-semibold tracking-[0.1em] text-[#e2c583] uppercase"
+                    className="block text-xs font-semibold tracking-[0.1em] text-[#f2b25c] uppercase"
                   >
                     Motivo (opcional)
                   </label>
@@ -175,13 +175,13 @@ export function DeleteAccountPage({ onNavigate }: DeleteAccountPageProps) {
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
                     placeholder="Se desejar, conte brevemente o motivo da solicitação."
-                    className="mt-2 w-full rounded-sm border border-[#ebe6dc]/20 bg-[#07060a] px-4 py-3 text-sm text-[#f5efe4] placeholder-[#6e675d] focus:border-[#c9a255] focus:outline-none focus:ring-1 focus:ring-[#c9a255]"
+                    className="mt-2 w-full rounded-sm border border-[#ece5d8]/20 bg-[#07060a] px-4 py-3 text-sm text-[#f5efe4] placeholder-[#6e675d] focus:border-[#e08a2e] focus:outline-none focus:ring-1 focus:ring-[#e08a2e]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583] cursor-pointer"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c] cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" />
                   Gerar solicitação de exclusão
@@ -203,10 +203,10 @@ export function DeleteAccountPage({ onNavigate }: DeleteAccountPageProps) {
                 </div>
               </div>
 
-              <dl className="mt-6 space-y-3 border-y border-[#ebe6dc]/10 py-5 text-sm">
+              <dl className="mt-6 space-y-3 border-y border-[#ece5d8]/10 py-5 text-sm">
                 <div className="flex flex-wrap justify-between gap-2">
                   <dt className="text-[#9cb0a5]">Protocolo</dt>
-                  <dd className="font-mono font-semibold text-[#f3e4be] tabular-nums">
+                  <dd className="font-mono font-semibold text-[#f6d9a8] tabular-nums">
                     {receipt.protocol}
                   </dd>
                 </div>
@@ -229,7 +229,7 @@ export function DeleteAccountPage({ onNavigate }: DeleteAccountPageProps) {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href={mailtoHref}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c]"
                 >
                   <Mail className="h-4 w-4" />
                   Enviar confirmação por e-mail
@@ -241,7 +241,7 @@ export function DeleteAccountPage({ onNavigate }: DeleteAccountPageProps) {
                     setEmail('');
                     setReason('');
                   }}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-[#ebe6dc]/20 px-4 py-2.5 text-xs font-medium text-[#ebe6dc] hover:border-[#c9a255] cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-[#ece5d8]/20 px-4 py-2.5 text-xs font-medium text-[#ece5d8] hover:border-[#e08a2e] cursor-pointer"
                 >
                   Nova solicitação
                 </button>
