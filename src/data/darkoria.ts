@@ -1379,6 +1379,14 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Jornada do dragão e Treinamento de Atributos com arte pintada',
+    items: [
+      'A Jornada do seu dragão saiu do só texto: cada etapa tem arte pintada própria — achar o ovo, chocar, ajudar a crescer, voar montado e destruir os inimigos montado, com selo de concluída e de você está aqui.',
+      'O Treinamento de Atributos também: Ataque Dracônico, Resistência Ancestral, Velocidade de Voo e Poder Elemental com pintura própria em cada cartão, nível em destaque e custo com ouro e essência pintados.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Nova música do lobby: O Despertar dos Cinco Dragões',
     items: [
       'O lobby ganhou trilha própria, composição original feita para o DARKORIA: orquestral sombria com coro, cordas tensas e tambores de guerra, em loop.',
