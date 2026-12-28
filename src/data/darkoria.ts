@@ -1379,6 +1379,14 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Nova música do lobby: O Despertar dos Cinco Dragões',
+    items: [
+      'O lobby ganhou trilha própria, composição original feita para o DARKORIA: orquestral sombria com coro, cordas tensas e tambores de guerra, em loop.',
+      'A música começa ao tocar na tela, respeita o botão de som e o volume da música nas configurações, e não pesa no celular: toca direto no navegador, sem baixar arquivo.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Cada item com a arte certa, Conquistas viram O Relicário e Exploração com pintura das regiões',
     items: [
       'Corrigido: Adagas Gêmeas do Véu e Arco Élfico das Névoas mostravam imagem de espada. Agora cada item da Loja, Inventário e Mercado tem arte pintada do tipo certo: adaga, arco, cajado, montante, escudo, elmo, botas, manoplas, manto, amuleto, anel, relíquia, calças, chave, escama, essência, pedra e selo.',
