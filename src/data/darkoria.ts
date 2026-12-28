@@ -1376,6 +1376,9 @@ export const PATCH_NOTES: PatchNote[] = [
       'O jogo está em fase beta: já dá para jogar grátis no celular, sem baixar, e o progresso conquistado fica guardado na conta.',
       'A previsão de término da fase beta é a primavera de 2027. Até lá, o jogo continua recebendo atualizações e correções a partir do retorno dos jogadores.',
       'O poster oficial da fase beta entrou na página inicial do site, com o selo FASE BETA e a previsão até a primavera de 2027.',
+      'Na fase beta, personagens, dragões, mapas ou funcionalidades podem apresentar problemas temporários; correções e melhorias entram em atualizações contínuas.',
+      'O progresso dos jogadores é protegido e manutenções serão comunicadas, sem promessa de preservação absoluta. Na página inicial há botão para relatar erros e sugerir melhorias.',
+      'A apresentação segue três etapas: Identificação (atual), Após validação e Lançamento oficial.',
     ],
   },
   {
