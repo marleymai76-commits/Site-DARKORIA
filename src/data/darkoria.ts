@@ -7,6 +7,9 @@ export const INDIEDB_URL =
   'https://www.indiedb.com/games/darkoria-a-lenda-dos-5-dragoes';
 export const IGDB_URL =
   'https://www.igdb.com/games/darkoria-a-lenda-dos-5-dragoes';
+export const VIDEO_60S_URL = 'https://www.instagram.com/reel/DhgFZa2Pa3l/';
+export const VIDEO_60S_EMBED_URL =
+  'https://www.instagram.com/reel/DhgFZa2Pa3l/embed';
 
 export const HERO_KEY_ART = '/src/assets/images/hero_darkoria_dragon_1797327957640.webp';
 export const ANCIENT_WAR_ART = '/src/assets/images/scene_ancient_war_1797328457751.webp';
@@ -1374,6 +1377,15 @@ export interface PatchNote {
 }
 
 export const PATCH_NOTES: PatchNote[] = [
+  {
+    date: '28 de dezembro de 2026',
+    title: 'Página inicial nova: vídeo, frase e botões grandes',
+    items: [
+      'A página inicial abre com o vídeo de 60 segundos do DARKORIA e a frase da jornada: “Ache o ovo. Crie seu dragão. Voe montado nele.”',
+      'Botões grandes logo no topo: Jogar grátis no navegador, Android para instalar como aplicativo e PC na lista de espera para depois da fase beta.',
+      'Nova seção de perguntas frequentes respondendo sobre a fase beta até a primavera de 2027, Android, PC, iPhone, progresso e onde relatar erros.',
+    ],
+  },
   {
     date: '28 de dezembro de 2026',
     title: 'DARKORIA também no Game Jolt, IndieDB e IGDB',

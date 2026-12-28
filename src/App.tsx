@@ -10,6 +10,8 @@ import {
   FileDown,
   Map as MapIcon,
   Maximize2,
+  Monitor,
+  Play,
   Share2,
   ShoppingBag,
   Skull,
@@ -40,6 +42,8 @@ import {
   ITCH_URL,
   BETA_POSTER_ART,
   HERO_KEY_ART,
+  VIDEO_60S_EMBED_URL,
+  VIDEO_60S_URL,
   PATCH_NOTES,
   STORY_CHAPTERS,
   type DragonId,
@@ -283,18 +287,22 @@ export default function App() {
         {view.kind === 'home' && (
           <>
             {/* 1. CINEMATIC HERO — Clean unobstructed artwork above dark title block */}
-            <section className="flex flex-col border-b border-[#c9a255]/18 bg-[#060508]">
-              <div className="aspect-video max-h-[68vh] w-full overflow-hidden border-b border-[#c9a255]/15 bg-[#060508]">
+            <section className="relative overflow-hidden border-b border-[#c9a255]/18 bg-[#060508]">
+              <div aria-hidden="true" className="absolute inset-0 opacity-35">
                 <SafeImage
                   src={HERO_KEY_ART}
-                  alt="Dragão ancestral sobre penhasco de obsidiana observando Darkoria"
+                  alt=""
                   fallbackTitle="DARKORIA"
                   loading="eager"
                   className="h-full w-full object-cover object-center animate-ken-burns"
                 />
               </div>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-b from-[#060508]/70 via-[#060508]/85 to-[#060508]"
+              />
 
-              <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+              <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_auto] lg:px-8">
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -302,7 +310,8 @@ export default function App() {
                   className="max-w-3xl"
                 >
                   <p className="text-xs font-medium tracking-[0.26em] text-[#e2c583] uppercase">
-                    Fantasia Sombria <span aria-hidden="true">·</span> Crônica Oficial
+                    Fase beta <span aria-hidden="true">·</span> Jogue grátis no celular, sem
+                    baixar
                   </p>
                   <h1 className="text-gold-gradient mt-4 font-display text-5xl font-bold tracking-[0.16em] sm:text-7xl lg:text-[5.25rem]">
                     DARKORIA
@@ -310,32 +319,82 @@ export default function App() {
                   <p className="mt-2 font-display text-base font-semibold tracking-[0.26em] text-[#e2c583] uppercase sm:text-xl lg:text-2xl">
                     A Lenda dos Cinco Dragões
                   </p>
-                  <p className="mt-5 max-w-xl text-base leading-relaxed text-[#e0d9cc] sm:text-lg">
-                    Há 10 mil anos, cinco dragões ancestrais sacrificaram seus poderes para
-                    aprisionar Azrak, o Devorador de Almas. O selo está enfraquecendo — encontre
-                    os cinco ovos e desperte a lenda.
+                  <p className="mt-6 max-w-xl font-display text-2xl font-semibold leading-snug text-[#f5efe4] sm:text-3xl">
+                    Ache o ovo. Crie seu dragão. Voe montado nele.
+                  </p>
+                  <p className="mt-4 max-w-xl text-base leading-relaxed text-[#e0d9cc] sm:text-lg">
+                    RPG de ação 3D de fantasia sombria: 5 heróis, 5 dragões, guildas e
+                    raids. Na Temporada 1 você choca e cria seu dragão; na Temporada 2,
+                    voa montado nele destruindo inimigos.
                   </p>
 
-                  <div className="mt-9 flex flex-wrap items-center gap-4">
+                  <div className="mt-9 grid max-w-xl gap-3">
                     <a
                       href={GAME_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-[#c9a255] px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583] whitespace-nowrap"
+                      className="flex min-h-[60px] items-center justify-center gap-3 rounded-sm bg-[#c9a255] px-7 py-4 text-sm font-bold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#e2c583]"
                     >
-                      Jogar Agora
-                      <ExternalLink className="h-4 w-4" />
+                      <Play className="h-5 w-5" />
+                      Jogar grátis no navegador
                     </a>
+                    <a
+                      href={GAME_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-[60px] items-center justify-center gap-3 rounded-sm border border-[#e2c583]/55 bg-[#0d0c12]/90 px-7 py-4 text-sm font-bold tracking-[0.16em] text-[#f3e4be] uppercase transition-colors hover:border-[#e2c583] hover:bg-[#c9a255]/15"
+                    >
+                      <Smartphone className="h-5 w-5" />
+                      Android — instalar como aplicativo
+                    </a>
+                    <a
+                      href={INSTAGRAM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-[60px] items-center justify-center gap-3 rounded-sm border border-[#ebe6dc]/25 bg-[#0d0c12]/70 px-7 py-4 text-sm font-bold tracking-[0.16em] text-[#e0d9cc] uppercase transition-colors hover:border-[#c9a255]/60 hover:text-[#f3e4be]"
+                    >
+                      <Monitor className="h-5 w-5" />
+                      PC — lista de espera
+                    </a>
+                    <p className="text-sm leading-relaxed text-[#ada598]">
+                      Android grátis, sem baixar da loja: abra o jogo e toque em instalar.
+                      A versão PC chega depois da fase beta — entre na lista de espera pelo
+                      Instagram {INSTAGRAM_HANDLE} e seja avisado no lançamento.
+                    </p>
                     <button
                       type="button"
                       onClick={() => navigate({ kind: 'whitepaper' })}
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-[#e2c583]/45 bg-[#0d0c12] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#f3e4be] uppercase transition-colors hover:border-[#e2c583] hover:bg-[#c9a255]/15 cursor-pointer whitespace-nowrap"
+                      className="inline-flex min-h-[44px] items-center gap-2 self-start text-xs font-semibold tracking-[0.16em] text-[#e2c583] uppercase transition-colors hover:text-[#f3e4be] cursor-pointer"
                     >
                       <BookOpen className="h-4 w-4" />
                       Ler Whitepaper
                     </button>
                   </div>
                 </motion.div>
+
+                <figure className="mx-auto w-full max-w-[340px]">
+                  <div className="overflow-hidden rounded-sm border border-[#c9a255]/40 bg-[#060508] shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+                    <iframe
+                      src={VIDEO_60S_EMBED_URL}
+                      title="Vídeo de 60 segundos do DARKORIA — ache o ovo, crie seu dragão, voe montado nele"
+                      loading="lazy"
+                      allow="autoplay; encrypted-media; picture-in-picture"
+                      allowFullScreen
+                      className="aspect-[9/16] max-h-[600px] w-full border-0"
+                    />
+                  </div>
+                  <figcaption className="mt-3 text-center text-sm text-[#ada598]">
+                    Vídeo de 60 segundos com narração.{' '}
+                    <a
+                      href={VIDEO_60S_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#e2c583] underline-offset-4 hover:underline"
+                    >
+                      Assistir no Instagram
+                    </a>
+                  </figcaption>
+                </figure>
               </div>
             </section>
 
@@ -515,6 +574,62 @@ export default function App() {
                         {channel.detail}
                       </span>
                     </a>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* 1D. PERGUNTAS FREQUENTES — BETA E PLATAFORMAS */}
+            <section id="perguntas" className="border-b border-[#c9a255]/18 bg-[#09080d] py-14 sm:py-20">
+              <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <p className="text-xs font-semibold tracking-[0.22em] text-[#e2c583] uppercase">
+                  Perguntas frequentes
+                </p>
+                <h2 className="mt-2 font-display text-2xl font-semibold text-[#f5efe4] sm:text-3xl">
+                  Beta e plataformas, sem rodeio
+                </h2>
+                <div className="mt-6 grid gap-3">
+                  {[
+                    {
+                      q: 'O DARKORIA é grátis? Preciso baixar?',
+                      a: 'É grátis e não precisa baixar: jogue direto no navegador do celular ou do computador pelo botão Jogar grátis. No Android, dá para instalar como aplicativo na tela inicial, também grátis.',
+                    },
+                    {
+                      q: 'Até quando vai a fase beta?',
+                      a: 'A previsão de término da fase beta é a primavera de 2027. Até lá o jogo recebe correções e melhorias contínuas a partir do retorno dos jogadores, e depois vem o lançamento oficial.',
+                    },
+                    {
+                      q: 'Vai ter versão para PC?',
+                      a: 'Vai. A versão PC chega depois da fase beta, com o jogo já validado pelos jogadores. Entre na lista de espera pelo Instagram @darkoria.rpg para ser avisado no lançamento.',
+                    },
+                    {
+                      q: 'E no iPhone?',
+                      a: 'No iPhone, jogue pelo navegador (Safari ou Chrome), sem baixar. A versão de loja para iOS entra nos planos depois do lançamento oficial.',
+                    },
+                    {
+                      q: 'Meu progresso fica guardado?',
+                      a: 'Sim: entrando com sua conta, heróis, dragões e conquistas ficam guardados e conquista nunca volta para trás. Por ser fase beta, trabalhamos para proteger tudo e comunicamos manutenções, sem promessa de preservação absoluta.',
+                    },
+                    {
+                      q: 'Tem compra de verdade dentro do jogo?',
+                      a: 'Ainda não. Na fase beta, nada é vendido com dinheiro real: cristais e itens são conquistados jogando. Skins mudam só o visual, nunca o poder.',
+                    },
+                    {
+                      q: 'Achei um erro. Onde conto?',
+                      a: 'Na seção da fase beta aqui da página inicial tem o botão “Relatar erro ou sugerir melhoria”. Também dá para falar com a gente pelo Instagram @darkoria.rpg.',
+                    },
+                  ].map((item) => (
+                    <details
+                      key={item.q}
+                      className="group rounded-sm border border-[#ebe6dc]/12 bg-[#0c0b10] p-5"
+                    >
+                      <summary className="cursor-pointer font-display text-base font-semibold text-[#f3e4be] marker:text-[#c9a255]">
+                        {item.q}
+                      </summary>
+                      <p className="mt-3 text-sm leading-relaxed text-[#d4ccbe] sm:text-base">
+                        {item.a}
+                      </p>
+                    </details>
                   ))}
                 </div>
               </div>
