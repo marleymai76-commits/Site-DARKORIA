@@ -1379,6 +1379,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Todos os menus modernizados com arte pintada',
+    items: [
+      'Varredura completa: Passe, Diário, Mapas, Campanha, Multiplayer, Crônicas, Bestiário, Santuário dos Dragões, Loja, Meus Dragões, Mapa do Mundo, Mochila, Profissões, Configurações e Convite ganharam banner pintado oficial.',
+      'O Baú Dracônico agora mostra o baú pintado em destaque, prêmios com arte própria e marcos com retrato pintado de heróis e dragões.',
+      'Nada de menu antigo só com texto e ícone: a pintura aprovada do jogo aparece em todas as telas.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Santuário da Skin no lobby — arte pintada em destaque',
     items: [
       'O lobby principal mostra a skin aplicada: placa com o nome da skin equipada sobre a arte pintada e botão Ver skin.',
