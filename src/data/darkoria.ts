@@ -1370,6 +1370,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '27 de dezembro de 2026',
+    title: 'Loja unificada: agora são só 2 comércios',
+    items: [
+      'A Loja de Darkoria e a Loja de Cristais viraram uma tela só, a Loja, com abas Loja e Cristais — um botão só no lobby.',
+      'O Mercado entre jogadores continua em Profissões: anunciar e comprar de outros jogadores, só em ouro.',
+      'Nada foi removido: comprar, vender, recompra, forja, baús, heróis, bônus diário e premium continuam, agora em abas.',
+    ],
+  },
+  {
+    date: '27 de dezembro de 2026',
     title: 'Loja e Mercado sem bagunça: cada um com seu papel',
     items: [
       'A palavra Mercado agora é só do mercado entre jogadores. A tela de itens do jogo é a Loja (preço fixo em ouro/cristais) e a premium virou Loja de Cristais.',
