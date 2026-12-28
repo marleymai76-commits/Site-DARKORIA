@@ -1379,6 +1379,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Monte no dragão em qualquer lugar',
+    items: [
+      'Correção da montaria: masmorra, câmara fechada e santuário da campanha não bloqueiam mais o botão MONTAR, e a zona segura não força mais pouso.',
+      'Com dragão adulto, monte, voe e ataque montado em qualquer lugar; apear continua com pouso seguro quando estiver voando.',
+      'Lobby deitado ajustado: o herói aparece inteiro e grande, sem corte, com a tela preenchida atrás dos botões.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Todo baú agora paga pela raridade: ouro, cristais e chance de skin',
     items: [
       'Regra nova em todos os baús do jogo: ao abrir qualquer baú, você recebe ouro e cristais (diamantes) garantidos e uma chance de skin, de acordo com a raridade do baú — quanto mais raro, mais ouro, mais cristais e mais chance.',
