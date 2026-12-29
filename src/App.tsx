@@ -40,6 +40,7 @@ import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
   ITCH_URL,
+  TIKTOK_URL,
   BETA_POSTER_ART,
   HERO_KEY_ART,
   VIDEO_60S_EMBED_URL,
@@ -1241,6 +1242,11 @@ export default function App() {
                       name: 'itch.io',
                       detail: 'Mais um lugar para conhecer e jogar o DARKORIA',
                       href: ITCH_URL,
+                    },
+                    {
+                      name: 'TikTok @darkoria.rpg',
+                      detail: 'Vídeos curtos do jogo, heróis e dragões',
+                      href: TIKTOK_URL,
                     },
                     {
                       name: `Instagram ${INSTAGRAM_HANDLE}`,

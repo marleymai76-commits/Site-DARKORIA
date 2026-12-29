@@ -2,6 +2,7 @@ export const GAME_URL = 'https://darkoria-rpg.vercel.app/';
 export const INSTAGRAM_URL = 'https://www.instagram.com/darkoria.rpg/';
 export const INSTAGRAM_HANDLE = '@darkoria.rpg';
 export const ITCH_URL = 'https://darkoria.itch.io/';
+export const TIKTOK_URL = 'https://www.tiktok.com/@darkoria.rpg';
 export const GAMEJOLT_URL = 'https://gamejolt.com/games/darkoria/1139830';
 export const INDIEDB_URL =
   'https://www.indiedb.com/games/darkoria-a-lenda-dos-5-dragoes';
@@ -1377,6 +1378,19 @@ export interface PatchNote {
 }
 
 export const PATCH_NOTES: PatchNote[] = [
+  {
+    date: '29 de dezembro de 2026',
+    title: 'Auditoria técnica geral: voz liberada, celular fraco mais leve e cache sob controle',
+    items: [
+      'A equipe fez uma auditoria técnica geral do jogo e do site para fechar a fase beta: servidor, banco, segurança, desempenho no celular fraco e uso real foram conferidos.',
+      'O ditado por voz no chat estava bloqueado por um cabeçalho do próprio jogo; agora o microfone é liberado só para o DARKORIA, com o seu toque, e câmera e localização continuam desligados.',
+      'No celular fraco, o modo automático agora economiza também no lobby, na abertura e no palco dos dragões — menos download, menos efeito pesado e imagem nítida.',
+      'O cache do aplicativo ganhou teto para não encher o aparelho com versões antigas, e jogo e site ganharam robots e mapa do site de verdade para serem encontrados nas buscas.',
+      'A proteção das conquistas ficou mais forte: uma falha de leitura do banco nunca mais grava por cima do progresso, e travas novas fecham atalhos de farm pela API sem mudar a recompensa de quem joga de verdade.',
+      'A loja na web ficou honesta: sem compra real na beta, ela mostra “Em breve” em vez de botão Comprar. E o TikTok @darkoria.rpg entrou nos canais oficiais aqui do site.',
+      'Nenhum progresso, ouro, cristal, dragão ou conquista foi tocado. A fase beta segue até a primavera de 2027, com correções em pacotes.',
+    ],
+  },
   {
     date: '29 de dezembro de 2026',
     title: 'Ferramentas gratuitas: ouvir missões, ditar no chat e relatar erro',
