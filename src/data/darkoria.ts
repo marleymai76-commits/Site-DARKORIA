@@ -1380,6 +1380,17 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '29 de dezembro de 2026',
+    title: 'Novo lobby Trono de Guerra: herói protagonista e arco sobre o JOGAR',
+    items: [
+      'O lobby foi redesenhado no conceito Trono de Guerra: saíram as fileiras de botões dos lados, a barra de baixo, a placa da skin, o cartão grande e os avisos empilhados. Agora o herói e o dragão ocupam a tela, com o título DARKORIA dourado no topo.',
+      'Seis atalhos em arco sobre o botão JOGAR: Passe, Skins, Missões, Diário, Temporada 2 e Mais — com nome visível e aviso quando há prêmio esperando. No celular deitado, o arco se abre três de cada lado do JOGAR e o Mundo Aberto vira um cartão à esquerda, sem cobrir o herói.',
+      'O objetivo do dia virou uma pílula no topo: mostra o contrato de hoje, seus pontos de 100 e avisa em texto quando há prêmio pronto. Um toque abre o próximo passo com o portal direto e o Baú do Dragão, como antes.',
+      'Todo o resto continua a no máximo dois toques no menu Mais: Loja, Inventário, Equipamento, Heróis, Dragões, Tesouros, Profissões, Ameaças e Eventos, Campanha, Online, Ranking, Mapa Mundial, Convide e ganhe, Ver skin, resumo do herói, conta, gráficos e suporte.',
+      'Deitado, a arte do herói aparece inteira na altura da tela, com as laterais preenchidas pela própria arte do salão. No celular fraco o preenchimento fica leve; no forte, mantém o brilho. Nenhum progresso, ouro, cristal, dragão ou conquista foi tocado.',
+    ],
+  },
+  {
+    date: '29 de dezembro de 2026',
     title: 'Lobby corrigido em pé e deitado: nada sobrepondo nada',
     items: [
       'A placa da skin e o botão Ver skin saíram de cima do cartão do Baú do Dragão: agora vivem numa faixa própria no rodapé, sem cobrir o botão ABRIR nem o Mundo Aberto.',
