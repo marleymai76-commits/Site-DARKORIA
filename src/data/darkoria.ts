@@ -1380,6 +1380,17 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '29 de dezembro de 2026',
+    title: 'Conta de convidado protegida e progresso guardado no banco',
+    items: [
+      'Quem joga como convidado ganhou uma credencial secreta guardada no próprio aparelho: saber o nome/identificador de outro jogador não permite mais entrar na conta dele. Quem já jogava como convidado não perde nada — a proteção liga sozinha na primeira entrada.',
+      'Skins premium, convites, registros de compra, eventos sazonais e punições do admin agora também vivem no banco de dados, não só na memória do servidor: reiniciar o servidor não apaga mais esses registros.',
+      'Jogador novo agora é guiado direto para a primeira batalha da Campanha pelo cartão do lobby, em vez de cair num portal para região forte sem saber jogar.',
+      'A equipe passou a medir o caminho de quem chega (abrir o jogo, entrar, primeira batalha) só com contagem agregada, sem nome, e-mail ou identificador — e dá para desligar nas Configurações.',
+      'Nenhum progresso, ouro, cristal, dragão ou conquista foi tocado. A fase beta segue até a primavera de 2027.',
+    ],
+  },
+  {
+    date: '29 de dezembro de 2026',
     title: 'Guia Visível: o próximo passo agora fica no lobby, sem abrir menu',
     items: [
       'Antes, o guia do dia ficava escondido dentro de Missões. Agora o lobby mostra um cartão dourado com o seu próximo passo: o lugar novo para explorar hoje, a recompensa em ouro e cristais visível antes de ir e a barrinha de progresso.',
