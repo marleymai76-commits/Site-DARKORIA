@@ -1379,6 +1379,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Criadores de Darkoria: grave, poste e apareça no reino',
+    items: [
+      'Nova seção no site: a Lunara, elfa do jogo, vira a apresentadora oficial dos vídeos curtos, contando novidades e dicas do reino.',
+      'Você também pode criar: grave um vídeo vertical de 15 a 60 segundos jogando, poste com a hashtag #DarkoriaRPG marcando @darkoria.rpg e comente a palavra DRAGÃO no post fixado.',
+      'Os melhores vídeos são repostados no perfil oficial e os destaques da semana ganham prêmio dentro do jogo: ouro, cristais e skin só visual, nunca poder — sem promessa de dinheiro.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Lobby cinematográfico: as técnicas do vídeo também na tela inicial',
     items: [
       'O lobby ganhou as técnicas gráficas de forma visível: cor de cinema (sombras azuladas e luz quente), halo de eclipse brilhando atrás do herói e feixes de luz atravessando o salão.',
