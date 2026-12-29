@@ -1270,6 +1270,78 @@ export default function App() {
               </div>
             </section>
 
+            {/* 1C2. CRIADORES DE DARKORIA — VÍDEOS CURTOS DA COMUNIDADE */}
+            <section id="criadores" className="border-b border-[#e08a2e]/18 bg-[#070a12] py-14 sm:py-20">
+              <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <p className="text-xs font-semibold tracking-[0.22em] text-[#f2b25c] uppercase">
+                  Criadores de Darkoria
+                </p>
+                <h2 className="mt-2 font-display text-2xl font-semibold text-[#f5efe4] sm:text-3xl">
+                  Grave, poste e apareça no reino
+                </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#d4ccbe] sm:text-base">
+                  A Lunara, elfa do jogo, é a apresentadora oficial dos nossos vídeos
+                  curtos: ela conta as novidades e as dicas do reino. E você também
+                  pode criar: grave um vídeo vertical curto jogando — achando o ovo,
+                  montando no dragão ou enfrentando um chefe — e poste marcando o
+                  perfil oficial.
+                </p>
+                <div className="mt-6 grid gap-4 sm:grid-cols-3">
+                  <div className="rounded-sm border border-[#ece5d8]/12 bg-[#0a0e18] p-5">
+                    <h3 className="font-display text-base font-semibold text-[#f6d9a8]">
+                      1. Grave jogando
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
+                      Vídeo vertical de 15 a 60 segundos, direto do celular, sem
+                      precisar aparecer. Mostre o momento mais bonito ou mais
+                      difícil da sua partida.
+                    </p>
+                  </div>
+                  <div className="rounded-sm border border-[#ece5d8]/12 bg-[#0a0e18] p-5">
+                    <h3 className="font-display text-base font-semibold text-[#f6d9a8]">
+                      2. Poste e marque
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
+                      Use a hashtag #DarkoriaRPG, marque {INSTAGRAM_HANDLE} e
+                      comente a palavra DRAGÃO no post fixado para a equipe achar
+                      seu vídeo.
+                    </p>
+                  </div>
+                  <div className="rounded-sm border border-[#ece5d8]/12 bg-[#0a0e18] p-5">
+                    <h3 className="font-display text-base font-semibold text-[#f6d9a8]">
+                      3. Destaque da semana
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
+                      Os melhores vídeos são repostados no perfil oficial e os
+                      destaques da semana ganham prêmio dentro do jogo — ouro,
+                      cristais e skin só visual, nunca poder. Sem promessa de
+                      dinheiro: é diversão e reconhecimento no reino.
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c]"
+                  >
+                    Ver o Instagram oficial
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={GAME_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-[#e08a2e]/55 bg-[#e08a2e]/10 px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e] hover:text-[#09080c]"
+                  >
+                    Jogar grátis e gravar
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+            </section>
+
             {/* 1D. PERGUNTAS FREQUENTES — BETA E PLATAFORMAS */}
             <section id="perguntas" className="border-b border-[#e08a2e]/18 bg-[#070a12] py-14 sm:py-20">
               <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
