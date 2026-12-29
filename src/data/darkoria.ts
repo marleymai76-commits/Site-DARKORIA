@@ -1380,6 +1380,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '29 de dezembro de 2026',
+    title: 'Exploração guiada: o Objetivo do dia aponta uma região nova, com portal direto',
+    items: [
+      'Tem muito lugar de Darkoria que quase ninguém explorou. Agora, no Objetivo do dia em Missões, o card Exploração do dia aponta uma região onde você ainda não pisou — muda a cada dia e nunca aponta lugar bloqueado.',
+      'O card mostra o selo de lugar novo, o nível da região, o seu % no Diário de Exploração e quantas descobertas faltam para o próximo marco, com a recompensa em ouro e cristais visível antes de ir.',
+      'Botão Portal direto leva você até o lugar do dia na hora, sem atravessar o mapa inteiro a pé — um destino novo por dia, sem atalho para varrer o mapa. No Diário de Exploração, a exploração abre no topo da tela e o mesmo portal do dia fica à mão.',
+      'Os marcos do Diário continuam pagando uma vez só por região: 25%, 50%, 75% e 100% em ouro e cristais. Nenhum progresso foi tocado e nada volta para trás.',
+    ],
+  },
+  {
+    date: '29 de dezembro de 2026',
     title: 'Escala de renderização até 150%: imagem mais nítida para celular forte',
     items: [
       'Nas Configurações, a Escala de Renderização 3D ganhou a opção 150%, além de 75%, 100% e 125%: é a imagem mais nítida do jogo, feita para celular forte e PC.',
