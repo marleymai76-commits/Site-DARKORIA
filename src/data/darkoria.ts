@@ -1379,6 +1379,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Gráficos cinematográficos: noite viva, chão molhado e luz volumétrica',
+    items: [
+      'O mundo ganhou céu noturno de verdade: lua com halo, estrelas cintilando e clarão da cor de cada região no horizonte, com ambiente de reflexo combinando com o bioma (armadura, armas e chão molhado refletem a noite).',
+      'Chão com relevo e poças molhadas: onde chove, o chão brilha e reflete o céu; terra e musgo continuam foscos. Cada região tem seu clima no ar: chuva nas florestas sombrias, brasas no vulcão e na masmorra, poeira nas ruínas e na caverna, neve no vale gelado e pólen brilhante nas florestas ancestrais e no templo celestial.',
+      'Feixes de luz atravessando a cena, brilhos com bloom calibrado, cor cinematográfica (sombras azuladas, luz quente) e um motion blur bem leve quando você corre ou voa montado no dragão.',
+      'No modo eco (celular fraco, como o Galaxy A25), o pesado desliga sozinho: sem céu/feixes/bloom/motion blur e partículas no mínimo, para o jogo continuar leve. Nenhum progresso, item ou conquista é afetado: é só visual.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Tela de batalha organizada em pé e deitado',
     items: [
       'Em pé: os botões do dragão (ATQ, habilidade, TURBO, SALTO, VOAR e APEIA) agora ficam numa grade compacta no canto inferior direito, sem amontoar no meio da tela; o botão MONTAR fica colado logo acima dos botões de ataque.',
