@@ -1379,6 +1379,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Batalha nítida: imagem limpa, desfoque só no movimento rápido',
+    items: [
+      'A imagem da batalha estava embaçada na tela inteira e foi corrigida: parado, lutando ou montado no dragão no chão, a imagem fica nítida, sem borrão.',
+      'O desfoque de movimento agora é bem leve e rápido, só quando você corre forte ou voa veloz montado — sem borrar a luta.',
+      'O brilho dos efeitos também ficou mais contido, para a cena não lavar de branco. É só visual: nenhum progresso é afetado.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Criadores de Darkoria: grave, poste e apareça no reino',
     items: [
       'Nova seção no site: a Lunara, elfa do jogo, vira a apresentadora oficial dos vídeos curtos, contando novidades e dicas do reino.',
