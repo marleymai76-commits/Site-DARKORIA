@@ -1385,6 +1385,7 @@ export const PATCH_NOTES: PatchNote[] = [
       'A placa da skin e o botão Ver skin saíram de cima do cartão do Baú do Dragão: agora vivem numa faixa própria no rodapé, sem cobrir o botão ABRIR nem o Mundo Aberto.',
       'No celular deitado, o cartão do objetivo do dia foi para a coluna esquerda e o herói voltou a aparecer inteiro no centro, como protagonista. Os botões laterais ficaram compactos e roláveis, sem corte.',
       'Os nomes dos botões laterais agora cabem dentro do botão, o título DARKORIA ganhou contraste de verdade sobre a arte e o indicador estranho de conta virou nível e XP claros.',
+      'Celular de gama alta com gráfico perfeito: o preset Alto agora entra direto na escala de renderização de 150%, com sombras reais e efeitos completos na batalha e no mundo — e o celular fraco continua no modo leve automático, sem travar.',
     ],
   },
   {
