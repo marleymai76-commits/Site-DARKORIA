@@ -1380,6 +1380,14 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '29 de dezembro de 2026',
+    title: 'Tela de resultado nova: cena pintada do herói na derrota e na vitória',
+    items: [
+      'A tela de fim de batalha deixou de ser um cartão escuro com ícone: agora abre com a cena pintada oficial do seu herói, com o resultado em letras grandes sobre a arte.',
+      'Estatísticas em faixa clara, recompensas com arte pintada (a zerada nem aparece) e botões grandes fixos no rodapé, alinhados no celular em pé ou deitado.',
+    ],
+  },
+  {
+    date: '29 de dezembro de 2026',
     title: 'Crônicas dos Heróis: as histórias de Kael, Lunara e Morvan entraram no jogo',
     items: [
       'Os 15 capítulos aprovados já estão no Diário de Aventura, na aba Memórias dos Heróis: cinco para cada herói, contados a partir dos arcos e fragmentos que já existiam — Kael ligado a Ignar, Lunara a Glacius e Morvan a Noxar, tudo no mesmo universo.',
