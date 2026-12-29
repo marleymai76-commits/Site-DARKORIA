@@ -1380,6 +1380,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '29 de dezembro de 2026',
+    title: 'Portal de entrada novo e abertura narrada, sem música esquisita',
+    items: [
+      'A tela de entrada ficou à altura do título: painel escuro premium com filete dourado, botão Continuar com Google grande e claro, Jogar como Convidado em dourado e selo de beta aberto. O login em si não mudou — sua conta e seu progresso continuam os mesmos.',
+      'A abertura do jogo trocou a música procedural por narração: uma voz conta a história cena a cena, combinando com a legenda, e a cena só avança quando a fala termina. Botão Narração liga e desliga, e o Pular continua sempre à mão.',
+      'E não é mais só foto com texto: névoa e feixe de luz se movem sobre a arte, os painéis de dragões e heróis deslizam devagar e as brasas sobem — sem arquivo de vídeo pesado, leve no celular fraco.',
+    ],
+  },
+  {
+    date: '29 de dezembro de 2026',
     title: 'Tela de resultado nova: cena pintada do herói na derrota e na vitória',
     items: [
       'A tela de fim de batalha deixou de ser um cartão escuro com ícone: agora abre com a cena pintada oficial do seu herói, com o resultado em letras grandes sobre a arte.',
