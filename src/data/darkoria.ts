@@ -1380,6 +1380,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '29 de dezembro de 2026',
+    title: 'Guia Visível: o próximo passo agora fica no lobby, sem abrir menu',
+    items: [
+      'Antes, o guia do dia ficava escondido dentro de Missões. Agora o lobby mostra um cartão dourado com o seu próximo passo: o lugar novo para explorar hoje, a recompensa em ouro e cristais visível antes de ir e a barrinha de progresso.',
+      'Um toque no botão IR AGORA abre o portal direto para a região do dia. Quando há prêmio pronto, o cartão avisa com ponto vermelho e um toque abre direto a tela de resgate, sem caçar menu.',
+      'Dentro do mundo, uma seta dourada no HUD aponta a direção e a distância até o lugar do dia, e no mapa ele aparece marcado com o selo HOJE pulsante.',
+      'Funciona em pé e deitado, leve no celular fraco e sem tocar no seu progresso: nenhuma conquista volta para trás.',
+    ],
+  },
+  {
+    date: '29 de dezembro de 2026',
     title: 'Exploração guiada: o Objetivo do dia aponta uma região nova, com portal direto',
     items: [
       'Tem muito lugar de Darkoria que quase ninguém explorou. Agora, no Objetivo do dia em Missões, o card Exploração do dia aponta uma região onde você ainda não pisou — muda a cada dia e nunca aponta lugar bloqueado.',
