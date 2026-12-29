@@ -1380,6 +1380,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '29 de dezembro de 2026',
+    title: 'Lobby com o herói como protagonista',
+    items: [
+      'A apresentação do lobby foi reorganizada a partir da foto no celular: o cartão do próximo passo e do Baú do Dragão ficou compacto, sem cobrir o herói e o dragão.',
+      'A placa da skin, o botão Ver skin e a dica de girar ganharam faixas próprias, sem sobrepor a faixa de progresso nem cortar texto.',
+      'O título DARKORIA ganhou contraste sobre a arte e nenhuma função saiu do lobby — Loja, Missões, Mundo Aberto, JOGAR e tudo o mais continua no lugar, mais fácil de tocar.',
+    ],
+  },
+  {
+    date: '29 de dezembro de 2026',
     title: 'Portal de entrada novo e abertura narrada, sem música esquisita',
     items: [
       'A tela de entrada ficou à altura do título: painel escuro premium com filete dourado, botão Continuar com Google grande e claro, Jogar como Convidado em dourado e selo de beta aberto. O login em si não mudou — sua conta e seu progresso continuam os mesmos.',
