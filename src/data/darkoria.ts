@@ -1380,6 +1380,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '29 de dezembro de 2026',
+    title: 'Pergaminho de Rastreio funciona e ritual exige achar o ovo',
+    items: [
+      'O Pergaminho de Rastreio era consumido e nada acontecia. Agora, ao ativar a bússola e entrar no mapa, o HUD mostra o nome do ovo, a distância em metros, a direção do ninho e o tempo restante.',
+      'O ritual de despertar agora exige o ovo encontrado, como manda a Temporada 1: achar o ovo, chocar e ajudar a crescer. Sem ovo, o botão avisa “Ache o ovo primeiro” em vez de pular a jornada.',
+      'Nenhum progresso foi tocado: ovo já encontrado, ritual já iniciado e dragão já desperto continuam exatamente como estavam.',
+    ],
+  },
+  {
+    date: '29 de dezembro de 2026',
     title: 'Conta de convidado protegida e progresso guardado no banco',
     items: [
       'Quem joga como convidado ganhou uma credencial secreta guardada no próprio aparelho: saber o nome/identificador de outro jogador não permite mais entrar na conta dele. Quem já jogava como convidado não perde nada — a proteção liga sozinha na primeira entrada.',
