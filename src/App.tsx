@@ -158,6 +158,8 @@ export default function App() {
   );
   const [lightboxImage, setLightboxImage] = useState<GalleryItem | null>(null);
   const [gameLinkCopied, setGameLinkCopied] = useState(false);
+  const [videoAberto, setVideoAberto] = useState(false);
+  const [mostrarTodasNovidades, setMostrarTodasNovidades] = useState(false);
 
   const shareGameLink = async () => {
     const shareData = {
@@ -301,35 +303,37 @@ export default function App() {
         {view.kind === 'home' && (
           <>
             {/* 1. CINEMATIC HERO — Clean unobstructed artwork above dark title block */}
-            <section className="relative overflow-hidden border-b border-[#e08a2e]/18 bg-[#05070d]">
+            <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden border-b border-[#e08a2e]/18 bg-[#05070d] lg:min-h-0 lg:justify-center">
               <div aria-hidden="true" className="absolute inset-0 opacity-90">
                 <SafeImage
                   src={HERO_KEY_ART}
                   alt=""
                   fallbackTitle="DARKORIA"
                   loading="eager"
-                  className="h-full w-full object-cover object-center animate-ken-burns"
+                  className="h-full w-full object-cover object-[72%_center] animate-ken-burns sm:object-[65%_center] lg:object-center"
                 />
               </div>
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-b from-[#05070d]/35 via-[#05070d]/55 to-[#05070d]"
+                className="absolute inset-0 bg-gradient-to-b from-[#05070d]/25 via-[#05070d]/45 to-[#05070d]"
               />
-              <div aria-hidden="true" className="luz-nevoa" />
-              <div aria-hidden="true" className="luz-brasas" />
+              <div aria-hidden="true" className="hero-nevoa" />
+              <div aria-hidden="true" className="hero-brasas" />
 
-              <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_auto] lg:px-8">
+              <div className="relative mx-auto w-full max-w-7xl px-4 pt-28 pb-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                   className="max-w-3xl"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <EclipseRachado className="h-11 w-11 shrink-0" />
+                    <span className="inline-flex min-h-[32px] items-center rounded-sm border border-[#f2b25c] bg-[#e08a2e] px-3 py-1 font-display text-sm font-bold tracking-[0.3em] text-[#09080c] uppercase shadow-[0_0_24px_rgba(224,138,46,0.45)]">
+                      Beta
+                    </span>
                     <p className="text-xs font-medium tracking-[0.26em] text-[#f2b25c] uppercase">
-                      Fase beta <span aria-hidden="true">·</span> Jogue grátis no celular, sem
-                      baixar
+                      Jogue grátis no celular, sem baixar
                     </p>
                   </div>
                   <h1 className="text-gold-gradient mt-4 font-display text-5xl font-bold tracking-[0.16em] sm:text-7xl lg:text-[5.25rem]">
@@ -338,13 +342,14 @@ export default function App() {
                   <p className="mt-2 font-display text-base font-semibold tracking-[0.26em] text-[#f2b25c] uppercase sm:text-xl lg:text-2xl">
                     A Lenda dos Cinco Dragões
                   </p>
-                  <p className="mt-6 max-w-xl font-display text-3xl font-semibold leading-snug text-[#f5efe4] sm:text-4xl">
+                  <p className="mt-6 max-w-2xl font-display text-[1.7rem] font-bold leading-tight tracking-[0.04em] text-[#f5efe4] uppercase [text-shadow:0_2px_18px_rgba(0,0,0,0.85)] sm:text-5xl">
                     Ache o ovo. Crie seu dragão. Voe montado nele.
                   </p>
                   <p className="mt-4 max-w-xl text-base leading-relaxed text-[#e0d9cc] sm:text-lg">
                     RPG de ação 3D de fantasia sombria: 5 heróis, 5 dragões, guildas e
-                    raids. Na Temporada 1 você choca e cria seu dragão; na Temporada 2,
-                    voa montado nele destruindo inimigos.
+                    raids. Na Temporada 1 você acha o ovo, choca e cria seu dragão; na
+                    Temporada 2, prevista para julho de 2027, ele cresce — e você voa
+                    montado nele.
                   </p>
 
                   <div className="mt-9 grid max-w-xl gap-3">
@@ -355,7 +360,7 @@ export default function App() {
                       className="flex min-h-[60px] items-center justify-center gap-3 rounded-sm bg-[#e08a2e] px-7 py-4 text-sm font-bold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c]"
                     >
                       <Play className="h-5 w-5" />
-                      Jogar agora — grátis no navegador
+                      Jogar agora grátis
                     </a>
                     <a
                       href={GAME_URL}
@@ -364,13 +369,30 @@ export default function App() {
                       className="flex min-h-[60px] items-center justify-center gap-3 rounded-sm border border-[#f2b25c]/55 bg-[#0b101c]/90 px-7 py-4 text-sm font-bold tracking-[0.16em] text-[#f6d9a8] uppercase transition-colors hover:border-[#f2b25c] hover:bg-[#e08a2e]/15"
                     >
                       <Smartphone className="h-5 w-5" />
-                      Android — instalar como aplicativo
+                      Android — instalar
                     </a>
+                  </div>
+                </motion.div>
+
+              </div>
+            </section>
+
+            {/* 1A. DEPOIS DO HERO — PC, WHITEPAPER E VÍDEO (carrega só no clique) */}
+            <section className="border-b border-[#e08a2e]/18 bg-[#070a12] py-14 sm:py-16">
+              <div className="mx-auto grid w-full max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-8">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
+                    Também no seu caminho
+                  </p>
+                  <h2 className="mt-3 font-display text-2xl font-semibold text-[#f5efe4] sm:text-3xl">
+                    PC, Whitepaper e o vídeo de 60 segundos
+                  </h2>
+                  <div className="mt-7 grid gap-3">
                     <a
                       href={INSTAGRAM_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-[60px] items-center justify-center gap-3 rounded-sm border border-[#ece5d8]/25 bg-[#0b101c]/70 px-7 py-4 text-sm font-bold tracking-[0.16em] text-[#e0d9cc] uppercase transition-colors hover:border-[#e08a2e]/60 hover:text-[#f6d9a8]"
+                      className="flex min-h-[56px] items-center justify-center gap-3 rounded-sm border border-[#ece5d8]/25 bg-[#0b101c]/70 px-7 py-4 text-sm font-bold tracking-[0.16em] text-[#e0d9cc] uppercase transition-colors hover:border-[#e08a2e]/60 hover:text-[#f6d9a8]"
                     >
                       <Monitor className="h-5 w-5" />
                       PC — lista de espera
@@ -383,24 +405,51 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigate({ kind: 'whitepaper' })}
-                      className="inline-flex min-h-[44px] items-center gap-2 self-start text-xs font-semibold tracking-[0.16em] text-[#f2b25c] uppercase transition-colors hover:text-[#f6d9a8] cursor-pointer"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-3 rounded-sm border border-[#f2b25c]/45 bg-[#0b101c]/70 px-7 py-3 text-sm font-bold tracking-[0.16em] text-[#f2b25c] uppercase transition-colors hover:border-[#f2b25c] hover:text-[#f6d9a8] cursor-pointer"
                     >
-                      <BookOpen className="h-4 w-4" />
+                      <BookOpen className="h-5 w-5" />
                       Ler Whitepaper
                     </button>
                   </div>
-                </motion.div>
+                </div>
 
                 <figure className="mx-auto w-full max-w-[340px]">
                   <div className="overflow-hidden rounded-sm border border-[#e08a2e]/40 bg-[#05070d] shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
-                    <iframe
-                      src={VIDEO_60S_EMBED_URL}
-                      title="Vídeo de 60 segundos do DARKORIA — ache o ovo, crie seu dragão, voe montado nele"
-                      loading="lazy"
-                      allow="autoplay; encrypted-media; picture-in-picture"
-                      allowFullScreen
-                      className="aspect-[9/16] max-h-[600px] w-full border-0"
-                    />
+                    {videoAberto ? (
+                      <iframe
+                        src={`${VIDEO_60S_EMBED_URL}?autoplay=1`}
+                        title="Vídeo de 60 segundos do DARKORIA — ache o ovo, crie seu dragão, voe montado nele"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowFullScreen
+                        className="aspect-[9/16] max-h-[600px] w-full border-0"
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setVideoAberto(true)}
+                        aria-label="Assistir ao vídeo de 60 segundos do DARKORIA"
+                        className="group relative block aspect-[9/16] max-h-[600px] w-full cursor-pointer"
+                      >
+                        <SafeImage
+                          src={HERO_KEY_ART}
+                          alt=""
+                          fallbackTitle="DARKORIA"
+                          className="absolute inset-0 h-full w-full object-cover object-[72%_center]"
+                        />
+                        <span aria-hidden="true" className="absolute inset-0 bg-[#05070d]/45 transition-colors group-hover:bg-[#05070d]/30" />
+                        <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
+                          <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#f2b25c] bg-[#e08a2e] text-[#09080c] shadow-[0_0_28px_rgba(224,138,46,0.55)]">
+                            <Play className="h-7 w-7" />
+                          </span>
+                          <span className="font-display text-base font-bold tracking-[0.14em] text-[#f5efe4] uppercase [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]">
+                            Vídeo de 60 segundos
+                          </span>
+                          <span className="text-xs text-[#e0d9cc]">
+                            Toque para assistir — só carrega ao clicar
+                          </span>
+                        </span>
+                      </button>
+                    )}
                   </div>
                   <figcaption className="mt-3 text-center text-sm text-[#ada598]">
                     Vídeo de 60 segundos com narração.{' '}
@@ -408,7 +457,7 @@ export default function App() {
                       href={VIDEO_60S_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-[#f2b25c] underline-offset-4 hover:underline"
+                      className="inline-flex min-h-[44px] items-center font-semibold text-[#f2b25c] underline-offset-4 hover:underline"
                     >
                       Assistir no Instagram
                     </a>
@@ -451,6 +500,77 @@ export default function App() {
                       </article>
                     );
                   })}
+                </div>
+              </div>
+            </section>
+
+            {/* 9C. TEMPORADA 2 — FUTURO (não está aberta para todos) */}
+            <section id="temporada-2" className="border-t border-[#e08a2e]/12 py-20 sm:py-24">
+              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="grid items-center gap-10 lg:grid-cols-2">
+                  <div className="overflow-hidden rounded-sm border border-[#e08a2e]/30 bg-[#05070d]">
+                    <div className="aspect-[4/3] w-full overflow-hidden">
+                      <SafeImage
+                        src={DRAGONS[4].image}
+                        alt="Aetherion, o dragão ancestral — a forma adulta que aguarda na Temporada 2"
+                        fallbackTitle="Temporada 2"
+                        accentHex={DRAGONS[4].accentHex}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <p className="inline-flex min-h-[32px] items-center rounded-sm border border-[#f2b25c]/60 bg-[#e08a2e]/12 px-3 py-1 text-xs font-bold tracking-[0.24em] text-[#f6d9a8] uppercase">
+                      Temporada 2 · Em breve — futuro
+                    </p>
+                    <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-[#f5efe4] uppercase sm:text-4xl">
+                      Seu dragão cresceu. Agora é hora de voar.
+                    </h2>
+                    <p className="mt-4 text-base leading-relaxed text-[#d4ccbe]">
+                      Na Temporada 2 — O Despertar dos Céus, o dragão que você chocou e
+                      criou na Temporada 1 já é adulto: você voa montado nele, com o
+                      sopro saindo pela boca dele, pelo continente novo de 16
+                      territórios. Heróis, dragões, equipamentos e inventário continuam
+                      com você — conquista nunca volta para trás.
+                    </p>
+                    <ul className="mt-6 flex flex-col gap-3 text-sm leading-relaxed text-[#d4ccbe] sm:text-base">
+                      <li className="flex gap-3">
+                        <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#e08a2e]" aria-hidden="true" />
+                        <span>
+                          <strong className="text-[#f6d9a8]">Requisito:</strong> concluir a
+                          Temporada 1 — as 28 fases da campanha e a derrota de Azrak, o
+                          Devorador de Almas.
+                        </span>
+                      </li>
+                      <li className="flex gap-3">
+                        <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-[#e08a2e]" aria-hidden="true" />
+                        <span>
+                          <strong className="text-[#f6d9a8]">Previsão:</strong> julho de
+                          2027. É uma previsão, não uma data fechada — se precisar de mais
+                          tempo para ficar boa, o aviso sai neste site e no Instagram{' '}
+                          {INSTAGRAM_HANDLE}.
+                        </span>
+                      </li>
+                      <li className="flex gap-3">
+                        <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-[#e08a2e]" aria-hidden="true" />
+                        <span>
+                          A Temporada 2 ainda <strong className="text-[#f6d9a8]">não está
+                          aberta para todos</strong>: ela está em preparação. Quem joga
+                          agora vive a Temporada 1 e já prepara herói e dragão para o
+                          voo.
+                        </span>
+                      </li>
+                    </ul>
+                    <a
+                      href={GAME_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 rounded-sm bg-[#e08a2e] px-7 py-3 text-sm font-bold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c]"
+                    >
+                      <Play className="h-5 w-5" />
+                      Começar pela Temporada 1 — grátis
+                    </a>
+                  </div>
                 </div>
               </div>
             </section>
@@ -591,7 +711,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => navigate({ kind: 'timeline' })}
-                          className="mt-6 inline-flex min-h-[42px] items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#f2b25c] uppercase hover:text-[#f5efe4] cursor-pointer"
+                          className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#f2b25c] uppercase hover:text-[#f5efe4] cursor-pointer"
                         >
                           Explorar Cronologia Oficial interativa
                           <ArrowRight className="h-4 w-4" />
@@ -632,7 +752,7 @@ export default function App() {
                         key={cat}
                         type="button"
                         onClick={() => setBestiaryFilter(cat)}
-                        className={`min-h-[38px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                        className={`min-h-[44px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                           bestiaryFilter === cat
                             ? 'border-[#e08a2e] bg-[#e08a2e]/15 text-[#f6d9a8]'
                             : 'border-[#ece5d8]/15 bg-[#0a0e18] text-[#b4ac9f] hover:border-[#e08a2e]/45'
@@ -937,15 +1057,15 @@ export default function App() {
               <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="max-w-2xl">
                   <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
-                    Progressão Draconiana · Já no Jogo
+                    Progressão Draconiana
                   </p>
                   <h2 className="mt-3 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
                     Sistema de Evolução dos Dragões
                   </h2>
                   <p className="mt-3 text-base leading-relaxed text-[#bdb5a7]">
-                    Do ovo adormecido até a forma ancestral completa: os cinco estágios já
-                    estão no jogo, com modelos 3D dos dragões nas formas base, adulta e
-                    ancestral — e dos heróis e NPCs que cruzam o seu caminho.
+                    Do ovo adormecido até a forma ancestral completa: acompanhe os cinco
+                    estágios de crescimento do seu dragão, da casca rachada ao voo da
+                    forma ancestral, em arte pintada fiel aos cinco dragões ancestrais.
                   </p>
                 </div>
 
@@ -998,7 +1118,7 @@ export default function App() {
                         key={cat}
                         type="button"
                         onClick={() => setGalleryCategory(cat)}
-                        className={`min-h-[38px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                        className={`min-h-[44px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                           galleryCategory === cat
                             ? 'border-[#e08a2e] bg-[#e08a2e]/15 text-[#f6d9a8]'
                             : 'border-[#ece5d8]/15 bg-[#0a0e18] text-[#b4ac9f] hover:border-[#e08a2e]/45'
@@ -1059,7 +1179,7 @@ export default function App() {
                 </div>
 
                 <div className="mt-12 flex flex-col gap-4">
-                  {PATCH_NOTES.map((note) => (
+                  {(mostrarTodasNovidades ? PATCH_NOTES : PATCH_NOTES.slice(0, 3)).map((note) => (
                     <article
                       key={`${note.date}-${note.title}`}
                       className="rounded-sm border border-[#e08a2e]/18 bg-[#0a0e18] p-6 sm:p-8"
@@ -1087,6 +1207,22 @@ export default function App() {
                     </article>
                   ))}
                 </div>
+
+                {PATCH_NOTES.length > 3 && (
+                  <div className="mt-8 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setMostrarTodasNovidades((v) => !v)}
+                      aria-expanded={mostrarTodasNovidades}
+                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-[#f2b25c]/55 bg-[#0b101c] px-7 py-3 text-xs font-bold tracking-[0.16em] text-[#f6d9a8] uppercase transition-colors hover:border-[#f2b25c] hover:bg-[#e08a2e]/15 cursor-pointer"
+                    >
+                      {mostrarTodasNovidades
+                        ? 'Mostrar só as 3 últimas'
+                        : `Ver todas as novidades (${PATCH_NOTES.length})`}
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                )}
               </div>
             </section>
 
@@ -1522,7 +1658,7 @@ export default function App() {
                 type="button"
                 onClick={() => setLightboxImage(null)}
                 aria-label="Fechar imagem"
-                className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#ece5d8]/25 bg-[#05070d]/80 text-[#f5efe4] hover:border-[#e08a2e] cursor-pointer"
+                className="absolute top-3 right-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[#ece5d8]/25 bg-[#05070d]/80 text-[#f5efe4] hover:border-[#e08a2e] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>

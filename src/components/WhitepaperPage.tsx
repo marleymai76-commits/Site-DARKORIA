@@ -25,14 +25,14 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
     'Todos',
     'História Oficial',
     'Base do Jogo',
-    'Em Andamento',
+    'Em Preparação',
     'Visão de Futuro',
   ];
 
   const getStatusColor = (status: WhitepaperSection['status']) => {
     if (status === 'História Oficial') return '#f2b25c';
     if (status === 'Base do Jogo') return '#5ea8d4';
-    if (status === 'Em Andamento') return '#7fd08a';
+    if (status === 'Em Preparação') return '#7fd08a';
     return '#9b8bb8';
   };
 
@@ -93,7 +93,7 @@ export function WhitepaperPage({ onBack }: WhitepaperPageProps) {
             key={opt}
             type="button"
             onClick={() => setFilter(opt)}
-            className={`min-h-[38px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+            className={`min-h-[44px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
               filter === opt
                 ? 'border-[#e08a2e] bg-[#e08a2e]/15 text-[#f6d9a8]'
                 : 'border-[#ece5d8]/15 bg-[#0a0e18] text-[#b4ac9f] hover:border-[#e08a2e]/45 hover:text-[#ece5d8]'

@@ -17,7 +17,7 @@ export function HeroDetailPage({ hero, onBack, onSelectHero }: HeroDetailPagePro
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-[#ece5d8]/20 px-4 py-2 text-xs font-medium tracking-[0.12em] text-[#ece5d8] uppercase transition-colors hover:border-[#e08a2e] hover:text-[#f6d9a8] cursor-pointer"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#ece5d8]/20 px-4 py-2 text-xs font-medium tracking-[0.12em] text-[#ece5d8] uppercase transition-colors hover:border-[#e08a2e] hover:text-[#f6d9a8] cursor-pointer"
       >
         <ArrowLeft className="h-4 w-4" />
         Voltar à galeria

@@ -248,7 +248,7 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`inline-flex min-h-[42px] items-center gap-2 rounded-sm border px-4 py-2 text-xs font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-sm border px-4 py-2 text-xs font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer whitespace-nowrap ${
                   active
                     ? 'border-[#e08a2e] bg-[#e08a2e] text-[#09080c]'
                     : 'border-[#ece5d8]/18 bg-[#0a0e18] text-[#d4cdc0] hover:border-[#e08a2e]/55 hover:text-[#f6d9a8]'
@@ -281,7 +281,7 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                 key={cat}
                 type="button"
                 onClick={() => setNewsCategory(cat)}
-                className={`min-h-[38px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                className={`min-h-[44px] rounded-sm border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   newsCategory === cat
                     ? 'border-[#e08a2e] bg-[#e08a2e]/15 text-[#f6d9a8]'
                     : 'border-[#ece5d8]/15 bg-[#0a0e18] text-[#b4ac9f] hover:border-[#e08a2e]/45'
@@ -353,7 +353,7 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                 href={GAME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#f2b25c]"
+                className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#f2b25c]"
               >
                 Abrir jogo
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -377,7 +377,7 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#f2b25c]"
+                className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#f2b25c]"
               >
                 Seguir {INSTAGRAM_HANDLE}
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -401,7 +401,7 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                 href={ITCH_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#f2b25c]"
+                className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase hover:bg-[#f2b25c]"
               >
                 Abrir no itch.io
                 <ExternalLink className="h-3.5 w-3.5" />
