@@ -1378,6 +1378,15 @@ export interface PatchNote {
 
 export const PATCH_NOTES: PatchNote[] = [
   {
+    date: '29 de dezembro de 2026',
+    title: 'Ferramentas gratuitas: ouvir missões, ditar no chat e relatar erro',
+    items: [
+      'Nas Missões, o botão Ouvir lê o Objetivo do dia em voz alta com a voz do seu aparelho — sem conta, sem assinatura e sem custo. Toque de novo para parar.',
+      'No chat, onde o navegador suporta, o microfone escreve o que você fala. O texto aparece para você conferir antes de enviar, e o microfone só liga com o seu toque.',
+      'Nas Configurações, Relatar erro copia um relato pronto com horário e aparelho para você enviar à equipe. Nada é enviado escondido e nenhum progresso é tocado.',
+    ],
+  },
+  {
     date: '28 de dezembro de 2026',
     title: 'Abertura de cinema: movimento suave, legenda viva e título revelado',
     items: [
