@@ -1379,6 +1379,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Abertura de cinema: movimento suave, legenda viva e título revelado',
+    items: [
+      'A abertura do jogo ganhou movimento de cinema: a câmera afasta revelando a cena, as cenas entram com uma névoa suave e tudo se move com aceleração macia, sem robô.',
+      'A legenda agora aparece palavra por palavra, o título DARKORIA é revelado por uma máscara que abre e um grão leve de filme tira a cara de digital — sem embaçar nada.',
+      'Na cena do Azrak, um tremor rápido de sombra marca a ameaça. No celular fraco, os efeitos desligam sozinhos e o botão Pular continua sempre à mão.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Batalha nítida: imagem limpa, desfoque só no movimento rápido',
     items: [
       'A imagem da batalha estava embaçada na tela inteira e foi corrigida: parado, lutando ou montado no dragão no chão, a imagem fica nítida, sem borrão.',
