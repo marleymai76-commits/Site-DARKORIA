@@ -1380,6 +1380,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '29 de dezembro de 2026',
+    title: 'Lobby corrigido em pé e deitado: nada sobrepondo nada',
+    items: [
+      'A placa da skin e o botão Ver skin saíram de cima do cartão do Baú do Dragão: agora vivem numa faixa própria no rodapé, sem cobrir o botão ABRIR nem o Mundo Aberto.',
+      'No celular deitado, o cartão do objetivo do dia foi para a coluna esquerda e o herói voltou a aparecer inteiro no centro, como protagonista. Os botões laterais ficaram compactos e roláveis, sem corte.',
+      'Os nomes dos botões laterais agora cabem dentro do botão, o título DARKORIA ganhou contraste de verdade sobre a arte e o indicador estranho de conta virou nível e XP claros.',
+    ],
+  },
+  {
+    date: '29 de dezembro de 2026',
     title: 'Lobby com o herói como protagonista',
     items: [
       'A apresentação do lobby foi reorganizada a partir da foto no celular: o cartão do próximo passo e do Baú do Dragão ficou compacto, sem cobrir o herói e o dragão.',
