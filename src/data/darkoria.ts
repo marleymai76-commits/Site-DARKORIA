@@ -1380,6 +1380,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '29 de dezembro de 2026',
+    title: 'Escala de renderização até 150%: imagem mais nítida para celular forte',
+    items: [
+      'Nas Configurações, a Escala de Renderização 3D ganhou a opção 150%, além de 75%, 100% e 125%: é a imagem mais nítida do jogo, feita para celular forte e PC.',
+      'A escolha agora vale de verdade: antes o teto de qualidade cortava a escala acima de 100% no celular; agora 125% e 150% sobem a resolução real da cena.',
+      'Proteção mantida: se o FPS cair, o jogo reduz a resolução sozinho até recuperar a fluidez, e o padrão continua 100% — quem não mexer, não sente diferença.',
+    ],
+  },
+  {
+    date: '29 de dezembro de 2026',
     title: 'Auditoria técnica geral: voz liberada, celular fraco mais leve e cache sob controle',
     items: [
       'A equipe fez uma auditoria técnica geral do jogo e do site para fechar a fase beta: servidor, banco, segurança, desempenho no celular fraco e uso real foram conferidos.',
