@@ -1380,6 +1380,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '29 de dezembro de 2026',
+    title: 'Crônicas dos Heróis: fundação das Memórias de Kael, Morvan e Lunara',
+    items: [
+      'O Diário de Aventura ganhou a aba Memórias dos Heróis: cinco capítulos para Kael, Morvan e Lunara, cada um ligado a um ponto Memória Antiga numa região do mundo.',
+      'As histórias estão sendo escritas e só entram no jogo depois da aprovação do administrador — por enquanto cada capítulo aparece honestamente como aguardando aprovação, sem texto inventado.',
+      'Quando um capítulo for aprovado, a narração com legenda e os botões de ouvir, pausar e pular já estão prontos, com a voz do próprio aparelho e sem custo.',
+    ],
+  },
+  {
+    date: '29 de dezembro de 2026',
     title: 'Pergaminho de Rastreio funciona e ritual exige achar o ovo',
     items: [
       'O Pergaminho de Rastreio era consumido e nada acontecia. Agora, ao ativar a bússola e entrar no mapa, o HUD mostra o nome do ovo, a distância em metros, a direção do ninho e o tempo restante.',
