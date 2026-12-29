@@ -1379,6 +1379,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '28 de dezembro de 2026',
+    title: 'Lobby cinematográfico: as técnicas do vídeo também na tela inicial',
+    items: [
+      'O lobby ganhou as técnicas gráficas de forma visível: cor de cinema (sombras azuladas e luz quente), halo de eclipse brilhando atrás do herói e feixes de luz atravessando o salão.',
+      'O círculo de invocação vermelho agora pulsa com brilho aos pés do herói, o chão reflete como molhado e as brasas subindo ficaram maiores e mais brilhantes.',
+      'Continua leve no celular fraco: são camadas simples sobre a arte pintada e, no modo eco, as partículas desligam. É só visual — nenhum progresso é afetado.',
+    ],
+  },
+  {
+    date: '28 de dezembro de 2026',
     title: 'Gráficos cinematográficos: noite viva, chão molhado e luz volumétrica',
     items: [
       'O mundo ganhou céu noturno de verdade: lua com halo, estrelas cintilando e clarão da cor de cada região no horizonte, com ambiente de reflexo combinando com o bioma (armadura, armas e chão molhado refletem a noite).',
