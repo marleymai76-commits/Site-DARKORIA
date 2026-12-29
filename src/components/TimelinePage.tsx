@@ -275,7 +275,7 @@ export function TimelinePage({ onBack, onNavigate }: TimelinePageProps) {
                   onClick={() =>
                     onNavigate({ kind: 'dragon', id: activeEra.relatedDragonId! })
                   }
-                  className="mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-[#e08a2e]/50 px-5 py-2 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e] hover:text-[#09080c] cursor-pointer"
+                  className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#e08a2e]/50 px-5 py-2 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e] hover:text-[#09080c] cursor-pointer"
                 >
                   Abrir ficha relacionada
                   <ArrowRight className="h-4 w-4" />

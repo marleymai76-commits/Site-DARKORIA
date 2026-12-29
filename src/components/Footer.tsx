@@ -149,7 +149,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href={GAME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#e08a2e] px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c]"
               >
                 Jogar DARKORIA
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -159,7 +159,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#e08a2e]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e]/10"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#e08a2e]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e]/10"
               >
                 <Instagram className="h-4 w-4" />
                 Instagram {INSTAGRAM_HANDLE}
@@ -169,7 +169,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href={ITCH_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#e08a2e]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e]/10"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#e08a2e]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e]/10"
               >
                 <Gamepad2 className="h-4 w-4" />
                 Jogar no itch.io
@@ -178,7 +178,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <button
                 type="button"
                 onClick={downloadWhitepaper}
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#e08a2e]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e]/10 cursor-pointer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#e08a2e]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e]/10 cursor-pointer"
               >
                 <FileDown className="h-4 w-4" />
                 Baixar Whitepaper (PDF)
@@ -189,7 +189,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[#ece5d8]/15 px-3 py-1.5 text-[#c9c1b4] hover:border-[#e08a2e]/50 hover:text-[#f5efe4]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-[#ece5d8]/15 px-3 py-1.5 text-[#c9c1b4] hover:border-[#e08a2e]/50 hover:text-[#f5efe4]"
                 >
                   <Share2 className="h-3.5 w-3.5" />
                   Compartilhar no X
@@ -198,14 +198,14 @@ export function Footer({ onNavigate }: FooterProps) {
                   href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[#ece5d8]/15 px-3 py-1.5 text-[#c9c1b4] hover:border-[#e08a2e]/50 hover:text-[#f5efe4]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-[#ece5d8]/15 px-3 py-1.5 text-[#c9c1b4] hover:border-[#e08a2e]/50 hover:text-[#f5efe4]"
                 >
                   WhatsApp
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[#ece5d8]/15 px-3 py-1.5 text-[#c9c1b4] hover:border-[#e08a2e]/50 hover:text-[#f5efe4] cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border border-[#ece5d8]/15 px-3 py-1.5 text-[#c9c1b4] hover:border-[#e08a2e]/50 hover:text-[#f5efe4] cursor-pointer"
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-[#4d9b6f]" /> : null}
                   {copied ? 'Link copiado' : 'Copiar link'}

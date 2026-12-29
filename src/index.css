@@ -88,17 +88,17 @@
 }
 
 
-/* A luz que resta — névoa e brasas leves, só CSS, sem pesar no celular */
-.luz-nevoa {
+/* Hero — névoa e brasas leves, só CSS, sem pesar no celular */
+.hero-nevoa {
   position: absolute; inset: auto -10% -18% -10%; height: 46%;
   pointer-events: none;
   background:
     radial-gradient(ellipse 55% 70% at 22% 80%, rgba(139, 92, 246, 0.14), transparent 70%),
     radial-gradient(ellipse 60% 75% at 78% 85%, rgba(236, 229, 216, 0.08), transparent 72%);
   filter: blur(18px);
-  animation: luzNevoa 18s ease-in-out infinite alternate;
+  animation: heroNevoa 18s ease-in-out infinite alternate;
 }
-.luz-brasas {
+.hero-brasas {
   position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
   background-image:
     radial-gradient(circle at 12% 78%, rgba(242,178,92,.85) 0 1.5px, transparent 2.5px),
@@ -106,12 +106,12 @@
     radial-gradient(circle at 71% 72%, rgba(242,178,92,.75) 0 1.4px, transparent 2.4px),
     radial-gradient(circle at 86% 48%, rgba(139,92,246,.65) 0 1.2px, transparent 2.2px),
     radial-gradient(circle at 55% 86%, rgba(224,138,46,.8) 0 1.3px, transparent 2.3px);
-  animation: luzBrasas 11s ease-in-out infinite alternate;
+  animation: heroBrasas 11s ease-in-out infinite alternate;
 }
-@keyframes luzNevoa { from { transform: translate3d(-1.5%,0,0); } to { transform: translate3d(1.5%,-2%,0); } }
-@keyframes luzBrasas { from { transform: translate3d(0,6px,0); opacity:.35; } to { transform: translate3d(0,-10px,0); opacity:.6; } }
+@keyframes heroNevoa { from { transform: translate3d(-1.5%,0,0); } to { transform: translate3d(1.5%,-2%,0); } }
+@keyframes heroBrasas { from { transform: translate3d(0,6px,0); opacity:.35; } to { transform: translate3d(0,-10px,0); opacity:.6; } }
 @media (prefers-reduced-motion: reduce) {
-  .luz-nevoa, .luz-brasas { animation: none; }
+  .hero-nevoa, .hero-brasas { animation: none; }
 }
 
 @media print {
