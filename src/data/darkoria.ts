@@ -1380,6 +1380,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '29 de dezembro de 2026',
+    title: 'Crônicas dos Heróis: as histórias de Kael, Lunara e Morvan entraram no jogo',
+    items: [
+      'Os 15 capítulos aprovados já estão no Diário de Aventura, na aba Memórias dos Heróis: cinco para cada herói, contados a partir dos arcos e fragmentos que já existiam — Kael ligado a Ignar, Lunara a Glacius e Morvan a Noxar, tudo no mesmo universo.',
+      'Andando pelo mapa, ao entrar na região de um capítulo aparece uma fala marcante do herói, uma única vez. O capítulo inteiro fica guardado na aba para ler ou ouvir a narração com a voz do aparelho, pausar e continuar quando quiser.',
+      'História se conquista explorando: sem diamante, sem recompensa de poder e sem tocar no seu progresso — conquista nenhuma volta para trás.',
+    ],
+  },
+  {
+    date: '29 de dezembro de 2026',
     title: 'Crônicas dos Heróis: fundação das Memórias de Kael, Morvan e Lunara',
     items: [
       'O Diário de Aventura ganhou a aba Memórias dos Heróis: cinco capítulos para Kael, Morvan e Lunara, cada um ligado a um ponto Memória Antiga numa região do mundo.',
