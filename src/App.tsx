@@ -381,8 +381,13 @@ export default function App() {
                   <p className="mt-4 max-w-xl text-base leading-relaxed text-[#e0d9cc] sm:text-lg">
                     RPG de ação 3D de fantasia sombria: 5 heróis, 5 dragões, guildas e
                     raids. Na Temporada 1 você acha o ovo, choca e cria seu dragão; na
-                    Temporada 2, prevista para julho de 2027, ele cresce — e você voa
-                    montado nele.
+                    Temporada 2 ele cresce — e você voa montado nele.
+                    {!isBeta && (
+                      <strong className="text-[#f6d9a8]">
+                        {' '}
+                        Temporada 1 e Temporada 2 liberadas para jogar.
+                      </strong>
+                    )}
                   </p>
 
                   <div className="mt-9 grid max-w-xl gap-3">
@@ -497,7 +502,7 @@ export default function App() {
               </div>
             </section>
 
-            {/* 9C. TEMPORADA 2 — FUTURO (não está aberta para todos) */}
+            {/* 9C. TEMPORADA 2 — em breve até a virada; depois, T1 e T2 liberadas */}
             <section id="temporada-2" className="border-t border-[#e08a2e]/12 py-20 sm:py-24">
               <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="grid items-center gap-10 lg:grid-cols-2">
@@ -514,7 +519,7 @@ export default function App() {
                   </div>
                   <div>
                     <p className="inline-flex min-h-[32px] items-center rounded-sm border border-[#f2b25c]/60 bg-[#e08a2e]/12 px-3 py-1 text-xs font-bold tracking-[0.24em] text-[#f6d9a8] uppercase">
-                      Temporada 2 · Em breve — futuro
+                      {isBeta ? 'Temporada 2 · Em breve' : 'Temporada 1 e 2 liberadas'}
                     </p>
                     <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-[#f5efe4] uppercase sm:text-4xl">
                       Seu dragão cresceu. Agora é hora de voar.
@@ -538,19 +543,38 @@ export default function App() {
                       <li className="flex gap-3">
                         <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-[#e08a2e]" aria-hidden="true" />
                         <span>
-                          <strong className="text-[#f6d9a8]">Previsão:</strong> julho de
-                          2027. É uma previsão, não uma data fechada — se precisar de mais
-                          tempo para ficar boa, o aviso sai neste site e no Instagram{' '}
-                          {INSTAGRAM_HANDLE}.
+{isBeta ? (
+                            <>
+                              <strong className="text-[#f6d9a8]">Liberação:</strong> na
+                              virada do ano, junto com o fim da fase beta.
+                            </>
+                          ) : (
+                            <>
+                              <strong className="text-[#f6d9a8]">Liberada:</strong>{' '}
+                              Temporada 1 e Temporada 2 já estão liberadas para jogar.
+                            </>
+                          )}
                         </span>
                       </li>
                       <li className="flex gap-3">
                         <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-[#e08a2e]" aria-hidden="true" />
                         <span>
-                          A Temporada 2 ainda <strong className="text-[#f6d9a8]">não está
-                          aberta para todos</strong>: ela está em preparação. Quem joga
-                          agora vive a Temporada 1 e já prepara herói e dragão para o
-                          voo.
+{isBeta ? (
+                            <>
+                              A Temporada 2 libera{' '}
+                              <strong className="text-[#f6d9a8]">na virada do ano</strong>.
+                              Quem joga agora vive a Temporada 1 e já prepara herói e
+                              dragão para o voo.
+                            </>
+                          ) : (
+                            <>
+                              <strong className="text-[#f6d9a8]">
+                                Temporada 1 e 2 liberadas.
+                              </strong>{' '}
+                              E a Temporada 3 já está em construção — um novo mundo vem
+                              aí.
+                            </>
+                          )}
                         </span>
                       </li>
                     </ul>
@@ -561,8 +585,16 @@ export default function App() {
                       className="mt-8 inline-flex min-h-[52px] items-center justify-center gap-3 rounded-sm bg-[#e08a2e] px-7 py-3 text-sm font-bold tracking-[0.16em] text-[#09080c] uppercase transition-colors hover:bg-[#f2b25c]"
                     >
                       <Play className="h-5 w-5" />
-                      Começar pela Temporada 1 — grátis
+                      {isBeta ? 'Começar pela Temporada 1 — grátis' : 'Jogar Temporada 1 e 2 — grátis'}
                     </a>
+                    <p className="mt-5 inline-flex min-h-[32px] items-center rounded-sm border border-[#f2b25c]/40 bg-[#0b101c]/70 px-3 py-1 text-xs font-bold tracking-[0.24em] text-[#f2b25c] uppercase">
+                      Temporada 3 em construção
+                    </p>
+                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#ada598]">
+                      Um novo mundo está nascendo: a Temporada 3 já está em construção,
+                      com uma forma nova de viver DARKORIA. Acompanhe por aqui e pelo
+                      Instagram {INSTAGRAM_HANDLE} — vem coisa grande aí.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -1328,7 +1360,7 @@ export default function App() {
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#d4ccbe] sm:text-base">
                   O DARKORIA está crescendo como jogo e como marca. Siga, jogue e
-                  {isBeta ? 'acompanhe a fase beta também nestes lugares:' : 'acompanhe o jogo também nestes lugares:'}
+                  {isBeta ? ' acompanhe a fase beta também nestes lugares:' : ' acompanhe o jogo também nestes lugares:'}
                 </p>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {[
