@@ -418,6 +418,32 @@ export default function App() {
                       Android — instalar
                     </a>
                   </div>
+
+                  <nav aria-label="Redes sociais oficiais do DARKORIA" className="mt-6 max-w-xl">
+                    <p className="text-xs font-semibold tracking-[0.2em] text-[#f2b25c] uppercase">
+                      Siga o DARKORIA
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {[
+                        { label: 'Instagram @darkoria.rpg', href: INSTAGRAM_URL },
+                        { label: 'TikTok @darkoria.rpg', href: TIKTOK_URL },
+                        { label: 'itch.io', href: ITCH_URL },
+                        { label: 'Game Jolt', href: GAMEJOLT_URL },
+                        { label: 'IndieDB', href: INDIEDB_URL },
+                      ].map((social) => (
+                        <a
+                          key={social.label}
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#f2b25c]/50 bg-[#0b101c]/90 px-4 py-2 text-xs font-bold tracking-[0.08em] text-[#f6d9a8] transition-colors hover:border-[#f2b25c] hover:bg-[#e08a2e]/20"
+                        >
+                          {social.label}
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      ))}
+                    </div>
+                  </nav>
                 </motion.div>
 
               </div>

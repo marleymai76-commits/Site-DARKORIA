@@ -1,6 +1,15 @@
 import { Check, ExternalLink, FileDown, Gamepad2, Instagram, Share2 } from 'lucide-react';
 import { useState } from 'react';
-import { GAME_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, ITCH_URL, type PageView } from '../data/darkoria';
+import {
+  GAME_URL,
+  GAMEJOLT_URL,
+  INDIEDB_URL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  ITCH_URL,
+  TIKTOK_URL,
+  type PageView,
+} from '../data/darkoria';
 function downloadWhitepaper() {
   void import('../utils/generateWhitepaperPdf').then((m) =>
     m.downloadOfficialWhitepaperPdf()
@@ -174,6 +183,23 @@ export function Footer({ onNavigate }: FooterProps) {
                 <Gamepad2 className="h-4 w-4" />
                 Jogar no itch.io
               </a>
+
+              {[
+                { label: 'TikTok @darkoria.rpg', href: TIKTOK_URL },
+                { label: 'Game Jolt', href: GAMEJOLT_URL },
+                { label: 'IndieDB', href: INDIEDB_URL },
+              ].map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#e08a2e]/45 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#f6d9a8] uppercase transition-colors hover:bg-[#e08a2e]/10"
+                >
+                  {social.label}
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              ))}
 
               <button
                 type="button"
