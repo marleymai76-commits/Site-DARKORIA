@@ -129,6 +129,36 @@ function resolveInitialView(): PageView {
 }
 
 
+// Beta termina na virada de 31/12 para 01/01/2027 (America/Sao_Paulo).
+// Depois disso os textos de beta somem sozinhos (condicional por data,
+// código preservado: para voltar, basta mudar esta data).
+const BETA_END_MS = Date.parse('2027-01-01T00:00:00-03:00');
+
+function BetaCountdown() {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  const diff = BETA_END_MS - now;
+  if (diff <= 0) return null;
+  const totalSec = Math.floor(diff / 1000);
+  const d = Math.floor(totalSec / 86400);
+  const h = Math.floor((totalSec % 86400) / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const sec = totalSec % 60;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return (
+    <span
+      data-beta-countdown="beta-contagem-virada-2027"
+      className="inline-flex items-center gap-1.5 rounded-full border border-[#e08a2e]/45 bg-black/45 px-2.5 py-1 text-[11px] font-medium tracking-[0.14em] text-[#f6d9a8] uppercase"
+    >
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#f2b25c]" />
+      Beta · termina em {d > 0 ? `${d}d ` : ''}{pad(h)}h {pad(m)}m {pad(sec)}s
+    </span>
+  );
+}
+
 function EclipseRachado({ className = 'h-10 w-10' }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
@@ -157,6 +187,14 @@ export default function App() {
   const [lightboxImage, setLightboxImage] = useState<GalleryItem | null>(null);
   const [gameLinkCopied, setGameLinkCopied] = useState(false);
   const [mostrarTodasNovidades, setMostrarTodasNovidades] = useState(false);
+  const [isBeta, setIsBeta] = useState(() => Date.now() < BETA_END_MS);
+  useEffect(() => {
+    const id = window.setInterval(
+      () => setIsBeta(Date.now() < BETA_END_MS),
+      1000,
+    );
+    return () => window.clearInterval(id);
+  }, []);
 
   const shareGameLink = async () => {
     const shareData = {
@@ -326,8 +364,9 @@ export default function App() {
                 >
                   <div className="flex flex-wrap items-center gap-3">
                     <EclipseRachado className="h-11 w-11 shrink-0" />
-                    <p className="text-xs font-medium tracking-[0.26em] text-[#f2b25c] uppercase [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]">
-                      Fase beta · Jogue grátis no celular, sem baixar
+                    <p className="flex flex-wrap items-center gap-2.5 text-xs font-medium tracking-[0.26em] text-[#f2b25c] uppercase [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]">
+                      <BetaCountdown />
+                      <span>Jogue grátis no celular, sem baixar</span>
                     </p>
                   </div>
                   <h1 className="text-gold-gradient mt-4 font-display text-5xl font-bold tracking-[0.16em] sm:text-7xl lg:text-[5.25rem]">
@@ -392,9 +431,12 @@ export default function App() {
                       PC — lista de espera
                     </a>
                     <p className="text-sm leading-relaxed text-[#ada598]">
-                      Android grátis, sem baixar da loja: abra o jogo e toque em instalar.
-                      A versão PC chega depois da fase beta — entre na lista de espera pelo
-                      Instagram {INSTAGRAM_HANDLE} e seja avisado no lançamento.
+                      Android grátis, sem baixar da loja: abra o jogo e toque em instalar.{' '}
+                      {isBeta
+                        ? 'A versão PC chega depois da fase beta'
+                        : 'A versão PC chega depois'}{' '}
+                      — entre na lista de espera pelo Instagram {INSTAGRAM_HANDLE} e seja
+                      avisado no lançamento.
                     </p>
                     <button
                       type="button"
@@ -1155,25 +1197,26 @@ export default function App() {
               </div>
             </section>
 
-            {/* 1B. POSTER OFICIAL DA FASE BETA */}
+            {/* 1B. POSTER OFICIAL DA FASE BETA — some depois da virada */}
+            {isBeta && (
             <section id="fase-beta" className="border-b border-[#e08a2e]/18 bg-[#070a12] py-14 sm:py-20">
               <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
                 <div className="overflow-hidden rounded-sm border border-[#e08a2e]/30 bg-[#05070d]">
                   <SafeImage
                     src={BETA_POSTER_ART}
-                    alt="Poster oficial: DARKORIA em fase beta até a primavera de 2027 — jogue grátis no celular"
+                    alt="Poster oficial: DARKORIA em fase beta até a virada do ano — jogue grátis no celular"
                     fallbackTitle="DARKORIA — Fase Beta"
                     className="aspect-[1200/630] w-full object-cover"
                   />
                   <div className="flex flex-col items-start gap-4 border-t border-[#e08a2e]/18 bg-[#0a0e18] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
                     <div>
                       <p className="text-xs font-semibold tracking-[0.22em] text-[#f2b25c] uppercase">
-                        Fase beta até a primavera de 2027
+                        Fase beta até a virada do ano
                       </p>
                       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#d4ccbe] sm:text-base">
                         O DARKORIA já pode ser jogado grátis no celular, sem baixar.
-                        A previsão de término da fase beta é a{' '}
-                        <strong className="text-[#f6d9a8]">primavera de 2027</strong> —
+                        A fase beta termina na{' '}
+                        <strong className="text-[#f6d9a8]">virada do ano</strong> —
                         até lá, jogue, explore e conte o que achou.
                       </p>
                     </div>
@@ -1207,7 +1250,7 @@ export default function App() {
                         </h3>
                         <p className="mt-2 text-sm leading-relaxed text-[#d4ccbe]">
                           Correções e melhorias entram em atualizações contínuas durante
-                          toda a fase beta, até a primavera de 2027.
+                          toda a fase beta, até a virada do ano.
                         </p>
                       </div>
                       <div className="rounded-sm border border-[#ece5d8]/12 bg-[#0a0e18] p-4">
@@ -1247,7 +1290,7 @@ export default function App() {
                         </p>
                         <p className="mt-1.5 text-sm leading-relaxed text-[#d4ccbe]">
                           O jogo se apresenta em fase beta, com poster, previsão até a
-                          primavera de 2027 e canal de feedback aberto.
+                          virada do ano e canal de feedback aberto.
                         </p>
                       </li>
                       <li className="rounded-sm border border-[#ece5d8]/12 bg-[#0a0e18] p-4">
@@ -1272,6 +1315,7 @@ export default function App() {
                 </div>
               </div>
             </section>
+            )}
 
             {/* 1C. TAMBÉM ESTAMOS NESSES LUGARES */}
             <section id="canais-oficiais" className="border-b border-[#e08a2e]/18 bg-[#0a0e18] py-14 sm:py-20">
@@ -1284,7 +1328,7 @@ export default function App() {
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#d4ccbe] sm:text-base">
                   O DARKORIA está crescendo como jogo e como marca. Siga, jogue e
-                  acompanhe a fase beta também nestes lugares:
+                  {isBeta ? 'acompanhe a fase beta também nestes lugares:' : 'acompanhe o jogo também nestes lugares:'}
                 </p>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {[
@@ -1420,7 +1464,7 @@ export default function App() {
                   Perguntas frequentes
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-semibold text-[#f5efe4] sm:text-3xl">
-                  Beta e plataformas, sem rodeio
+                  {isBeta ? 'Beta e plataformas, sem rodeio' : 'Plataformas, sem rodeio'}
                 </h2>
                 <div className="mt-6 grid gap-3">
                   {[
@@ -1428,13 +1472,17 @@ export default function App() {
                       q: 'O DARKORIA é grátis? Preciso baixar?',
                       a: 'É grátis e não precisa baixar: jogue direto no navegador do celular ou do computador pelo botão Jogar agora. No Android, dá para instalar como aplicativo na tela inicial, também grátis.',
                     },
-                    {
-                      q: 'Até quando vai a fase beta?',
-                      a: 'A previsão de término da fase beta é a primavera de 2027. Até lá o jogo recebe correções e melhorias contínuas a partir do retorno dos jogadores, e depois vem o lançamento oficial.',
-                    },
+                    ...(isBeta
+                      ? [
+                          {
+                            q: 'Até quando vai a fase beta?',
+                            a: 'A fase beta termina na virada do ano, à meia-noite de 31 de dezembro para 1º de janeiro de 2027. Depois disso o DARKORIA segue como jogo normal, recebendo atualizações contínuas.',
+                          },
+                        ]
+                      : []),
                     {
                       q: 'Vai ter versão para PC?',
-                      a: 'Vai. A versão PC chega depois da fase beta, com o jogo já validado pelos jogadores. Entre na lista de espera pelo Instagram @darkoria.rpg para ser avisado no lançamento.',
+                      a: isBeta ? 'Vai. A versão PC chega depois da fase beta, com o jogo já validado pelos jogadores. Entre na lista de espera pelo Instagram @darkoria.rpg para ser avisado no lançamento.' : 'Vai. A versão PC chega depois, com o jogo já validado pelos jogadores. Entre na lista de espera pelo Instagram @darkoria.rpg para ser avisado no lançamento.',
                     },
                     {
                       q: 'E no iPhone?',
@@ -1442,15 +1490,15 @@ export default function App() {
                     },
                     {
                       q: 'Meu progresso fica guardado?',
-                      a: 'Sim: entrando com sua conta, heróis, dragões e conquistas ficam guardados e conquista nunca volta para trás. Por ser fase beta, trabalhamos para proteger tudo e comunicamos manutenções, sem promessa de preservação absoluta.',
+                      a: isBeta ? 'Sim: entrando com sua conta, heróis, dragões e conquistas ficam guardados e conquista nunca volta para trás. Por ser fase beta, trabalhamos para proteger tudo e comunicamos manutenções, sem promessa de preservação absoluta.' : 'Sim: entrando com sua conta, heróis, dragões e conquistas ficam guardados e conquista nunca volta para trás. Trabalhamos para proteger tudo e comunicamos manutenções.',
                     },
                     {
                       q: 'Tem compra de verdade dentro do jogo?',
-                      a: 'Ainda não. Na fase beta, nada é vendido com dinheiro real: cristais e itens são conquistados jogando. Skins mudam só o visual, nunca o poder.',
+                      a: isBeta ? 'Ainda não. Na fase beta, nada é vendido com dinheiro real: cristais e itens são conquistados jogando. Skins mudam só o visual, nunca o poder.' : 'Ainda não. Nada é vendido com dinheiro real: cristais e itens são conquistados jogando. Skins mudam só o visual, nunca o poder.',
                     },
                     {
                       q: 'Achei um erro. Onde conto?',
-                      a: 'Na seção da fase beta aqui da página inicial tem o botão “Relatar erro ou sugerir melhoria”. Também dá para falar com a gente pelo Instagram @darkoria.rpg.',
+                      a: isBeta ? 'Na seção da fase beta aqui da página inicial tem o botão “Relatar erro ou sugerir melhoria”. Também dá para falar com a gente pelo Instagram @darkoria.rpg.' : 'Fala com a gente pelo Instagram @darkoria.rpg ou pelo suporte do site.',
                     },
                   ].map((item) => (
                     <details
