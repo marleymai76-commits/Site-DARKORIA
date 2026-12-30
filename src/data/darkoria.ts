@@ -1287,14 +1287,14 @@ export const WHITEPAPER_SECTIONS: WhitepaperSection[] = [
   {
     id: 'temporada-2',
     number: '15',
-    title: 'Temporada 2 — O Despertar dos Céus (em preparação)',
+    title: 'Temporada 2 — O Despertar dos Céus (liberada na virada do ano)',
     status: 'Em Preparação',
-    lead: 'A segunda temporada de DARKORIA está em preparação, com lançamento previsto para julho de 2027. Ela ainda não está aberta para todos.',
+    lead: 'A Temporada 1 e a Temporada 2 de DARKORIA estão liberadas a partir da virada do ano (01/01/2027). A Temporada 3 já está em construção.',
     paragraphs: [
-      'A Temporada 2, O Despertar dos Céus, é a próxima grande expansão do jogo e está em preparação. O lançamento completo está previsto para julho de 2027. É uma previsão, não uma data fechada: se o conteúdo precisar de mais tempo para ficar bom, o aviso sai neste site e no Instagram @darkoria.rpg.',
-      'O continente novo O Despertar dos Céus, com 16 territórios, chefes territoriais, NPCs, recursos e segredos escondidos, está sendo preparado para o lançamento da Temporada 2. Para entrar, será preciso concluir a Primeira Temporada (as 28 fases da campanha e a derrota de Azrak), e heróis, dragões, equipamentos e inventário continuarão com o jogador.',
+      'A Temporada 2, O Despertar dos Céus, é a próxima grande expansão do jogo e está em preparação. A Temporada 2 libera na virada do ano, junto com o fim da fase beta — a partir daí, Temporada 1 e Temporada 2 ficam liberadas para jogar, e a Temporada 3 segue em construção.',
+      'O continente novo O Despertar dos Céus, com 16 territórios, chefes territoriais, NPCs, recursos e segredos escondidos, faz parte da Temporada 2 liberada. Para entrar, será preciso concluir a Primeira Temporada (as 28 fases da campanha e a derrota de Azrak), e heróis, dragões, equipamentos e inventário continuarão com o jogador.',
       'Também estão em preparação 30 monstros inéditos, 84 fases secundárias em três atos e novos personagens da história, como Vaelor, o Arauto do Eclipse, a Arquimaga Seraphina e a Capitã Nyssa.',
-      'Até o lançamento, o trabalho é ligar esse conteúdo à jogabilidade, testar e equilibrar monstros, fases, chefes e recompensas, cuidando do desempenho em celulares fracos para a temporada chegar completa e rodando bem para todo mundo. Enquanto isso, o caminho é completar a Primeira Temporada e preparar herói e dragão para o Despertar dos Céus: a Temporada 2 abre para todos no lançamento, previsto para julho de 2027.',
+      'O caminho é completar a Primeira Temporada e preparar herói e dragão para o Despertar dos Céus: concluída a Temporada 1, a Temporada 2 fica liberada para voar montado no dragão adulto.',
     ],
     bullets: [
       'Lançamento previsto: julho de 2027 (previsão, não data fechada).',
