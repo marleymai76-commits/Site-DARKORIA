@@ -5,7 +5,7 @@ interface LegalPageProps {
   onNavigate: (view: PageView) => void;
 }
 
-const CONTACT_EMAIL = 'marleymai76@gmail.com';
+const CONTACT_EMAIL = 'darkoria@gmail.com';
 
 function BackButton({ onNavigate }: LegalPageProps) {
   return (

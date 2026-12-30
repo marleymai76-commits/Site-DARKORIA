@@ -1380,6 +1380,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '30 de dezembro de 2026',
+    title: 'Lobby vivo: dragão respirando, fumaça e voo ao fundo',
+    items: [
+      'No celular deitado, o lobby mostra o herói de corpo inteiro menor, o dragão inteiro atrás e o castelo ao fundo, igual ao vídeo de referência.',
+      'O mundo do lobby está vivo: respiração suave da cena, luz balançando nas asas do dragão, fumaça ao fundo e uma silhueta voando longe.',
+      'Movimento leve para não travar o celular fraco, e desligado para quem prefere menos movimento.',
+      'O suporte oficial do site agora é darkoria@gmail.com. Nenhum progresso, conquista ou dragão foi tocado.',
+    ],
+  },
+  {
+    date: '30 de dezembro de 2026',
     title: 'Lobby deitado em tela cheia, JOGAR da campanha e minimapa guiando',
     items: [
       'No celular deitado, o lobby agora ocupa a tela toda, com o herói no centro e o dragão aberto no canto, igual ao vídeo de referência.',

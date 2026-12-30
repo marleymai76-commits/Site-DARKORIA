@@ -5,7 +5,7 @@ interface PrivacyPolicyPageProps {
   onNavigate: (view: PageView) => void;
 }
 
-const PRIVACY_EMAIL = 'marleymai76@gmail.com';
+const PRIVACY_EMAIL = 'darkoria@gmail.com';
 
 export function PrivacyPolicyPage({ onNavigate }: PrivacyPolicyPageProps) {
   return (
