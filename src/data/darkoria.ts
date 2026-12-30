@@ -1379,6 +1379,17 @@ export interface PatchNote {
 
 export const PATCH_NOTES: PatchNote[] = [
   {
+    date: '30 de dezembro de 2026',
+    title: 'Fechamento da Temporada 2: sopro pela boca, inimigos visíveis e objetivo fixo',
+    items: [
+      'O sopro do dragão montado agora nasce na boca dele e segue a direção da cabeça, no chão e voando.',
+      'Inimigos e chefes em cena nunca ficam invisíveis na batalha.',
+      'O objetivo da missão não some mais sozinho da tela e os textos do HUD não cortam.',
+      'Resgatar missão com o servidor acordando tenta de novo automaticamente, sem duplicar recompensa.',
+      'Lobby Trono de Guerra no ar junto neste pacote. Nenhum progresso, conquista ou dragão foi tocado.',
+    ],
+  },
+  {
     date: '29 de dezembro de 2026',
     title: 'Novo lobby Trono de Guerra: herói protagonista e arco sobre o JOGAR',
     items: [
