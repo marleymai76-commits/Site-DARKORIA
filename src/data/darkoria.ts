@@ -1380,6 +1380,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '30 de dezembro de 2026',
+    title: 'Lobby deitado em tela cheia, JOGAR da campanha e minimapa guiando',
+    items: [
+      'No celular deitado, o lobby agora ocupa a tela toda, com o herói no centro e o dragão aberto no canto, igual ao vídeo de referência.',
+      'O botão JOGAR é a continuação da campanha: começa na Temporada 1 e as fases levam até a Temporada 3. A caçada rápida de 3, 5 e 10 minutos fica no Mais.',
+      'O minimapa mostra o objetivo atual com losango dourado e seta guiando, e interrogação nos lugares ainda não explorados.',
+      'Nenhum progresso, conquista ou dragão foi tocado.',
+    ],
+  },
+  {
+    date: '30 de dezembro de 2026',
     title: 'Lobby corrigido: tela limpa, atalhos principais e objetivo temporário',
     items: [
       'Lobby Trono de Guerra corrigido igual ao modelo aprovado, com título dourado inteiro e JOGAR proporcional no retrato e na paisagem.',
