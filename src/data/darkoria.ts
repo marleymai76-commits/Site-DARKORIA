@@ -1380,6 +1380,16 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '30 de dezembro de 2026',
+    title: 'Lobby corrigido: tela limpa, atalhos principais e objetivo temporário',
+    items: [
+      'Lobby Trono de Guerra corrigido igual ao modelo aprovado, com título dourado inteiro e JOGAR proporcional no retrato e na paisagem.',
+      'Tela limpa para ver o jogo: só atalhos principais na frente e o resto organizado no Mais.',
+      'A caixinha do objetivo do dia aparece, some sozinha em poucos segundos com x para fechar, volta quando há prêmio e some ao terminar.',
+      'Objetivo do dia e Desafio Final acessíveis no Mais. Nenhum progresso, conquista ou dragão foi tocado.',
+    ],
+  },
+  {
+    date: '30 de dezembro de 2026',
     title: 'Fechamento da Temporada 2: sopro pela boca, inimigos visíveis e objetivo fixo',
     items: [
       'O sopro do dragão montado agora nasce na boca dele e segue a direção da cabeça, no chão e voando.',
