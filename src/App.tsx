@@ -355,7 +355,11 @@ export default function App() {
               <div aria-hidden="true" className="hero-nevoa" />
               <div aria-hidden="true" className="hero-brasas" />
 
-              <div className="relative mx-auto w-full max-w-7xl px-4 pt-28 pb-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+              <div className="absolute right-3 bottom-3 z-10 sm:right-6 sm:bottom-5">
+                <BetaCountdown />
+              </div>
+
+              <div className="relative mx-auto w-full max-w-7xl px-4 pt-28 pb-20 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -365,7 +369,6 @@ export default function App() {
                   <div className="flex flex-wrap items-center gap-3">
                     <EclipseRachado className="h-11 w-11 shrink-0" />
                     <p className="flex flex-wrap items-center gap-2.5 text-xs font-medium tracking-[0.26em] text-[#f2b25c] uppercase [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]">
-                      <BetaCountdown />
                       <span>Jogue grátis no celular, sem baixar</span>
                     </p>
                   </div>
@@ -375,19 +378,22 @@ export default function App() {
                   <p className="mt-2 font-display text-base font-semibold tracking-[0.26em] text-[#f2b25c] uppercase sm:text-xl lg:text-2xl">
                     A Lenda dos Cinco Dragões
                   </p>
-                  <p className="mt-6 max-w-2xl font-display text-[1.7rem] font-bold leading-tight tracking-[0.04em] text-[#f5efe4] uppercase [text-shadow:0_2px_18px_rgba(0,0,0,0.85)] sm:text-5xl">
-                    Ache o ovo. Crie seu dragão. Voe montado nele.
+                  <p className="mt-6 max-w-2xl font-display text-[1.55rem] font-bold leading-tight tracking-[0.04em] text-[#f5efe4] uppercase [text-shadow:0_2px_18px_rgba(0,0,0,0.85)] sm:text-5xl">
+                    Ache o ovo. Crie seu dragão. Voe montado — e enfrente Azrak.
                   </p>
                   <p className="mt-4 max-w-xl text-base leading-relaxed text-[#e0d9cc] sm:text-lg">
-                    RPG de ação 3D de fantasia sombria: 5 heróis, 5 dragões, guildas e
-                    raids. Na Temporada 1 você acha o ovo, choca e cria seu dragão; na
-                    Temporada 2 ele cresce — e você voa montado nele.
-                    {!isBeta && (
-                      <strong className="text-[#f6d9a8]">
-                        {' '}
-                        Temporada 1 e Temporada 2 liberadas para jogar.
-                      </strong>
-                    )}
+                    Há 10 mil anos, 5 dragões se sacrificaram para selar Azrak, o
+                    Devorador de Almas, e esconderam 5 ovos nas 5 regiões de DARKORIA.
+                    Na Temporada 1 você acha o ovo, choca e cria seu dragão; na
+                    Temporada 2 ele cresce, você voa montado nele — e juntos enfrentam
+                    o poderoso Azrak.
+                    <strong className="text-[#f6d9a8]">
+                      {' '}
+                      {isBeta
+                        ? 'Na virada do ano, Temporada 1 e 2 liberadas.'
+                        : 'Temporada 1 e 2 liberadas para jogar.'}
+                    </strong>{' '}
+                    Temporada 3 em construção: Um Novo Mundo vem aí.
                   </p>
 
                   <div className="mt-9 grid max-w-xl gap-3">
