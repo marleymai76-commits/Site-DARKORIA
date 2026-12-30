@@ -374,7 +374,7 @@ export default function App() {
                       <span>Jogue grátis no celular, sem baixar</span>
                     </p>
                   </div>
-                  <h1 className="mt-4 bg-gradient-to-b from-[#fff6dd] via-[#ffd27a] to-[#f0a13c] bg-clip-text font-display text-5xl font-bold tracking-[0.16em] text-transparent drop-shadow-[0_2px_14px_rgba(240,161,60,0.45)] sm:text-7xl lg:text-[5.25rem]">
+                  <h1 className="mt-4 font-display text-5xl font-bold tracking-[0.16em] text-[#ffd98a] [text-shadow:0_2px_18px_rgba(240,161,60,0.55)] sm:text-7xl lg:text-[5.25rem]">
                     DARKORIA
                   </h1>
                   <p className="mt-2 font-display text-base font-semibold tracking-[0.26em] text-[#f2b25c] uppercase sm:text-xl lg:text-2xl">
