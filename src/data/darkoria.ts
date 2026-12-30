@@ -1380,6 +1380,15 @@ export interface PatchNote {
 export const PATCH_NOTES: PatchNote[] = [
   {
     date: '30 de dezembro de 2026',
+    title: 'Lobby aprovado e vídeo principal novo no site',
+    items: [
+      'Lobby deitado aprovado: dragão maior e mais alto que o personagem, castelo visível ao fundo, título DARKORIA no topo bem visível e pés acima do botão JOGAR.',
+      'A tela principal do site agora mostra o vídeo de verdade, com movimento real em 3 partes em sequência, no lugar das imagens estáticas.',
+      'Suporte oficial: darkoria@gmail.com. Nenhum progresso, conquista ou dragão foi tocado.',
+    ],
+  },
+  {
+    date: '30 de dezembro de 2026',
     title: 'Lobby vivo: dragão respirando, fumaça e voo ao fundo',
     items: [
       'No celular deitado, o lobby mostra o herói de corpo inteiro menor, o dragão inteiro atrás e o castelo ao fundo, igual ao vídeo de referência.',
