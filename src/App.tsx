@@ -338,19 +338,21 @@ export default function App() {
         {view.kind === 'home' && (
           <>
             {/* 1. CINEMATIC HERO — Clean unobstructed artwork above dark title block */}
-            <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden border-b border-[#e08a2e]/18 bg-[#05070d] lg:min-h-0 lg:justify-center">
-              <div aria-hidden="true" className="absolute inset-0 opacity-90">
+            <section className="relative flex flex-col overflow-hidden border-b border-[#e08a2e]/18 bg-[#05070d] sm:min-h-[100svh] sm:justify-end lg:min-h-0 lg:justify-center">
+              {/* Celular: arte em faixa no topo, rosto do dragão livre; texto abaixo. */}
+              <div aria-hidden="true" className="relative h-[46svh] shrink-0 opacity-95 sm:absolute sm:inset-0 sm:h-auto sm:opacity-90">
                 <SafeImage
                   src={HERO_KEY_ART}
                   alt=""
                   fallbackTitle="DARKORIA"
                   loading="eager"
-                  className="h-full w-full object-cover object-[72%_center] animate-ken-burns sm:object-[65%_center] lg:object-center"
+                  className="h-full w-full object-cover object-[88%_15%] animate-ken-burns sm:object-[65%_center] lg:object-center"
                 />
+                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[#05070d] sm:hidden" />
               </div>
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-b from-[#05070d]/25 via-[#05070d]/45 to-[#05070d]"
+                className="absolute inset-0 hidden bg-gradient-to-b from-[#05070d]/25 via-[#05070d]/45 to-[#05070d] sm:block"
               />
               <div aria-hidden="true" className="hero-nevoa" />
               <div aria-hidden="true" className="hero-brasas" />
@@ -359,7 +361,7 @@ export default function App() {
                 <BetaCountdown />
               </div>
 
-              <div className="relative mx-auto w-full max-w-7xl px-4 pt-28 pb-20 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+              <div className="relative mx-auto w-full max-w-7xl px-4 pt-5 pb-20 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -372,7 +374,7 @@ export default function App() {
                       <span>Jogue grátis no celular, sem baixar</span>
                     </p>
                   </div>
-                  <h1 className="text-gold-gradient mt-4 font-display text-5xl font-bold tracking-[0.16em] sm:text-7xl lg:text-[5.25rem]">
+                  <h1 className="mt-4 bg-gradient-to-b from-[#fff6dd] via-[#ffd27a] to-[#f0a13c] bg-clip-text font-display text-5xl font-bold tracking-[0.16em] text-transparent drop-shadow-[0_2px_14px_rgba(240,161,60,0.45)] sm:text-7xl lg:text-[5.25rem]">
                     DARKORIA
                   </h1>
                   <p className="mt-2 font-display text-base font-semibold tracking-[0.26em] text-[#f2b25c] uppercase sm:text-xl lg:text-2xl">
