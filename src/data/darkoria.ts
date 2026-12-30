@@ -1287,11 +1287,11 @@ export const WHITEPAPER_SECTIONS: WhitepaperSection[] = [
   {
     id: 'temporada-2',
     number: '15',
-    title: 'Temporada 2 — O Despertar dos Céus (liberada na virada do ano)',
+    title: 'Temporada 2 — O Despertar dos Céus (já liberada)',
     status: 'Em Preparação',
-    lead: 'A Temporada 1 e a Temporada 2 de DARKORIA estão liberadas a partir da virada do ano (01/01/2027). A Temporada 3 já está em construção.',
+    lead: 'A Temporada 1 e a Temporada 2 de DARKORIA já estão prontas e liberadas para jogar. A Temporada 3 já está em construção.',
     paragraphs: [
-      'A Temporada 2, O Despertar dos Céus, é a próxima grande expansão do jogo e está em preparação. A Temporada 2 libera na virada do ano, junto com o fim da fase beta — a partir daí, Temporada 1 e Temporada 2 ficam liberadas para jogar, e a Temporada 3 segue em construção.',
+      'A Temporada 2, O Despertar dos Céus, já está pronta e liberada: Temporada 1 e Temporada 2 já podem ser jogadas, e a Temporada 3 segue em construção. O selo de fase beta sai da tela na virada do ano.',
       'O continente novo O Despertar dos Céus, com 16 territórios, chefes territoriais, NPCs, recursos e segredos escondidos, faz parte da Temporada 2 liberada. Para entrar, será preciso concluir a Primeira Temporada (as 28 fases da campanha e a derrota de Azrak), e heróis, dragões, equipamentos e inventário continuarão com o jogador.',
       'Também estão em preparação 30 monstros inéditos, 84 fases secundárias em três atos e novos personagens da história, como Vaelor, o Arauto do Eclipse, a Arquimaga Seraphina e a Capitã Nyssa.',
       'O caminho é completar a Primeira Temporada e preparar herói e dragão para o Despertar dos Céus: concluída a Temporada 1, a Temporada 2 fica liberada para voar montado no dragão adulto.',
