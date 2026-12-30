@@ -6,7 +6,7 @@ interface DeleteAccountPageProps {
   onNavigate: (view: PageView) => void;
 }
 
-const PRIVACY_EMAIL = 'marleymai76@gmail.com';
+const PRIVACY_EMAIL = 'darkoria@gmail.com';
 
 interface DeletionReceipt {
   protocol: string;
