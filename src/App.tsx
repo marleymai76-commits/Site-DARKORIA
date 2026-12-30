@@ -43,8 +43,6 @@ import {
   TIKTOK_URL,
   BETA_POSTER_ART,
   HERO_KEY_ART,
-  VIDEO_60S_EMBED_URL,
-  VIDEO_60S_URL,
   PATCH_NOTES,
   STORY_CHAPTERS,
   type DragonId,
@@ -158,7 +156,6 @@ export default function App() {
   );
   const [lightboxImage, setLightboxImage] = useState<GalleryItem | null>(null);
   const [gameLinkCopied, setGameLinkCopied] = useState(false);
-  const [videoAberto, setVideoAberto] = useState(false);
   const [mostrarTodasNovidades, setMostrarTodasNovidades] = useState(false);
 
   const shareGameLink = async () => {
@@ -329,11 +326,8 @@ export default function App() {
                 >
                   <div className="flex flex-wrap items-center gap-3">
                     <EclipseRachado className="h-11 w-11 shrink-0" />
-                    <span className="inline-flex min-h-[32px] items-center rounded-sm border border-[#f2b25c] bg-[#e08a2e] px-3 py-1 font-display text-sm font-bold tracking-[0.3em] text-[#09080c] uppercase shadow-[0_0_24px_rgba(224,138,46,0.45)]">
-                      Beta
-                    </span>
-                    <p className="text-xs font-medium tracking-[0.26em] text-[#f2b25c] uppercase">
-                      Jogue grátis no celular, sem baixar
+                    <p className="text-xs font-medium tracking-[0.26em] text-[#f2b25c] uppercase [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]">
+                      Fase beta · Jogue grátis no celular, sem baixar
                     </p>
                   </div>
                   <h1 className="text-gold-gradient mt-4 font-display text-5xl font-bold tracking-[0.16em] sm:text-7xl lg:text-[5.25rem]">
@@ -377,15 +371,15 @@ export default function App() {
               </div>
             </section>
 
-            {/* 1A. DEPOIS DO HERO — PC, WHITEPAPER E VÍDEO (carrega só no clique) */}
+            {/* 1A. DEPOIS DO HERO — TRAILER REAL, PC E WHITEPAPER */}
             <section className="border-b border-[#e08a2e]/18 bg-[#070a12] py-14 sm:py-16">
-              <div className="mx-auto grid w-full max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-8">
+              <div className="mx-auto grid w-full max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-8">
                 <div className="max-w-2xl">
                   <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
                     Também no seu caminho
                   </p>
                   <h2 className="mt-3 font-display text-2xl font-semibold text-[#f5efe4] sm:text-3xl">
-                    PC, Whitepaper e o vídeo de 60 segundos
+                    Trailer, PC e Whitepaper
                   </h2>
                   <div className="mt-7 grid gap-3">
                     <a
@@ -413,54 +407,11 @@ export default function App() {
                   </div>
                 </div>
 
-                <figure className="mx-auto w-full max-w-[340px]">
-                  <div className="overflow-hidden rounded-sm border border-[#e08a2e]/40 bg-[#05070d] shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
-                    {videoAberto ? (
-                      <iframe
-                        src={`${VIDEO_60S_EMBED_URL}?autoplay=1`}
-                        title="Vídeo de 60 segundos do DARKORIA — ache o ovo, crie seu dragão, voe montado nele"
-                        allow="autoplay; encrypted-media; picture-in-picture"
-                        allowFullScreen
-                        className="aspect-[9/16] max-h-[600px] w-full border-0"
-                      />
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setVideoAberto(true)}
-                        aria-label="Assistir ao vídeo de 60 segundos do DARKORIA"
-                        className="group relative block aspect-[9/16] max-h-[600px] w-full cursor-pointer"
-                      >
-                        <SafeImage
-                          src={HERO_KEY_ART}
-                          alt=""
-                          fallbackTitle="DARKORIA"
-                          className="absolute inset-0 h-full w-full object-cover object-[72%_center]"
-                        />
-                        <span aria-hidden="true" className="absolute inset-0 bg-[#05070d]/45 transition-colors group-hover:bg-[#05070d]/30" />
-                        <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
-                          <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#f2b25c] bg-[#e08a2e] text-[#09080c] shadow-[0_0_28px_rgba(224,138,46,0.55)]">
-                            <Play className="h-7 w-7" />
-                          </span>
-                          <span className="font-display text-base font-bold tracking-[0.14em] text-[#f5efe4] uppercase [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]">
-                            Vídeo de 60 segundos
-                          </span>
-                          <span className="text-xs text-[#e0d9cc]">
-                            Toque para assistir — só carrega ao clicar
-                          </span>
-                        </span>
-                      </button>
-                    )}
-                  </div>
+                <figure className="w-full">
+                  <TrailerReel />
                   <figcaption className="mt-3 text-center text-sm text-[#ada598]">
-                    Vídeo de 60 segundos com narração.{' '}
-                    <a
-                      href={VIDEO_60S_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center font-semibold text-[#f2b25c] underline-offset-4 hover:underline"
-                    >
-                      Assistir no Instagram
-                    </a>
+                    Trailer com movimento real e narração — toque em “Ouvir narração” para
+                    escutar.
                   </figcaption>
                 </figure>
               </div>
@@ -572,28 +523,6 @@ export default function App() {
                     </a>
                   </div>
                 </div>
-              </div>
-            </section>
-
-            {/* 2. TRAILER / PRÉVIA CINEMATOGRÁFICA */}
-            <section className="py-20 sm:py-24">
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                  <div>
-                    <p className="text-xs font-medium tracking-[0.2em] text-[#e08a2e] uppercase">
-                      Apresentação do Universo
-                    </p>
-                    <h2 className="mt-2 font-display text-3xl font-semibold text-[#f5efe4] sm:text-4xl">
-                      Prévia Cinematográfica
-                    </h2>
-                  </div>
-                  <p className="max-w-md text-sm text-[#ada598]">
-                    Uma travessia visual pelos cinco domínios elementais e pelo juramento que
-                    manteve Azrak selado por milênios.
-                  </p>
-                </div>
-
-                <TrailerReel />
               </div>
             </section>
 

@@ -29,9 +29,14 @@ export function TrailerReel() {
 
   useEffect(() => {
     let alive = true;
-    Promise.all(PARTS.map(loadPart))
-      .then((loaded) => {
-        if (alive) setUrls(loaded);
+    // Parte 1 primeiro: comeca a tocar sem esperar baixar as tres (4 MB).
+    loadPart(PARTS[0])
+      .then((first) => {
+        if (alive) setUrls([first]);
+        return Promise.all(PARTS.slice(1).map(loadPart));
+      })
+      .then((rest) => {
+        if (alive && rest) setUrls((prev) => [prev[0], ...rest]);
       })
       .catch(() => undefined);
     return () => {
@@ -72,10 +77,15 @@ export function TrailerReel() {
 
   return (
     <div
-      data-video="video-principal-v91"
+      data-video="video-principal-topo"
       className="flex flex-col overflow-hidden rounded-sm border border-[#c9a255]/20 bg-zinc-950"
     >
       <div className="relative aspect-video w-full overflow-hidden bg-[#060508]">
+        {urls.length === 0 && (
+          <p className="absolute inset-0 flex items-center justify-center text-sm tracking-[0.18em] text-[#e2c583] uppercase">
+            Carregando o trailer…
+          </p>
+        )}
         <video
           ref={videoRef}
           className="h-full w-full object-cover"
