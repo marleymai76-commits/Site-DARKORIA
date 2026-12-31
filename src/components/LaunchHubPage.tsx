@@ -414,10 +414,6 @@ export function LaunchHubPage({ initialTab = 'noticias', onBack }: LaunchHubPage
                 desc: 'Ponto de encontro para grupos, relatos de bugs e anúncios de atualização.',
               },
               {
-                name: 'YouTube Oficial',
-                desc: 'Espaço reservado para trailers, prévias de chefes e diários de desenvolvimento.',
-              },
-              {
                 name: 'X (Twitter) Oficial',
                 desc: 'Notas rápidas de manutenção, novidades e comunicados em tempo real.',
               },
