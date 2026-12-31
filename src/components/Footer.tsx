@@ -8,6 +8,7 @@ import {
   INSTAGRAM_URL,
   ITCH_URL,
   TIKTOK_URL,
+  YOUTUBE_URL,
   type PageView,
 } from '../data/darkoria';
 function downloadWhitepaper() {
@@ -186,6 +187,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
               {[
                 { label: 'TikTok @darkoria.rpg', href: TIKTOK_URL },
+                { label: 'YouTube @darkoriarpg', href: YOUTUBE_URL },
                 { label: 'Game Jolt', href: GAMEJOLT_URL },
                 { label: 'IndieDB', href: INDIEDB_URL },
               ].map((social) => (

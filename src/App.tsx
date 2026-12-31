@@ -41,6 +41,7 @@ import {
   INSTAGRAM_URL,
   ITCH_URL,
   TIKTOK_URL,
+  YOUTUBE_URL,
   BETA_POSTER_ART,
   HERO_KEY_ART,
   PATCH_NOTES,
@@ -425,6 +426,7 @@ export default function App() {
                       {[
                         { label: 'Instagram @darkoria.rpg', href: INSTAGRAM_URL },
                         { label: 'TikTok @darkoria.rpg', href: TIKTOK_URL },
+                        { label: 'YouTube @darkoriarpg', href: YOUTUBE_URL },
                         { label: 'itch.io', href: ITCH_URL },
                         { label: 'Game Jolt', href: GAMEJOLT_URL },
                         { label: 'IndieDB', href: INDIEDB_URL },
@@ -1395,6 +1397,11 @@ export default function App() {
                       name: 'TikTok @darkoria.rpg',
                       detail: 'Vídeos curtos do jogo, heróis e dragões',
                       href: TIKTOK_URL,
+                    },
+                    {
+                      name: 'YouTube @darkoriarpg',
+                      detail: 'Trailers, vídeos e novidades do DARKORIA',
+                      href: YOUTUBE_URL,
                     },
                     {
                       name: `Instagram ${INSTAGRAM_HANDLE}`,

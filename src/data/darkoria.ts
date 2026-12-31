@@ -3,6 +3,8 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/darkoria.rpg/';
 export const INSTAGRAM_HANDLE = '@darkoria.rpg';
 export const ITCH_URL = 'https://darkoria.itch.io/';
 export const TIKTOK_URL = 'https://www.tiktok.com/@darkoria.rpg';
+export const YOUTUBE_URL = 'https://www.youtube.com/@darkoriarpg';
+export const YOUTUBE_HANDLE = '@darkoriarpg';
 export const GAMEJOLT_URL = 'https://gamejolt.com/games/darkoria/1139830';
 export const INDIEDB_URL =
   'https://www.indiedb.com/games/darkoria-a-lenda-dos-5-dragoes';
