@@ -18,7 +18,6 @@ export const HERO_KEY_ART = '/src/assets/images/hero_darkoria_dragon_17973279576
 export const ANCIENT_WAR_ART = '/src/assets/images/scene_ancient_war_1797328457751.webp';
 export const AZRAK_BOSS_ART = '/src/assets/images/boss_azrak_devourer_1797328457425.webp';
 export const WORLD_ATLAS_ART = '/src/assets/images/world_darkoria_atlas_1797328457408.webp';
-export const BETA_POSTER_ART = '/src/assets/images/poster_beta_primavera_2027.svg';
 
 export type DragonId = 'ignar' | 'glacius' | 'noxar' | 'sylvara' | 'aetherion';
 export type HeroId = 'kael' | 'morvan' | 'lunara' | 'ryker' | 'theron';
@@ -1290,10 +1289,10 @@ export const WHITEPAPER_SECTIONS: WhitepaperSection[] = [
     id: 'temporada-2',
     number: '15',
     title: 'Temporada 2 — O Despertar dos Céus (já liberada)',
-    status: 'Em Preparação',
+    status: 'Liberada',
     lead: 'A Temporada 1 e a Temporada 2 de DARKORIA já estão prontas e liberadas para jogar. A Temporada 3 já está em construção.',
     paragraphs: [
-      'A Temporada 2, O Despertar dos Céus, já está pronta e liberada: Temporada 1 e Temporada 2 já podem ser jogadas, e a Temporada 3 segue em construção. O selo de fase beta sai da tela na virada do ano.',
+      'A Temporada 2, O Despertar dos Céus, já está pronta e liberada: Temporada 1 e Temporada 2 já podem ser jogadas, e a Temporada 3 está em construção como um novo mundo; o jogo atual seguirá recebendo melhorias.',
       'O continente novo O Despertar dos Céus, com 16 territórios, chefes territoriais, NPCs, recursos e segredos escondidos, faz parte da Temporada 2 liberada. Para entrar, será preciso concluir a Primeira Temporada (as 28 fases da campanha e a derrota de Azrak), e heróis, dragões, equipamentos e inventário continuarão com o jogador.',
       'Também estão em preparação 30 monstros inéditos, 84 fases secundárias em três atos e novos personagens da história, como Vaelor, o Arauto do Eclipse, a Arquimaga Seraphina e a Capitã Nyssa.',
       'O caminho é completar a Primeira Temporada e preparar herói e dragão para o Despertar dos Céus: concluída a Temporada 1, a Temporada 2 fica liberada para voar montado no dragão adulto.',
@@ -1380,6 +1379,15 @@ export interface PatchNote {
 }
 
 export const PATCH_NOTES: PatchNote[] = [
+  {
+    date: '2 de janeiro de 2027',
+    title: 'DARKORIA liberado: Temporadas 1 e 2 para todos jogarem',
+    items: [
+      'O jogo não está mais em fase beta: as Temporadas 1 e 2 estão liberadas para todos jogarem grátis no celular.',
+      'A Temporada 3 está em construção como um novo mundo; o jogo atual seguirá recebendo atualizações de melhoria.',
+      'Nenhum progresso, conquista, herói ou dragão foi tocado.',
+    ],
+  },
   {
     date: '30 de dezembro de 2026',
     title: 'Lobby aprovado e vídeo principal novo no site',
